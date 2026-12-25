@@ -9,8 +9,8 @@ not contain the answer, it says so instead of guessing.
 - Cited answers over ~200 SEBI circulars: hybrid BM25 + dense retrieval with a cross-encoder reranker.
   It says "I could not find this in the indexed circulars" when the answer is not there.
 - Chat UI with live question suggestions (matched against circular titles), dark mode and a copy button.
-- Calendar tab: publish dates of indexed circulars from the last 365 days. Click a date to see its circulars,
-  open them on SEBI, or ask a question about just one of them.
+- Calendar tab: publish dates of all indexed circulars. Click a date, or choose a From/To range, to see the
+  circulars, open them on SEBI, or ask a question about just one of them.
 
   ![Calendar tab with circulars on 3 December 2026](docs/calendar.png)
 
@@ -23,7 +23,7 @@ not contain the answer, it says so instead of guessing.
 |---|---|
 | `GET /` | chat page |
 | `GET /suggest?q=...&limit=5` | question suggestions from circular titles (newest circulars when `q` is empty) |
-| `GET /circulars?from=2026-12-01&to=2026-12-31` | id, title, publish date and link of indexed circulars, newest first (default: last 365 days, at most one year) |
+| `GET /circulars?from=2026-12-01&to=2026-12-31` | id, title, publish date and link of indexed circulars, newest first (both dates are optional; default: all) |
 | `POST /ask` with `{"question": "..."}` | answer plus cited sources (1 to 500 characters) |
 | `POST /ask` with `{"question": "...", "circular_id": "84390"}` | same, but only from that circular (404 if it has no searchable text) |
 
@@ -76,7 +76,7 @@ pip install pytest httpx
 python -m pytest -v
 ```
 
-69 automated tests (no internet or LLM needed) check chunking, circular-page parsing (including regression
+68 automated tests (no internet or LLM needed) check chunking, circular-page parsing (including regression
 tests for uppercase `.PDF` links and wrong publish dates), the date repair script, the Monday heartbeat, date validation in the agent, the API endpoints (including the calendar and
 single-circular questions), question suggestions
 and the HTML email.

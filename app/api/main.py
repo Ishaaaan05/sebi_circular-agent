@@ -42,7 +42,7 @@
 import json
 import logging
 import re
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 
 from fastapi import FastAPI, Query
@@ -56,7 +56,6 @@ log = logging.getLogger("uvicorn.error")
 app = FastAPI(title="SEBI Circular Assistant")
 INDEX_HTML = Path(__file__).parent / "index.html"
 META = Path("data/metadata.jsonl")
-CALENDAR_DAYS = 365
 
 STOPWORDS = {
     "a", "an", "the", "is", "are", "was", "were", "what", "how", "when",
@@ -163,16 +162,14 @@ def suggest(q: str = "", limit: int = 5):
 
 @app.get("/circulars")
 def circulars(from_: str | None = Query(None, alias="from"), to: str | None = None):
-    """Circulars published between two dates (both included), newest first. Default: the last 365 days."""
+    """Circulars published between two dates (both included), newest first. Default: all of them."""
     try:
         end = date.fromisoformat(to) if to else date.today()
-        start = date.fromisoformat(from_) if from_ else end - timedelta(days=CALENDAR_DAYS)
-    except (ValueError, OverflowError):
+        start = date.fromisoformat(from_) if from_ else date.min
+    except ValueError:
         return JSONResponse({"error": "Dates must be valid and look like 2026-12-03."}, status_code=400)
     if start > end:
         return JSONResponse({"error": "'from' must not be after 'to'."}, status_code=400)
-    if (end - start).days > CALENDAR_DAYS + 1:            # +1: a full leap year is allowed
-        return JSONResponse({"error": "The range can be at most one year."}, status_code=400)
 
     first, last = start.isoformat(), end.isoformat()      # ISO dates sort correctly as text
     items = [
@@ -180,6 +177,8 @@ def circulars(from_: str | None = Query(None, alias="from"), to: str | None = No
         for r in _load_meta()["records"] if r.get("date") and first <= r["date"] <= last
     ]
     items.sort(key=lambda c: c["date"], reverse=True)
+    if not from_:                                         # no start given: report the oldest date found
+        first = items[-1]["date"] if items else last
     return {"from": first, "to": last, "total": len(items), "circulars": items}
 
 

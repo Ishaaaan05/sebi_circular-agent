@@ -51,19 +51,19 @@ def test_fields_and_newest_first(meta):
     }
 
 
-def test_default_is_the_last_365_days(meta):
+def test_default_is_every_circular_up_to_today(meta):
     today = date.today()
-    meta(rec("new", today.isoformat()), rec("edge", (today - timedelta(days=365)).isoformat()),
-         rec("old", (today - timedelta(days=366)).isoformat()))
-    assert ids(get()) == ["new", "edge"]
+    meta(rec("new", today.isoformat()), rec("old", "2020-03-28"),
+         rec("future", (today + timedelta(days=1)).isoformat()))
+    r = get()
+    assert ids(r) == ["new", "old"]
+    assert (r.json()["from"], r.json()["to"]) == ("2020-03-28", today.isoformat())
 
 
 @pytest.mark.parametrize("params", [
     {"from": "03-12-2026"},
     {"to": "2026-02-30"},
-    {"to": "0001-01-01"},                                # 365 days earlier is not a valid date
     {"from": "2026-12-03", "to": "2026-12-01"},
-    {"from": "2024-12-01", "to": "2026-12-01"},
 ])
 def test_bad_ranges_are_rejected(meta, params):
     r = get(**params)
@@ -71,9 +71,15 @@ def test_bad_ranges_are_rejected(meta, params):
     assert r.json()["error"]
 
 
-def test_full_leap_year_is_allowed(meta):
+def test_range_can_be_longer_than_a_year(meta):
+    meta(rec("1", "2024-01-01"), rec("2", "2026-12-01"))
+    assert ids(get(**{"from": "2024-01-01", "to": "2026-12-01"})) == ["2", "1"]
+
+
+def test_empty_index_is_ok(meta):
     meta()
-    assert get(**{"from": "2024-01-01", "to": "2025-01-01"}).status_code == 200
+    body = get().json()
+    assert (body["total"], body["from"]) == (0, body["to"])
 
 
 def test_record_without_date_is_skipped(meta):

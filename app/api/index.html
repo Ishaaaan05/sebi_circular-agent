@@ -682,6 +682,21 @@
   button.cal-day[aria-pressed="true"] .cal-count { color: #fff; }
   .cal-msg { text-align: center; color: var(--muted); font-size: .88rem; padding: 1rem 0 .25rem; }
 
+  .cal-range { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem .9rem;
+    margin-top: .75rem; padding-top: .9rem; border-top: 1px solid var(--border); font-size: .85rem; color: var(--muted); }
+  .cal-range label { display: flex; align-items: center; gap: .4rem; }
+  .cal-range input {
+    background: var(--chip-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    color-scheme: light;
+    font: inherit;
+    padding: .35rem .5rem;
+  }
+  [data-theme="dark"] .cal-range input { color-scheme: dark; }
+  .cal-item-date { font-size: .78rem; color: var(--muted); margin-bottom: .15rem; }
+
   .cal-list { max-width: 560px; margin: 1.25rem auto 0; }
   .cal-list h2 { font-size: 1rem; margin: 0 0 .5rem; }
   .cal-item { padding: .85rem 0; border-top: 1px solid var(--border); }
@@ -699,7 +714,7 @@
     cursor: pointer;
   }
   .cal-btn:hover { border-color: var(--primary); }
-  .tab:focus-visible, .cal-nav:focus-visible, .cal-day:focus-visible, .cal-btn:focus-visible, .scope-clear:focus-visible {
+  .tab:focus-visible, .cal-nav:focus-visible, .cal-day:focus-visible, .cal-btn:focus-visible, .cal-range input:focus-visible, .scope-clear:focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: 2px;
   }
@@ -781,9 +796,14 @@
       </div>
       <div class="cal-grid" id="calGrid"></div>
       <div class="cal-msg" id="calMsg" role="status"></div>
+      <div class="cal-range" role="group" aria-label="Date range">
+        <label>From <input type="date" id="calFrom"></label>
+        <label>To <input type="date" id="calTo"></label>
+        <button class="cal-btn" id="calClear" hidden>Clear</button>
+      </div>
     </div>
     <div class="cal-list" id="calList"></div>
-    <div class="cal-msg">Publish dates of indexed circulars from the last 365 days. This is not SEBI's full list.</div>
+    <div class="cal-msg">Publish dates of the circulars in this app's index. This is not SEBI's full list.</div>
   </div>
 
   <div class="note">Not legal or financial advice. Always verify against the original SEBI circular.</div>
@@ -1186,6 +1206,9 @@ const calMsg = document.getElementById("calMsg");
 const calList = document.getElementById("calList");
 const calPrev = document.getElementById("calPrev");
 const calNext = document.getElementById("calNext");
+const calFrom = document.getElementById("calFrom");
+const calTo = document.getElementById("calTo");
+const calClear = document.getElementById("calClear");
 let cal = null;                                   // {from, to, days: {date: [circular]}, month: "YYYY-MM", day}
 let calLoading = false;
 
@@ -1208,7 +1231,7 @@ async function loadCalendar() {
     const days = {};
     data.circulars.forEach(c => (days[c.date] = days[c.date] || []).push(c));
     const newest = data.circulars.length ? data.circulars[0].date : data.to;
-    cal = {from: data.from, to: data.to, days, month: newest.slice(0, 7), day: null};
+    cal = {from: data.from, to: data.to, all: data.circulars, days, month: newest.slice(0, 7), day: null};
     renderCalendar();
   } catch {
     calMsg.textContent = "Could not load the calendar. ";
@@ -1252,33 +1275,49 @@ function renderCalendar() {
         calGrid.querySelectorAll("[aria-pressed=true]").forEach(b => b.setAttribute("aria-pressed", false));
         el.setAttribute("aria-pressed", true);
         cal.day = iso;
-        renderDay();
+        clearRange();
+        renderList();
       };
     }
     calGrid.append(el);
   }
 
   document.getElementById("calMonth").innerHTML = `${MONTHS[month - 1]} ${year}<small>${plural(total)}</small>`;
-  calMsg.textContent = total ? (cal.day ? "" : "Pick a highlighted date to see its circulars.") : "No circulars this month.";
+  calMsg.textContent = total ? "Pick a highlighted date to see its circulars." : "No circulars this month.";
   calPrev.disabled = cal.month <= cal.from.slice(0, 7);
   calNext.disabled = cal.month >= cal.to.slice(0, 7);
-  renderDay();
+  renderList();
 }
 
-function renderDay() {
+/* Circulars of the From/To range if one is set, otherwise of the picked day. */
+function renderList() {
   calList.replaceChildren();
-  if (!cal.day) return;
-  calMsg.textContent = "";
-  const items = cal.days[cal.day];
+  const from = calFrom.value, to = calTo.value, ranged = Boolean(from || to);
+  calClear.hidden = !ranged;
+  if (!ranged && !cal.day) return;
   const h = document.createElement("h2");
-  h.textContent = `${longDate(cal.day)}: ${plural(items.length)}`;
   calList.append(h);
+  if (from && to && from > to) {
+    h.textContent = "The From date must not be after the To date.";
+    return;
+  }
+  const items = ranged ? cal.all.filter(c => (!from || c.date >= from) && (!to || c.date <= to)) : cal.days[cal.day];
+  const span = !ranged ? longDate(cal.day)
+    : from && to ? `${longDate(from)} to ${longDate(to)}`
+    : from ? `From ${longDate(from)}` : `Up to ${longDate(to)}`;
+  h.textContent = `${span}: ${items.length ? plural(items.length) : "no circulars"}`;
   items.forEach(c => {
     const row = document.createElement("div");
     row.className = "cal-item";
     const title = document.createElement("div");
     title.className = "cal-item-title";
     title.textContent = c.title;
+    if (ranged) {
+      const day = document.createElement("div");
+      day.className = "cal-item-date";
+      day.textContent = longDate(c.date);
+      row.append(day);
+    }
     const actions = document.createElement("div");
     actions.className = "cal-actions";
     const askBtn = document.createElement("button");
@@ -1298,6 +1337,15 @@ function renderDay() {
     calList.append(row);
   });
 }
+
+function clearRange() { calFrom.value = calTo.value = ""; }
+calFrom.onchange = calTo.onchange = () => {
+  if (!cal) return;
+  cal.day = null;
+  calGrid.querySelectorAll("[aria-pressed=true]").forEach(b => b.setAttribute("aria-pressed", false));
+  renderList();
+};
+calClear.onclick = () => { clearRange(); renderList(); calFrom.focus(); };
 
 function goMonth(by) {
   cal.month = shiftMonth(cal.month, by);

@@ -18,7 +18,7 @@ def client(tmp_path, monkeypatch):
     meta = tmp_path / "metadata.jsonl"
     meta.write_text("\n".join(json.dumps({"id": i, "title": t, "date": d}) for i, t, d in TITLES), encoding="utf-8")
     monkeypatch.setattr(main, "META", meta)
-    main._titles.update(mtime=None, items=[])
+    main._meta.update(mtime=None, records=[], titles=[])
     return TestClient(main.app)
 
 

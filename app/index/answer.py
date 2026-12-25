@@ -84,7 +84,7 @@ import re
 
 from dotenv import load_dotenv
 from google import genai
-from app.index.rerank import search_rerank
+from app.index.rerank import search_circular, search_rerank
 
 load_dotenv()
 
@@ -140,10 +140,20 @@ def rewrite_for_search(client: genai.Client, question: str) -> str:
     return rewritten or question
 
 
-def answer(question, k=8):
-    client = _get_client()
-    search_q = rewrite_for_search(client, question)
-    hits = search_rerank(search_q, k=k)
+class CircularNotSearchable(LookupError):
+    """The circular is not in the index, or its PDF has no extractable text."""
+
+
+def answer(question, k=8, circular_id=None):
+    if circular_id:
+        hits = search_circular(question, circular_id)
+        if not hits:
+            raise CircularNotSearchable(circular_id)      # before any LLM call
+        client = _get_client()
+    else:
+        client = _get_client()
+        search_q = rewrite_for_search(client, question)
+        hits = search_rerank(search_q, k=k)
     resp = client.models.generate_content(
         model=MODEL,
         contents=PROMPT.format(sources=build_sources(hits), question=question),

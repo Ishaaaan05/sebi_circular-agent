@@ -17,6 +17,15 @@ def _load():
     return _model, _collection
 
 
+def circular_chunks(circular_id):
+    """All chunks of one circular, in document order. Empty list if it is not in the index."""
+    col = chromadb.PersistentClient(path="data/chroma").get_collection("circulars")
+    res = col.get(where={"circular_id": circular_id}, include=["documents", "metadatas"])
+    rows = sorted(zip(res["ids"], res["documents"], res["metadatas"]),
+                  key=lambda r: int(r[0].rsplit("_", 1)[1]))              # ids are "<circular_id>_<n>"
+    return [{"text": doc, "distance": None, **meta} for _, doc, meta in rows]
+
+
 def search(query, k=5):
     model, col = _load()
     q_emb = next(iter(model.query_embed(query))).tolist()

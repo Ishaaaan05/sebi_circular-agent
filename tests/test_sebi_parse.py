@@ -1,4 +1,4 @@
-from app.ingest.sebi import circular_id, extract_circular_links, parse_circular_page
+from app.ingest.sebi import circular_id, extract_circular_links, parse_circular_page, pick_date, url_month
 
 PAGE_URL = "https://www.sebi.gov.in/legal/circulars/dec-2026/some-circular_84390.html"
 
@@ -50,3 +50,35 @@ def test_extract_circular_links_dedupes_and_filters():
         "https://www.sebi.gov.in/legal/circulars/dec-2026/a_1.html",
         "https://www.sebi.gov.in/legal/circulars/nov-2026/b_2.html",
     ]
+
+
+MAR_URL = "https://www.sebi.gov.in/legal/circulars/mar-2025/amendment-dated-may-15-2024_93145.html"
+
+
+def test_date_in_title_is_not_the_publish_date_regression():
+    # circulars 93143 and 93145: the title says "dated May 15, 2024", the circular is from March 2025
+    html = make_page("https://x/1.pdf", title="SEBI | Amendment to Master Circular dated May 15, 2024",
+                     date="Amendment to Master Circular dated May 15, 2024</p><p>Mar 05, 2025")
+    assert parse_circular_page(html, MAR_URL)[1] == "2025-03-05"
+
+
+def test_first_date_in_the_url_month_wins():
+    assert pick_date("May 15, 2024 Mar 05, 2025 Mar 20, 2025", MAR_URL) == "2025-03-05"
+
+
+def test_no_date_in_url_month_gives_none_not_a_wrong_date():
+    assert pick_date("dated May 15, 2024", MAR_URL) is None
+
+
+def test_url_without_month_uses_first_date():
+    assert pick_date("May 15, 2024 Mar 05, 2025", "https://x/abc_1.html") == "2024-05-15"
+
+
+def test_invalid_dates_are_ignored():
+    assert pick_date("Mar 35, 2025 Xyz 10, 2025 Mar 05, 2025", MAR_URL) == "2025-03-05"
+
+
+def test_url_month():
+    assert url_month(MAR_URL) == (2025, 3)
+    assert url_month("https://x/abc-2025/a_1.html") is None
+    assert url_month("https://x/a_1.html") is None

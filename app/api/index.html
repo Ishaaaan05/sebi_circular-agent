@@ -587,6 +587,123 @@
   }
   .modal-ok-btn:hover { opacity: 0.92; transform: translateY(-1px); }
 
+  /* --- Ask / Calendar tabs --- */
+  .tabs { display: flex; justify-content: center; gap: .4rem; margin-bottom: 1.5rem; }
+  .tab {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: .92rem;
+    font-weight: 600;
+    padding: .4rem 1.1rem;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .tab:hover { color: var(--text); }
+  .tab[aria-selected="true"] { background: var(--badge-bg); border-color: var(--badge-border); color: var(--primary); }
+  [hidden] { display: none !important; }
+
+  .scope {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: .6rem;
+    padding: .45rem .5rem .45rem .85rem;
+    background: var(--badge-bg);
+    border: 1px solid var(--badge-border);
+    border-radius: 10px;
+    font-size: .85rem;
+    line-height: 1.4;
+    color: var(--text-secondary);
+  }
+  .scope-title { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+  .scope-clear {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    color: var(--muted);
+    font-size: 1.15rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .scope-clear:hover { color: var(--text); background: var(--border); }
+  .q-scope { font-size: .8rem; color: var(--muted); font-weight: 400; margin-top: .2rem; }
+
+  .cal {
+    max-width: 560px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+  }
+  .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: .75rem; }
+  .cal-month { font-weight: 700; font-size: 1.05rem; text-align: center; }
+  .cal-month small { display: block; font-weight: 400; font-size: .78rem; color: var(--muted); }
+  .cal-nav {
+    width: 40px;
+    height: 40px;
+    background: var(--chip-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+  .cal-nav:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+  .cal-nav:disabled { opacity: .35; cursor: default; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .cal-dow { text-align: center; font-size: .74rem; color: var(--muted); padding: .2rem 0; }
+  .cal-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 52px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: var(--muted);
+    font: inherit;
+    font-size: .9rem;
+    line-height: 1.2;
+  }
+  button.cal-day { background: var(--badge-bg); border-color: var(--badge-border); color: var(--text); font-weight: 600; cursor: pointer; }
+  button.cal-day:hover { border-color: var(--primary); }
+  button.cal-day[aria-pressed="true"] { background: #2563eb; border-color: #2563eb; color: #fff; }
+  .cal-count { display: flex; align-items: center; gap: 3px; font-size: .7rem; font-weight: 600; color: var(--primary); }
+  .cal-count::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+  button.cal-day[aria-pressed="true"] .cal-count { color: #fff; }
+  .cal-msg { text-align: center; color: var(--muted); font-size: .88rem; padding: 1rem 0 .25rem; }
+
+  .cal-list { max-width: 560px; margin: 1.25rem auto 0; }
+  .cal-list h2 { font-size: 1rem; margin: 0 0 .5rem; }
+  .cal-item { padding: .85rem 0; border-top: 1px solid var(--border); }
+  .cal-item-title { font-size: .95rem; line-height: 1.45; color: var(--text); overflow-wrap: anywhere; }
+  .cal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: .55rem; font-size: .85rem; }
+  .cal-actions a { color: var(--primary); }
+  .cal-btn {
+    background: var(--badge-bg);
+    border: 1px solid var(--badge-border);
+    color: var(--primary);
+    font: inherit;
+    font-weight: 600;
+    padding: .4rem .8rem;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .cal-btn:hover { border-color: var(--primary); }
+  .tab:focus-visible, .cal-nav:focus-visible, .cal-day:focus-visible, .cal-btn:focus-visible, .scope-clear:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
   @media (max-width: 600px) {
     .topbar { padding: 0.75rem 1rem; }
     h1 { font-size: 1.65rem; }
@@ -612,6 +729,19 @@
     <h1>SEBI Circular Assistant</h1>
     <div class="sub">Instant regulatory answers backed by official SEBI circulars and page-level citations.</div>
   </header>
+
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button class="tab" role="tab" id="tabAsk" aria-controls="askView" aria-selected="true">Ask</button>
+    <button class="tab" role="tab" id="tabCal" aria-controls="calView" aria-selected="false" tabindex="-1">Calendar</button>
+  </div>
+
+  <div id="askView" role="tabpanel" aria-labelledby="tabAsk">
+  <!-- Set by "Ask about this circular" -->
+  <div class="scope" id="scope" hidden>
+    <span>Asking about:</span>
+    <span class="scope-title" id="scopeTitle"></span>
+    <button class="scope-clear" id="scopeClear" aria-label="Search all circulars again" title="Search all circulars again">×</button>
+  </div>
 
   <!-- Search Box + Autocomplete Dropdown -->
   <div class="search-anchor" id="searchAnchor">
@@ -639,6 +769,22 @@
 
   <!-- Results -->
   <div id="out"></div>
+  </div>
+
+  <!-- Calendar -->
+  <div id="calView" role="tabpanel" aria-labelledby="tabCal" hidden>
+    <div class="cal">
+      <div class="cal-head">
+        <button class="cal-nav" id="calPrev" aria-label="Previous month">‹</button>
+        <div class="cal-month" id="calMonth" aria-live="polite"></div>
+        <button class="cal-nav" id="calNext" aria-label="Next month">›</button>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-msg" id="calMsg" role="status"></div>
+    </div>
+    <div class="cal-list" id="calList"></div>
+    <div class="cal-msg">Publish dates of indexed circulars from the last 365 days. This is not SEBI's full list.</div>
+  </div>
 
   <div class="note">Not legal or financial advice. Always verify against the original SEBI circular.</div>
 </div>
@@ -718,10 +864,46 @@ themeToggle.onclick = () => {
   applyTheme(current === "dark" ? "light" : "dark");
 };
 
+/* --- Ask / Calendar tabs --- */
+const tabs = {
+  ask: [document.getElementById("tabAsk"), document.getElementById("askView")],
+  cal: [document.getElementById("tabCal"), document.getElementById("calView")],
+};
+function showTab(name) {
+  for (const [key, [tab, view]] of Object.entries(tabs)) {
+    tab.setAttribute("aria-selected", key === name);
+    tab.tabIndex = key === name ? 0 : -1;
+    view.hidden = key !== name;
+  }
+  if (name === "cal") loadCalendar();
+}
+for (const [key, [tab]] of Object.entries(tabs)) {
+  tab.onclick = () => showTab(key);
+  tab.onkeydown = e => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    const other = key === "ask" ? "cal" : "ask";
+    showTab(other);
+    tabs[other][0].focus();
+  };
+}
+
+/* --- Ask about one circular --- */
+let scope = null;                                 // {id, title} or null = all circulars
+const scopeEl = document.getElementById("scope");
+function setScope(circular) {
+  scope = circular;
+  scopeEl.hidden = !scope;
+  document.getElementById("scopeTitle").textContent = scope ? scope.title : "";
+  qEl.placeholder = scope ? "Ask a question about this circular..." : defaultPlaceholder;
+}
+const defaultPlaceholder = qEl.placeholder;
+document.getElementById("scopeClear").onclick = () => { setScope(null); qEl.focus(); };
+
 /* --- Press '/' to focus search --- */
 document.addEventListener("keydown", e => {
   if (e.key === "/" && document.activeElement !== qEl && !welcomeModal.classList.contains("open")) {
     e.preventDefault();
+    showTab("ask");
     qEl.focus();
   }
 });
@@ -733,6 +915,7 @@ function updateToolbar() {
 }
 
 function useSample(text) {
+  setScope(null);                                 // samples are about other circulars
   closeSuggestions();
   qEl.value = text;
   ask();
@@ -802,6 +985,7 @@ function renderSuggestions(items) {
 }
 
 async function fetchSuggestions(queryText) {
+  if (scope) { closeSuggestions(); return; }     // suggestions are about other circulars
   const mySeq = ++suggestSeq;
   try {
     const res = await fetch(`/suggest?q=${encodeURIComponent(queryText)}&limit=5`);
@@ -896,6 +1080,12 @@ async function ask() {
   const qDiv = document.createElement("div");
   qDiv.className = "q";
   qDiv.textContent = q;
+  if (scope) {
+    const about = document.createElement("div");
+    about.className = "q-scope";
+    about.textContent = "About: " + scope.title;
+    qDiv.append(about);
+  }
 
   const copyBtn = document.createElement("button");
   copyBtn.className = "copy-btn";
@@ -922,7 +1112,7 @@ async function ask() {
     const r = await fetch("/ask", {
       method: "POST",
       headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({question: q})
+      body: JSON.stringify(scope ? {question: q, circular_id: scope.id} : {question: q})
     });
     let data = null;
     try { data = await r.json(); } catch { /* not JSON */ }
@@ -986,6 +1176,136 @@ qEl.addEventListener("keydown", e => {
   }
   if (e.key === "Enter") ask();
 });
+
+/* --- Calendar (/circulars) --- */
+/* Dates stay "YYYY-MM-DD" strings, so the browser's time zone can never shift a day. */
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+                "August", "September", "October", "November", "December"];
+const calGrid = document.getElementById("calGrid");
+const calMsg = document.getElementById("calMsg");
+const calList = document.getElementById("calList");
+const calPrev = document.getElementById("calPrev");
+const calNext = document.getElementById("calNext");
+let cal = null;                                   // {from, to, days: {date: [circular]}, month: "YYYY-MM", day}
+let calLoading = false;
+
+const plural = n => `${n} ${n === 1 ? "circular" : "circulars"}`;
+const longDate = iso => `${+iso.slice(8)} ${MONTHS[+iso.slice(5, 7) - 1]} ${iso.slice(0, 4)}`;
+function shiftMonth(month, by) {
+  const n = +month.slice(0, 4) * 12 + (+month.slice(5)) - 1 + by;
+  return `${Math.floor(n / 12)}-${String(n % 12 + 1).padStart(2, "0")}`;
+}
+
+async function loadCalendar() {
+  if (cal || calLoading) return;
+  calLoading = true;
+  calPrev.disabled = calNext.disabled = true;
+  calMsg.textContent = "Loading...";
+  try {
+    const r = await fetch("/circulars");
+    if (!r.ok) throw new Error(r.status);
+    const data = await r.json();
+    const days = {};
+    data.circulars.forEach(c => (days[c.date] = days[c.date] || []).push(c));
+    const newest = data.circulars.length ? data.circulars[0].date : data.to;
+    cal = {from: data.from, to: data.to, days, month: newest.slice(0, 7), day: null};
+    renderCalendar();
+  } catch {
+    calMsg.textContent = "Could not load the calendar. ";
+    const retry = document.createElement("button");
+    retry.className = "cal-btn";
+    retry.textContent = "Try again";
+    retry.onclick = loadCalendar;
+    calMsg.append(retry);
+  }
+  calLoading = false;
+}
+
+function renderCalendar() {
+  const [year, month] = cal.month.split("-").map(Number);
+  const firstDow = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
+  const nDays = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  let total = 0;
+
+  calGrid.replaceChildren(...["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(d => {
+    const el = document.createElement("div");
+    el.className = "cal-dow";
+    el.textContent = d;
+    return el;
+  }));
+  for (let d = 1; d <= nDays; d++) {
+    const iso = `${cal.month}-${String(d).padStart(2, "0")}`;
+    const items = cal.days[iso];
+    const el = document.createElement(items ? "button" : "div");      // only dates with circulars are clickable
+    el.className = "cal-day";
+    el.textContent = d;
+    if (d === 1) el.style.gridColumnStart = firstDow + 1;
+    if (items) {
+      total += items.length;
+      el.setAttribute("aria-label", `${longDate(iso)}, ${plural(items.length)}`);
+      el.setAttribute("aria-pressed", iso === cal.day);
+      const count = document.createElement("span");
+      count.className = "cal-count";
+      count.textContent = items.length;
+      el.append(count);
+      el.onclick = () => {
+        calGrid.querySelectorAll("[aria-pressed=true]").forEach(b => b.setAttribute("aria-pressed", false));
+        el.setAttribute("aria-pressed", true);
+        cal.day = iso;
+        renderDay();
+      };
+    }
+    calGrid.append(el);
+  }
+
+  document.getElementById("calMonth").innerHTML = `${MONTHS[month - 1]} ${year}<small>${plural(total)}</small>`;
+  calMsg.textContent = total ? (cal.day ? "" : "Pick a highlighted date to see its circulars.") : "No circulars this month.";
+  calPrev.disabled = cal.month <= cal.from.slice(0, 7);
+  calNext.disabled = cal.month >= cal.to.slice(0, 7);
+  renderDay();
+}
+
+function renderDay() {
+  calList.replaceChildren();
+  if (!cal.day) return;
+  calMsg.textContent = "";
+  const items = cal.days[cal.day];
+  const h = document.createElement("h2");
+  h.textContent = `${longDate(cal.day)}: ${plural(items.length)}`;
+  calList.append(h);
+  items.forEach(c => {
+    const row = document.createElement("div");
+    row.className = "cal-item";
+    const title = document.createElement("div");
+    title.className = "cal-item-title";
+    title.textContent = c.title;
+    const actions = document.createElement("div");
+    actions.className = "cal-actions";
+    const askBtn = document.createElement("button");
+    askBtn.className = "cal-btn";
+    askBtn.textContent = "Ask about this circular";
+    askBtn.onclick = () => { setScope({id: c.id, title: c.title}); showTab("ask"); qEl.focus(); };
+    actions.append(askBtn);
+    if (/^https?:\/\//.test(c.link || "")) {      // only real web links
+      const a = document.createElement("a");
+      a.href = c.link;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = "Open on SEBI";
+      actions.append(a);
+    }
+    row.append(title, actions);
+    calList.append(row);
+  });
+}
+
+function goMonth(by) {
+  cal.month = shiftMonth(cal.month, by);
+  cal.day = null;
+  renderCalendar();
+}
+calPrev.onclick = () => goMonth(-1);
+calNext.onclick = () => goMonth(1);
 
 /* --- Floating Help Chatbot Logic --- */
 const helpToggle = document.getElementById("helpToggle");

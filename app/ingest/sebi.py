@@ -15,6 +15,7 @@ LISTING_URL = "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&
 HEADERS = {"User-Agent": "Mozilla/5.0 (research project; contact: kanadiaishan05@gmail.com)"}
 PDF_DIR = Path("data/raw/sebi")
 META_FILE = Path("data/metadata.jsonl")
+MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
 DELAY = 2  # seconds between requests, be polite to the site
 
 
@@ -67,16 +68,39 @@ def circular_id(url):
     return m.group(1) if m else None
 
 
+def url_month(page_url):
+    """'.../legal/circulars/mar-2025/...' -> (2025, 3); None if the URL has no month folder."""
+    m = re.search(r"/([a-z]{3})-(\d{4})/", page_url or "", re.IGNORECASE)
+    if not m or m.group(1).lower() not in MONTHS:
+        return None
+    return int(m.group(2)), MONTHS.index(m.group(1).lower()) + 1
+
+
+def pick_date(text, page_url):
+    """Publish date = first date on the page that falls in the URL's month.
+
+    The first date alone is not safe: a title like "... dated May 15, 2024" comes before the real date.
+    If the URL has a month but no date on the page matches it, return None instead of a wrong date.
+    """
+    dates = []
+    for raw in re.findall(r"\b[A-Z][a-z]{2} \d{1,2}, \d{4}\b", text):
+        try:
+            dates.append(datetime.strptime(raw, "%b %d, %Y").date())
+        except ValueError:                       # looks like a date but is not one, e.g. "Feb 31, 2025"
+            continue
+    month = url_month(page_url)
+    if month:
+        dates = [d for d in dates if (d.year, d.month) == month]
+    return dates[0].isoformat() if dates else None
+
+
 def parse_circular_page(html, page_url):
     soup = BeautifulSoup(html, "html.parser")
 
     title = soup.title.get_text(strip=True) if soup.title else ""
     title = re.sub(r"^SEBI\s*\|\s*", "", title)
 
-    date_iso = None
-    m = re.search(r"[A-Z][a-z]{2} \d{1,2}, \d{4}", soup.get_text(" "))
-    if m:
-        date_iso = datetime.strptime(m.group(0), "%b %d, %Y").date().isoformat()
+    date_iso = pick_date(soup.get_text(" "), page_url)
 
     pdf_url = None
     for tag in soup.find_all(["a", "iframe", "embed", "object"]):
@@ -116,6 +140,8 @@ def main(limit, pages):
             html = get(page_url).text
             time.sleep(DELAY)
             title, date_iso, pdf_url = parse_circular_page(html, page_url)
+            if not date_iso:
+                print(f"[warn] no date matching the URL month: {cid} {page_url}")
             if not pdf_url:
                 print(f"[skip] no PDF found: {cid} {title[:50]}")
                 continue

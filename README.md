@@ -98,28 +98,6 @@ differences as indicative, not as precise accuracy.
 - On an earlier 36-question set (before removing ambiguous questions), evidence@5 improved
   from 75% (dense) to 92% (hybrid + rerank).
 
-## Answer and date checks
-
-Small checks against the real index and Gemini, run once on 25 December 2026. Treat them as indicative.
-
-| Check | Result |
-|---|---|
-| Answerable questions: answered, citing the right circular | 8/8 |
-| Questions outside SEBI circulars: refused | 7/7 |
-| Questions about one circular: answered / refused correctly | 4/4, 3/3 |
-| Effective date found by the agent, when the circular states one | 15/18 |
-| Deadline found by the agent, when the circular states one | 4/5 |
-
-The date check uses 20 circulars picked at random. The agent gave no wrong date on them, but it missed some.
-Its labels (`eval/dates_labels.csv`) were made with an LLM from the circular text, not by a compliance expert.
-One label pattern that was too strict was corrected after the run (circular 99703, deadline).
-
-```bash
-python -m eval.behavior_check    # 22 Gemini calls
-python -m eval.check_dates       # about 20 Gemini calls
-python -m eval.check_listing     # newest SEBI circulars that are not in the local index yet
-```
-
 ## Run it locally
 
 ```bash

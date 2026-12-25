@@ -695,6 +695,10 @@
     padding: .35rem .5rem;
   }
   [data-theme="dark"] .cal-range input { color-scheme: dark; }
+  .cal-range-msg, .cal-avail { flex-basis: 100%; text-align: center; }
+  .cal-range-msg { color: #dc2626; font-weight: 600; }
+  [data-theme="dark"] .cal-range-msg { color: #f87171; }
+  .cal-range-msg:empty, .cal-avail:empty { display: none; }
   .cal-item-date { font-size: .78rem; color: var(--muted); margin-bottom: .15rem; }
 
   .cal-list { max-width: 560px; margin: 1.25rem auto 0; }
@@ -800,6 +804,8 @@
         <label>From <input type="date" id="calFrom"></label>
         <label>To <input type="date" id="calTo"></label>
         <button class="cal-btn" id="calClear" hidden>Clear</button>
+        <div class="cal-range-msg" id="calRangeMsg" role="alert"></div>
+        <div class="cal-avail" id="calAvail"></div>
       </div>
     </div>
     <div class="cal-list" id="calList"></div>
@@ -1209,6 +1215,7 @@ const calNext = document.getElementById("calNext");
 const calFrom = document.getElementById("calFrom");
 const calTo = document.getElementById("calTo");
 const calClear = document.getElementById("calClear");
+const calRangeMsg = document.getElementById("calRangeMsg");
 let cal = null;                                   // {from, to, days: {date: [circular]}, month: "YYYY-MM", day}
 let calLoading = false;
 
@@ -1232,6 +1239,12 @@ async function loadCalendar() {
     data.circulars.forEach(c => (days[c.date] = days[c.date] || []).push(c));
     const newest = data.circulars.length ? data.circulars[0].date : data.to;
     cal = {from: data.from, to: data.to, all: data.circulars, days, month: newest.slice(0, 7), day: null};
+    if (data.circulars.length) {                  // the limits come from the data, not a fixed date
+      calFrom.min = calTo.min = cal.from;
+      calFrom.max = calTo.max = cal.to;
+      document.getElementById("calAvail").textContent =
+        `Data available from ${MONTHS[+cal.from.slice(5, 7) - 1]} ${cal.from.slice(0, 4)}`;
+    }
     renderCalendar();
   } catch {
     calMsg.textContent = "Could not load the calendar. ";
@@ -1338,11 +1351,20 @@ function renderList() {
   });
 }
 
-function clearRange() { calFrom.value = calTo.value = ""; }
+function clearRange() { calFrom.value = calTo.value = calRangeMsg.textContent = ""; }
+/* The picker blocks dates outside the data, but typing does not: explain it, and empty the box on leaving it. */
+const outside = el => el.validity.rangeUnderflow || el.validity.rangeOverflow;
+calFrom.onblur = calTo.onblur = e => { if (outside(e.target)) { e.target.value = ""; if (cal) renderList(); } };
 calFrom.onchange = calTo.onchange = () => {
   if (!cal) return;
+  if ([calFrom, calTo].some(el => el.value && el.value < "1000")) return;      // the year is still being typed
   cal.day = null;
   calGrid.querySelectorAll("[aria-pressed=true]").forEach(b => b.setAttribute("aria-pressed", false));
+  const bad = [calFrom, calTo].find(outside);
+  calRangeMsg.textContent = !bad ? "" : bad.validity.rangeUnderflow
+    ? `No data before ${longDate(cal.from)}. Please pick a later date.`
+    : `Future dates are not available. Please pick a date up to ${longDate(cal.to)}.`;
+  if (bad) { calList.replaceChildren(); calClear.hidden = false; return; }
   renderList();
 };
 calClear.onclick = () => { clearRange(); renderList(); calFrom.focus(); };

@@ -12,7 +12,7 @@ from bs4 import BeautifulSoup
 from pypdf import PdfReader
 
 LISTING_URL = "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=1&ssid=7&smid=0"
-HEADERS = {"User-Agent": "Mozilla/5.0 (research project; contact: kanadiaishan05@gmail.com)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (research project; +https://github.com/Ishaaaan05/sebi_circular-agent)"}
 PDF_DIR = Path("data/raw/sebi")
 META_FILE = Path("data/metadata.jsonl")
 MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]

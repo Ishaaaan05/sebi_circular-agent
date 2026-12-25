@@ -51,6 +51,10 @@ jobs:
             python -m app.index.build_index
           fi
 
+      - name: Repair wrong publish dates in the cached index
+        continue-on-error: true      # the digest should still go out if SEBI's site fails here
+        run: python -m app.ingest.fix_dates
+
       - name: Check new circulars and email digest
         run: |
           if [ -n "$DEMO" ] && [ "$DEMO" != "0" ]; then

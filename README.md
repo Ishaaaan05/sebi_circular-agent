@@ -11,6 +11,9 @@ not contain the answer, it says so instead of guessing.
 - Chat UI with live question suggestions (matched against circular titles), dark mode and a copy button.
 - Calendar tab: publish dates of indexed circulars from the last 365 days. Click a date to see its circulars,
   open them on SEBI, or ask a question about just one of them.
+
+  ![Calendar tab with circulars on 3 December 2026](docs/calendar.png)
+
 - Daily monitoring agent (LangGraph): summary, validated dates, related circulars and an HTML email digest.
 - Automated tests: a pytest suite (see Testing).
 
@@ -138,6 +141,7 @@ python -m eval.run_eval eval/questions_final.csv --mode rerank
 
 ## Planned
 
+- Calendar view for effective dates and compliance deadlines
 - OCR fallback for scanned (image-only) PDFs
 - Handling of circulars that supersede or amend earlier ones
 - Public deployment of the chat UI and Docker packaging

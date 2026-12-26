@@ -5,6 +5,7 @@ import re
 from dotenv import load_dotenv
 from google import genai
 from app.index.rerank import search_circular, search_rerank
+from app.index.status import notes
 
 load_dotenv()
 
@@ -29,6 +30,8 @@ Search query:"""
 PROMPT = """You are an assistant answering questions about SEBI circulars.
 Answer ONLY from the numbered sources below. Cite sources inline like [1] or [2][3].
 If the sources do not contain the answer, say exactly: "I could not find this in the indexed circulars."
+If sources disagree, follow the newest one and say in one short sentence that the rule was changed.
+A line starting with "Note:" under a source title says how it relates to other circulars. Do not quote it.
 Answer only what the question asks. Do not add related facts from sources about a different topic.
 Use plain text only: no markdown, no asterisks. Use "- " at the start of list items.
 Be concise. This is not legal or financial advice.
@@ -42,10 +45,15 @@ ANSWER:"""
 
 
 def build_sources(hits):
-    return "\n\n".join(
-        f"[{i}] {h['title']} ({h['date']}, page {h['page']})\n{h['text']}"
-        for i, h in enumerate(hits, start=1)
-    )
+    about = notes([h["circular_id"] for h in hits])
+    blocks = []
+    for i, h in enumerate(hits, start=1):
+        note = about.get(h["circular_id"], {})
+        lines = [f"[{i}] {h['title']} ({h['date']}, page {h['page']})"]
+        lines += [f"Note: now included in {m['title']} ({m['date']})" for m in note.get("covered_by", [])]
+        lines += [f"Note: a newer circular refers to this one: {c['title']} ({c['date']})" for c in note.get("newer", [])]
+        blocks.append("\n".join(lines + [h["text"]]))
+    return "\n\n".join(blocks)
 
 
 def rewrite_for_search(client: genai.Client, question: str) -> str:
@@ -109,8 +117,12 @@ def number_sources(text, hits):
     cite = r"\[\d{1,2}(?:\s*,\s*\d{1,2})*\]"
     text = re.sub(rf"{cite}(?:\s*{cite})*", renumber, text or "")
     text = re.sub(r"[ \t]+([.,;])", r"\1", text)         # space left behind by a removed citation
-    for s in sources:
+    about = notes([h["circular_id"] for h in hits])
+    for cid, s in by_id.items():
         s["pages"].sort()
+        note = about.get(cid, {})
+        s["covered_by"] = note.get("covered_by", [])
+        s["newer"] = [c for c in note.get("newer", []) if c["id"] not in by_id]     # already used in the answer
     return text.strip(), sources
 
 
@@ -143,3 +155,7 @@ if __name__ == "__main__":
             print("Sources:")
         for s in sources:
             print(f"[{s['n']}] {s['title']} ({s['date']}, page {', '.join(map(str, s['pages']))})\n    {s['url']}")
+            for m in s["covered_by"]:
+                print(f"    ! older circular, now included in: {m['title']} ({m['date']})")
+            for c in s["newer"]:
+                print(f"    ! a newer circular refers to this one: {c['title']} ({c['date']})")

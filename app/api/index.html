@@ -384,6 +384,18 @@
   }
   .src a:hover { transform: translateY(-1px); box-shadow: 0 3px 8px var(--primary-glow); }
 
+  .old-notes { margin-top: .75rem; display: grid; gap: .5rem; }
+  .old-note {
+    background: rgba(245, 158, 11, .12);
+    border-left: 3px solid #f59e0b;
+    border-radius: 6px;
+    padding: .55rem .75rem;
+    font-size: .82rem;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .old-note a { color: var(--primary); font-weight: 500; }
+
   .note { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 2.75rem; }
 
   /* --- Floating Help Widget --- */
@@ -1168,6 +1180,8 @@ async function ask() {
           s.append(a);
         });
         card.append(s);
+        const notes = sourceNotes(data.sources);
+        if (notes) card.append(notes);
       }
     }
   } catch (e) {
@@ -1176,6 +1190,36 @@ async function ask() {
 
   btn.disabled = false;
   btn.textContent = "Ask";
+}
+
+// Yellow notes under the sources: this circular is now part of a master circular, or a newer one refers to it
+function sourceNotes(sources) {
+  const box = document.createElement("div");
+  box.className = "old-notes";
+  const add = (start, items, end) => {
+    const links = items.filter(i => /^https?:\/\//.test(i.url || ""));
+    if (!links.length) return;
+    const p = document.createElement("div");
+    p.className = "old-note";
+    p.append("⚠️ " + start);
+    links.forEach((i, n) => {
+      if (n) p.append(n === links.length - 1 ? " and " : ", ");
+      const a = document.createElement("a");
+      a.href = i.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = `${i.title.trim()} (${i.date})`;
+      p.append(a);
+    });
+    p.append(end);
+    box.append(p);
+  };
+  sources.forEach(x => {
+    add(`[${x.n}] is an older circular. It is now included in: `, x.covered_by || [],
+        ". For entities not covered there, the older circular may still apply.");
+    add(`A newer circular refers to [${x.n}]: `, x.newer || [], ". Check it for changes to this rule.");
+  });
+  return box.childElementCount ? box : null;
 }
 
 btn.onclick = ask;

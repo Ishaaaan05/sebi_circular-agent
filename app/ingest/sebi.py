@@ -1,6 +1,5 @@
 import argparse
 import json
-import requests
 import re
 import time
 from datetime import datetime
@@ -11,7 +10,9 @@ import requests
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
 
-LISTING_URL = "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=1&ssid=7&smid=0"
+LISTING_URL = "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=1&ssid={ssid}&smid=0"
+CIRCULARS = {"ssid": "7", "name": "Circulars", "folder": "/legal/circulars/"}
+MASTER_CIRCULARS = {"ssid": "6", "name": "Master Circulars", "folder": "/legal/master-circulars/"}
 HEADERS = {"User-Agent": "Mozilla/5.0 (research project; +https://github.com/Ishaaaan05/sebi_circular-agent)"}
 PDF_DIR = Path("data/raw/sebi")
 META_FILE = Path("data/metadata.jsonl")
@@ -30,31 +31,56 @@ def get(url):
     return r
 
 
-def extract_circular_links(html):
+def download(url, tries=6):
+    """Bytes of a file. SEBI's server can cut a large PDF off part-way, so continue from where it stopped."""
+    data = b""
+    for attempt in range(tries):
+        headers = {"Accept-Encoding": "identity"}
+        if data:
+            headers["Range"] = f"bytes={len(data)}-"
+        try:
+            with SESSION.get(url, timeout=60, stream=True, headers=headers) as r:
+                r.raise_for_status()
+                if r.status_code != 206:
+                    data = b""                           # the server sent the file from the start
+                size = len(data) + int(r.headers.get("Content-Length") or 0)
+                for block in r.iter_content(64 * 1024):
+                    data += block
+            if len(data) >= size:
+                return data
+        except (requests.exceptions.ChunkedEncodingError, requests.exceptions.ConnectionError):
+            pass
+        print(f"[retry] connection cut at {len(data) / 1e6:.1f} MB, continuing")
+        time.sleep(DELAY)
+    raise IOError(f"download still incomplete after {tries} tries")
+
+
+def extract_circular_links(html, section=CIRCULARS):
     soup = BeautifulSoup(html, "html.parser")
     links = []
     for a in soup.find_all("a", href=True):
-        if "/legal/circulars/" in a["href"]:
-            full = urljoin(LISTING_URL, a["href"])
+        if section["folder"] in a["href"]:
+            full = urljoin("https://www.sebi.gov.in/", a["href"])
             if full not in links:
                 links.append(full)
     return links
 
 
-def get_listing_links(pages=1):
+def get_listing_links(pages=1, section=CIRCULARS):
     """Page 1 normal GET se, aage ke pages POST (nextValue = page_index) se."""
-    all_links = extract_circular_links(get(LISTING_URL).text)  # page 1 (cookies bhi set hote hain)
+    listing_url = LISTING_URL.format(ssid=section["ssid"])
+    all_links = extract_circular_links(get(listing_url).text, section)  # page 1 (cookies bhi set hote hain)
     for p in range(1, pages):
         time.sleep(DELAY)
         data = {
             "nextValue": str(p), "next": "n", "search": "", "fromDate": "", "toDate": "",
-            "fromYear": "", "toYear": "", "deptId": "-1", "sid": "1", "ssid": "7",
-            "smid": "0", "ssidhidden": "7", "intmid": "-1", "sText": "Legal",
-            "ssText": "Circulars", "smText": "", "doDirect": "-1",
+            "fromYear": "", "toYear": "", "deptId": "-1", "sid": "1", "ssid": section["ssid"],
+            "smid": "0", "ssidhidden": section["ssid"], "intmid": "-1", "sText": "Legal",
+            "ssText": section["name"], "smText": "", "doDirect": "-1",
         }
         r = SESSION.post(AJAX_URL, data=data, timeout=60,
-                         headers={"Referer": LISTING_URL, "X-Requested-With": "XMLHttpRequest"})
-        links = [l for l in extract_circular_links(r.text) if l not in all_links]
+                         headers={"Referer": listing_url, "X-Requested-With": "XMLHttpRequest"})
+        links = [l for l in extract_circular_links(r.text, section) if l not in all_links]
         if not links:
             print(f"[warn] page {p + 1}: no circular links found (status {r.status_code}).")
             print("Response starts with:", r.text[:300].replace("\n", " "))
@@ -62,6 +88,28 @@ def get_listing_links(pages=1):
         all_links.extend(links)
         print(f"[listing] page {p + 1}: +{len(links)} links")
     return all_links
+
+
+def master_topic(url):
+    """'.../master-circular-for-debenture-trustees-dts-_96073.html' -> 'debenture-trustees-dts'"""
+    slug = url.rsplit("/", 1)[-1].rsplit("_", 1)[0].lower()
+    return re.sub(r"^master-circular-(for|on)-(the-)?", "", slug).strip("-")
+
+
+def latest_masters(links):
+    """SEBI reissues a master circular every year or so. Keep only the newest of each topic (links are newest first).
+
+    The same topic may or may not end in its short form ("debenture-trustees", "debenture-trustees-dts").
+    """
+    kept, topics = [], []
+    for url in links:
+        topic = master_topic(url)
+        if any(f"{topic}-".startswith(f"{t}-") or f"{t}-".startswith(f"{topic}-") for t in topics):
+            continue
+        topics.append(topic)
+        kept.append(url)
+    return kept
+
 
 def circular_id(url):
     m = re.search(r"_(\d+)\.html", url)
@@ -123,10 +171,12 @@ def load_done_ids():
         return {json.loads(line)["id"] for line in f if line.strip()}
 
 
-def main(limit, pages):
+def main(limit, pages, master=False):
     PDF_DIR.mkdir(parents=True, exist_ok=True)
     done = load_done_ids()
-    links = get_listing_links(pages)
+    links = get_listing_links(pages, MASTER_CIRCULARS if master else CIRCULARS)
+    if master:
+        links = latest_masters(links)
     print(f"Found {len(links)} circulars on listing, processing up to {limit}")
 
     saved = 0
@@ -146,14 +196,14 @@ def main(limit, pages):
                 print(f"[skip] no PDF found: {cid} {title[:50]}")
                 continue
 
-            pdf = get(pdf_url)
+            pdf = download(pdf_url)
             time.sleep(DELAY)
-            if not pdf.content.startswith(b"%PDF"):
+            if not pdf.startswith(b"%PDF"):
                 print(f"[skip] not a real PDF: {cid}")
                 continue
 
             pdf_path = PDF_DIR / f"{cid}.pdf"
-            pdf_path.write_bytes(pdf.content)
+            pdf_path.write_bytes(pdf)
 
             reader = PdfReader(str(pdf_path))
             n_pages = len(reader.pages)
@@ -164,6 +214,8 @@ def main(limit, pages):
                 "page_url": page_url, "pdf_url": pdf_url, "pdf_path": str(pdf_path),
                 "pages": n_pages, "text_chars_first2pages": len(sample),
             }
+            if master:
+                record["type"] = "master"
             with open(META_FILE, "a", encoding="utf-8") as f:
                 f.write(json.dumps(record, ensure_ascii=False) + "\n")
 

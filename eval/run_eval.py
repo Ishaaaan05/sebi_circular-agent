@@ -1,14 +1,21 @@
+"""Retrieval check. A master circular that now includes the expected circular also counts as correct
+(data/status.json), because it holds the same rule. Pass --strict to count only the expected circular."""
 import csv
+import json
 import sys
 
 from app.index.rerank import search_rerank
 from app.index.hybrid import search_hybrid
 from app.index.search import search as search_dense
+from app.index.status import STATUS_FILE
 
 K = 5
 
 
-def run(path, mode):
+def run(path, mode, strict=False):
+    covered = {}
+    if not strict and STATUS_FILE.exists():
+        covered = json.loads(STATUS_FILE.read_text(encoding="utf-8"))["covered"]
     # search = (lambda q, k: search_hybrid(q, k)) if mode == "hybrid" else search_dense
     search = {"hybrid": lambda q, k: search_hybrid(q, k),
               "rerank": lambda q, k: search_rerank(q, k, pool=30)}.get(mode, search_dense)
@@ -20,6 +27,7 @@ def run(path, mode):
     for r in rows:
         results = search(r["question"], 30)
         exp = {x.strip() for x in r["expected_circular_id"].split("|")}
+        exp |= {m for x in list(exp) for m in covered.get(x, [])}
 
         ranked = []
         for h in results:
@@ -41,7 +49,7 @@ def run(path, mode):
             misses.append((r["question"], r["expected_circular_id"], "-", ranked[:3]))
 
     n = len(rows)
-    print(f"File: {path} | Mode: {mode} | Questions: {n}")
+    print(f"File: {path} | Mode: {mode}{' (strict)' if strict else ''} | Questions: {n}")
     for k in (1, 3, 5):
         print(f"circular hit@{k}: {c_hits[k]}/{n} = {c_hits[k]/n:.0%}")
     if e_total:
@@ -56,4 +64,4 @@ if __name__ == "__main__":
     # mode = "hybrid" if "--mode" in args and args[args.index("--mode") + 1] == "hybrid" else "dense"
     mode = args[args.index("--mode") + 1] if "--mode" in args else "dense"
     path = next((a for a in args if a.endswith(".csv")), "eval/questions.csv")
-    run(path, mode)
+    run(path, mode, strict="--strict" in args)

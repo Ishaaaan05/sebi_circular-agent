@@ -21,22 +21,31 @@ def _load():
         _bm25 = BM25Okapi([_tok(d) for d in _docs])
 
 
-def search_hybrid(query, k=5, pool=40, rrf_k=60):
+def search_hybrid(query, k=5, pool=40, rrf_k=60, only=None, exclude=None):
+    """`only` / `exclude`: optional sets of circular ids to search in / to leave out."""
     _load()
+    where = None
+    if only:
+        where = {"circular_id": {"$in": sorted(only)}}
+    elif exclude:
+        where = {"circular_id": {"$nin": sorted(exclude)}}
+
+    def allowed(i):
+        cid = _metas[i]["circular_id"]
+        return (not only or cid in only) and (not exclude or cid not in exclude)
+
     scores = _bm25.get_scores(_tok(query))
-    bm25_rank = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)[:pool]
+    bm25_rank = sorted(filter(allowed, range(len(scores))), key=lambda i: scores[i], reverse=True)[:pool]
     bm25_ids = [_ids[i] for i in bm25_rank]
 
-    text_to_id = {d: i for i, d in zip(_ids, _docs)}
-    dense_ids = [text_to_id.get(h["text"]) for h in dense_search(query, k=pool)]
+    dense_ids = [h["id"] for h in dense_search(query, k=pool, where=where)]
 
     fused = {}
     for rank, cid in enumerate(bm25_ids):
         fused[cid] = fused.get(cid, 0) + 1 / (rrf_k + rank + 1)
     for rank, cid in enumerate(dense_ids):
-        if cid:
-            fused[cid] = fused.get(cid, 0) + 1 / (rrf_k + rank + 1)
+        fused[cid] = fused.get(cid, 0) + 1 / (rrf_k + rank + 1)
 
     idx = {cid: i for i, cid in enumerate(_ids)}
     top = sorted(fused, key=fused.get, reverse=True)[:k]
-    return [{"text": _docs[idx[c]], "distance": None, **_metas[idx[c]]} for c in top]
+    return [{"text": _docs[idx[c]], "distance": None, **_metas[idx[c]]} for c in top if c in idx]

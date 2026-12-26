@@ -8,6 +8,8 @@ not contain the answer, it says so instead of guessing.
 
 - Cited answers over ~200 SEBI circulars: hybrid BM25 + dense retrieval with a cross-encoder reranker.
   It says "I could not find this in the indexed circulars" when the answer is not there.
+- Knows which circulars are out of date: if a cited circular is now part of a master circular, or a newer
+  circular refers to it, a yellow note under the answer says so and links to it.
 - Chat UI with live question suggestions (matched against circular titles), dark mode and a copy button.
 - Calendar tab: publish dates of all indexed circulars. Click a date, or choose a From/To range, to see the
   circulars, open them on SEBI, or ask a question about just one of them.
@@ -34,6 +36,9 @@ not contain the answer, it says so instead of guessing.
   and emails a digest. It does not update your local index.
 - To update the local index used by the chat UI, run (weekly is enough):
   `python -m app.agent.run --new --limit 25`
+- To add SEBI's master circulars (the newest one of each topic) to the local index, run
+  `python -m app.ingest.add_master`. The daily job does not check for these yet.
+- After adding circulars, run `python -m app.index.status` to update the out-of-date notes.
 - If stored publish dates do not match the month in the circular's URL, list them with
   `python -m app.ingest.fix_dates --dry-run` and repair them (metadata and Chroma) by running it without the flag.
 
@@ -45,9 +50,13 @@ not contain the answer, it says so instead of guessing.
    (`BAAI/bge-small-en-v1.5` via fastembed) and stored in Chroma.
 3. **Retrieve:** hybrid search (BM25 + dense embeddings, fused with Reciprocal Rank Fusion),
    followed by a cross-encoder reranker (`ms-marco-MiniLM-L-6-v2`).
-4. **Answer:** top chunks are passed to a Gemini model, which must answer only from the sources
+   Master circulars are long and repeat many circulars, so they are searched separately and fill at most half
+   of the results.
+4. **Out-of-date notes:** each master circular ends with a list of the circulars it replaces. Their numbers are
+   matched with the indexed circulars, without an LLM (`app/index/status.py`, saved in `data/status.json`).
+5. **Answer:** top chunks are passed to a Gemini model, which must answer only from the sources
    and cite them as [1], [2]. Only cited sources are shown, numbered to match the answer (one number per circular).
-5. **UI:** FastAPI backend with a simple chat page.
+6. **UI:** FastAPI backend with a simple chat page.
 
 ## Monitoring agent
 
@@ -81,8 +90,8 @@ pip install pytest httpx
 python -m pytest -v
 ```
 
-87 automated tests (no internet or LLM needed) check chunking, circular-page parsing (including regression
-tests for uppercase `.PDF` links and wrong publish dates), the date repair script, the Monday heartbeat, retry of failed summaries, date validation in the agent, the API endpoints (including the calendar and
+107 automated tests (no internet or LLM needed) check chunking, circular-page parsing (including regression
+tests for uppercase `.PDF` links and wrong publish dates), the date repair script, the Monday heartbeat, retry of failed summaries, out-of-date notes, date validation in the agent, the API endpoints (including the calendar and
 single-circular questions), question suggestions
 and the HTML email.
 
@@ -97,6 +106,18 @@ differences as indicative, not as precise accuracy.
 | Dense               | 81%   | 90%   | 90%   | 81%        |
 | Hybrid (BM25+dense) | 86%   | 86%   | 95%   | 81%        |
 | Hybrid + rerank     | 90%   | 100%  | 100%  | 100%       |
+
+These were measured on circulars only. Adding 25 long master circulars (9,251 extra chunks) crowded out the
+shorter circulars, and searching the two groups separately fixed most of it (hybrid + rerank, same 21 questions):
+
+| Index and search                                   | hit@1 | hit@3 | hit@5 | evidence@5 |
+|----------------------------------------------------|-------|-------|-------|------------|
+| With master circulars, searched together           | 76%   | 95%   | 100%  | 81%        |
+| With master circulars, searched separately         | 76%   | 95%   | 100%  | 95%        |
+| Same, a master circular that replaced the expected circular also counts | 90% | 100% | 100% | 95% |
+
+Adding the circular's title to every chunk was also tried (keyword search, reranker, or both; 64 questions).
+It did not find more evidence in the top 8 (39 of 44 without titles, 36 to 39 with the variants tried), so it was left out.
 
 - `hit@k`: the correct circular appears in the top k results.
 - `evidence@5`: a retrieved chunk of the correct circular contains the keyword the answer depends on.
@@ -139,8 +160,8 @@ python -m eval.run_eval eval/questions_final.csv --mode rerank
 ## Limitations
 
 - Scanned (image-only) PDFs have no extractable text and are skipped; OCR is not added yet.
-- No logic yet for circulars that supersede or amend earlier ones, so older circulars can appear
-  alongside newer ones.
+- Out-of-date notes come only from master circulars. An ordinary circular that changes another ordinary
+  circular is not detected yet. A replaced circular may still apply to entities the master circular does not cover.
 - Only SEBI circulars are indexed (about 200 recent ones), not RBI or older documents.
 - LLM answers and extracted effective dates or deadlines can be incomplete, and the calendar shows publish
   dates only. Always check the original circular; this is not legal or financial advice.

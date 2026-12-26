@@ -1164,7 +1164,7 @@ async function ask() {
           a.href = x.url;
           a.target = "_blank";
           a.rel = "noopener";
-          a.textContent = `📄 ${x.title} (${x.date}, p.${x.page})`;
+          a.textContent = `[${x.n}] ${x.title} (${x.date}, p.${x.pages.join(", ")})`;
           s.append(a);
         });
         card.append(s);
@@ -1430,4 +1430,4 @@ document.addEventListener("keydown", e => {
 });
 </script>
 </body>
-</html>
+</html>

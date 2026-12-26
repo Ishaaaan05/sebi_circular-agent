@@ -5,6 +5,8 @@ from email.message import EmailMessage
 
 from dotenv import load_dotenv
 
+from app.agent.graph import CUT_MARK
+
 load_dotenv()
 
 
@@ -75,7 +77,11 @@ def build_html(states, day):
                     '<span style="color:#94a3b8">(suggested, not verified)</span>'
                     f'<ul style="margin:4px 0 0 18px;padding:0">{items}</ul></div>'
                 )
-            body = badge + '<table style="margin-top:8px;border-collapse:collapse;width:100%">' + rows + "</table>" + related
+            note = ""
+            if CUT_MARK in st.get("text", ""):
+                note = ('<div style="margin-top:10px;font-size:13px;color:#b45309">Very long circular: its middle part '
+                        'was not read. Check the original for dates.</div>')
+            body = badge + '<table style="margin-top:8px;border-collapse:collapse;width:100%">' + rows + "</table>" + note + related
         cards.append(
             '<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;padding:16px;margin:14px 0">'
             + head + body + "</div>"
@@ -89,4 +95,4 @@ def build_html(states, day):
         + '<div style="color:#94a3b8;font-size:12px;margin-top:16px">Generated automatically by SEBI Circular Assistant. '
         "Summaries are produced by an LLM and may miss details. Not legal or financial advice. "
         "Always check the original circular.</div></div></div>"
-    )
+    )

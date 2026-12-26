@@ -13,6 +13,9 @@ from app.index.rerank import search_rerank
 load_dotenv()
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
+MAX_CHARS = 400_000     # about 100k tokens; only a very long circular is cut, and the digest then says so
+CUT_MARK = "\n[... middle of the circular left out ...]\n"
+
 TOPICS = [
     "Mutual Funds", "Markets & Trading", "KYC & Investor Protection", "Foreign Investors (FPI)",
     "Alternative Investments (AIF/SIF)", "REITs & InvITs", "Debt & Securitisation",
@@ -25,7 +28,7 @@ Return ONLY JSON with these keys:
 - "summary": 1-2 sentences, plain English, what changed
 - "applies_to": who must comply (short)
 - "effective_date": ONLY if the text explicitly says when the circular comes into force or takes effect (e.g. "with immediate effect", "with effect from ..."), copied exactly. Do NOT use the date the circular was issued. Otherwise null.
-- "deadline": ONLY a date or period by which regulated entities must comply or implement, stated explicitly in the text, copied exactly. Do NOT use the issue date. Otherwise null.
+- "deadline": ONLY a date or period by which regulated entities must comply or implement, stated explicitly in the text, copied exactly. If there are several, copy only the earliest one. Do NOT use the issue date. Otherwise null.
 
 TITLE: {title}
 TEXT:
@@ -49,11 +52,13 @@ class State(TypedDict, total=False):
 
 
 def load_text(record):
+    """Full text of the circular. A deadline is often in the middle, so nothing is dropped below MAX_CHARS."""
     pages = extract_pages(record["pdf_path"])
     full = " ".join(t for _, t in pages)
-    if len(full) <= 7000:
+    if len(full) <= MAX_CHARS:
         return full
-    return full[:3500] + "\n[...]\n" + full[-3500:]
+    half = MAX_CHARS // 2
+    return full[:half] + CUT_MARK + full[-half:]
 
 
 def extract(state):
@@ -141,6 +146,8 @@ def render(state):
             f"**Effective date:** {ex.get('effective_date') or 'not stated in the circular'}",
             f"**Deadline:** {ex.get('deadline') or 'not stated in the circular'}",
         ]
+        if CUT_MARK in state.get("text", ""):
+            lines.append("**Note:** very long circular, its middle part was not read. Check the original for dates.")
         if state.get("related"):
             lines.append("**Related earlier circulars (checked by LLM from titles):**")
             lines += [f"- {r['title']} ({r['date']}) {r['url']}" for r in state["related"]]

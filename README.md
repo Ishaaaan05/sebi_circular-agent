@@ -46,7 +46,7 @@ not contain the answer, it says so instead of guessing.
 3. **Retrieve:** hybrid search (BM25 + dense embeddings, fused with Reciprocal Rank Fusion),
    followed by a cross-encoder reranker (`ms-marco-MiniLM-L-6-v2`).
 4. **Answer:** top chunks are passed to a Gemini model, which must answer only from the sources
-   and cite them as [1], [2]. Only cited sources are shown.
+   and cite them as [1], [2]. Only cited sources are shown, numbered to match the answer (one number per circular).
 5. **UI:** FastAPI backend with a simple chat page.
 
 ## Monitoring agent
@@ -54,11 +54,14 @@ not contain the answer, it says so instead of guessing.
 A LangGraph agent checks SEBI's latest circulars, downloads and indexes new ones, and emails a digest.
 For each new circular it:
 
-1. extracts topic, summary, who it applies to, effective date and deadline (Gemini, JSON output);
+1. reads the full text (above 400,000 characters the middle is left out and the digest says so) and extracts topic, summary, who it applies to, effective date and deadline (Gemini, JSON output);
 2. validates the output: dates are kept only if they appear in the circular text near cue words
    such as "force", "effect" or "within" (otherwise shown as "not found"), with one retry on failure;
 3. finds possibly related earlier circulars (retrieval, then an LLM check on titles);
 4. renders an HTML digest and sends it by email (Gmail SMTP).
+
+If a summary fails (for example, the LLM quota is used up), the circular is kept in `data/raw/pending.json` and tried
+again on the next `--new` run, up to 5 runs in total.
 
 It runs daily via GitHub Actions (`.github/workflows/daily.yml`), scheduled for 08:00 IST (GitHub may start
 it a few hours later), with the index cached between runs. Related circulars are suggestions, not a verified supersession relationship.
@@ -77,8 +80,8 @@ pip install pytest httpx
 python -m pytest -v
 ```
 
-68 automated tests (no internet or LLM needed) check chunking, circular-page parsing (including regression
-tests for uppercase `.PDF` links and wrong publish dates), the date repair script, the Monday heartbeat, date validation in the agent, the API endpoints (including the calendar and
+79 automated tests (no internet or LLM needed) check chunking, circular-page parsing (including regression
+tests for uppercase `.PDF` links and wrong publish dates), the date repair script, the Monday heartbeat, retry of failed summaries, date validation in the agent, the API endpoints (including the calendar and
 single-circular questions), question suggestions
 and the HTML email.
 

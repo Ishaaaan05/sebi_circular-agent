@@ -1,83 +1,3 @@
-# import argparse
-# import os
-# import re
-
-# from dotenv import load_dotenv
-# from google import genai
-# from app.index.rerank import search_rerank
-
-# load_dotenv()
-
-# MODEL = os.getenv("GEMINI_MODEL", "gemini-flash-latest")
-
-# PROMPT = """You are an assistant answering questions about SEBI circulars.
-# Answer ONLY from the numbered sources below. Cite sources inline like [1] or [2][3].
-# If the sources do not contain the answer, say exactly: "I could not find this in the indexed circulars."
-# Answer only what the question asks. Do not add related facts from sources about a different topic.
-# Use plain text only: no markdown, no asterisks. Use "- " at the start of list items.
-# Be concise. This is not legal or financial advice.
-
-# SOURCES:
-# {sources}
-
-# QUESTION: {question}
-
-# ANSWER:"""
-
-
-# def build_sources(hits):
-#     return "\n\n".join(
-#         f"[{i}] {h['title']} ({h['date']}, page {h['page']})\n{h['text']}"
-#         for i, h in enumerate(hits, start=1)
-#     )
-
-
-# def answer(question, k=6):
-#     hits = search_rerank(question, k=k)
-#     client = genai.Client()  # GEMINI_API_KEY .env se aata hai
-#     resp = client.models.generate_content(
-#         model=MODEL,
-#         contents=PROMPT.format(sources=build_sources(hits), question=question),
-#     )
-#     return resp.text, hits
-
-
-# def list_models():
-#     client = genai.Client()
-#     for m in client.models.list():
-#         if "generateContent" in (getattr(m, "supported_actions", None) or []):
-#             print(m.name)
-
-
-# if __name__ == "__main__":
-#     ap = argparse.ArgumentParser()
-#     ap.add_argument("question", nargs="*")
-#     ap.add_argument("--list-models", action="store_true")
-#     args = ap.parse_args()
-
-#     if args.list_models:
-#         list_models()
-#     else:
-#         q = " ".join(args.question) or "Can mutual funds borrow money?"
-#         try:
-#             text, hits = answer(q)
-#         except Exception as e:
-#             print("LLM call failed:", str(e)[:400])
-#             raise SystemExit(1)
-
-#         print("\n" + text.strip() + "\n")
-
-#         cited = sorted({int(n) for n in re.findall(r"\[(\d+)\]", text) if 1 <= int(n) <= len(hits)})
-#         seen = set()
-#         if cited:
-#             print("Sources:")
-#         for n in cited:
-#             h = hits[n - 1]
-#             if h["circular_id"] in seen:
-#                 continue
-#             seen.add(h["circular_id"])
-#             print(f"- {h['title']} ({h['date']}, page {h['page']})\n  {h['page_url']}")
-
 import argparse
 import os
 import re
@@ -161,6 +81,39 @@ def answer(question, k=8, circular_id=None):
     return resp.text, hits
 
 
+def number_sources(text, hits):
+    """Renumber citations so that [1], [2] in the answer match the source list, one number per circular.
+
+    The model cites chunks, and several chunks can come from one circular. Returns (answer text, sources).
+    """
+    sources, by_id = [], {}
+
+    def renumber(match):
+        numbers = []
+        for n in map(int, re.findall(r"\d+", match.group(0))):
+            if not 1 <= n <= len(hits):
+                continue                                  # the model cited a source that does not exist
+            h = hits[n - 1]
+            src = by_id.get(h["circular_id"])
+            if src is None:
+                src = {"n": len(sources) + 1, "title": h["title"], "date": h["date"], "pages": [], "url": h["page_url"]}
+                by_id[h["circular_id"]] = src
+                sources.append(src)
+            if h["page"] not in src["pages"]:
+                src["pages"].append(h["page"])
+            if src["n"] not in numbers:
+                numbers.append(src["n"])
+        return "".join(f"[{n}]" for n in numbers)
+
+    # a run of citations such as [2][8] or [2, 8] is handled together, so it cannot become [1][1]
+    cite = r"\[\d{1,2}(?:\s*,\s*\d{1,2})*\]"
+    text = re.sub(rf"{cite}(?:\s*{cite})*", renumber, text or "")
+    text = re.sub(r"[ \t]+([.,;])", r"\1", text)         # space left behind by a removed citation
+    for s in sources:
+        s["pages"].sort()
+    return text.strip(), sources
+
+
 def list_models():
     client = _get_client()
     for m in client.models.list():
@@ -184,15 +137,9 @@ if __name__ == "__main__":
             print("LLM call failed:", str(e)[:400])
             raise SystemExit(1)
 
-        print("\n" + text.strip() + "\n")
-
-        cited = sorted({int(n) for n in re.findall(r"\[(\d+)\]", text) if 1 <= int(n) <= len(hits)})
-        seen = set()
-        if cited:
+        text, sources = number_sources(text, hits)
+        print("\n" + text + "\n")
+        if sources:
             print("Sources:")
-        for n in cited:
-            h = hits[n - 1]
-            if h["circular_id"] in seen:
-                continue
-            seen.add(h["circular_id"])
-            print(f"- {h['title']} ({h['date']}, page {h['page']})\n  {h['page_url']}")
+        for s in sources:
+            print(f"[{s['n']}] {s['title']} ({s['date']}, page {', '.join(map(str, s['pages']))})\n    {s['url']}")

@@ -1261,7 +1261,8 @@ async function ask() {
   btn.textContent = "Ask";
 }
 
-// Yellow notes under the sources: this circular is now part of a master circular, or a newer one refers to it
+// Yellow notes under the sources: these circulars are now part of a master circular, or a newer one changes them.
+// Sources with the same note share one line, so a link is not repeated for every source.
 function sourceNotes(sources) {
   const box = document.createElement("div");
   box.className = "old-notes";
@@ -1283,19 +1284,32 @@ function sourceNotes(sources) {
     p.append(end);
     box.append(p);
   };
-  sources.forEach(x => {
-    add(`[${x.n}] is an older circular. It is now included in: `, x.covered_by || [],
-        ". For entities not covered there, the older circular may still apply.");
-    const h = x.history;
-    if (h && h.latest) add(`A later circular on the same rule as [${x.n}]: `, [h.latest], ". Check it for a new deadline or changes.");
-    if (h) {
-      const row = document.createElement("div");
-      const b = linkButton(`🕘 See how the rule in [${x.n}] changed (${h.steps} circulars)`, () => openRule(h.id));
-      row.className = "home-more";
-      row.append(b);
-      box.append(row);
-    }
-    add(`A newer circular refers to [${x.n}]: `, x.newer || [], ". Check it for changes to this rule.");
+  const cite = ns => ns.map(n => `[${n}]`).join(", ").replace(/, ([^,]*)$/, " and $1");
+  // [[source numbers, [circulars]]]: circulars that belong to the same sources are put together
+  const grouped = pick => {
+    const byUrl = new Map(), bySources = new Map();
+    sources.forEach(x => pick(x).forEach(c => {
+      if (!byUrl.has(c.url)) byUrl.set(c.url, { c, ns: [] });
+      const ns = byUrl.get(c.url).ns;
+      if (!ns.includes(x.n)) ns.push(x.n);
+    }));
+    byUrl.forEach(({ c, ns }) => {
+      if (!bySources.has(cite(ns))) bySources.set(cite(ns), [ns, []]);
+      bySources.get(cite(ns))[1].push(c);
+    });
+    return [...bySources.values()];
+  };
+  grouped(x => x.covered_by || []).forEach(([ns, items]) =>
+    add(`${cite(ns)} ${ns.length > 1 ? "are older circulars" : "is an older circular"}, now included in: `, items,
+        `. For entities not covered there, ${ns.length > 1 ? "they" : "it"} may still apply.`));
+  grouped(x => [...(x.history && x.history.latest ? [x.history.latest] : []), ...(x.newer || [])]).forEach(([ns, items]) =>
+    add(`Newer than ${cite(ns)}, on a related rule: `, items, ". Check for a new deadline or changes."));
+  const rules = new Map();
+  sources.filter(x => x.history).forEach(x => rules.set(x.history.id, [...(rules.get(x.history.id) || []), x]));
+  rules.forEach((xs, id) => {
+    const row = el("div", "home-more", linkButton(
+      `🕘 See how the rule in ${cite(xs.map(x => x.n))} changed (${xs[0].history.steps} circulars)`, () => openRule(id)));
+    box.append(row);
   });
   return box.childElementCount ? box : null;
 }

@@ -54,9 +54,10 @@ not contain the answer, it says so instead of guessing.
 A LangGraph agent checks SEBI's latest circulars, downloads and indexes new ones, and emails a digest.
 For each new circular it:
 
-1. reads the full text (above 400,000 characters the middle is left out and the digest says so) and extracts topic, summary, who it applies to, effective date and deadline (Gemini, JSON output);
+1. reads the full text (above 400,000 characters the middle is left out and the digest says so) and extracts topic, summary, who it applies to, effective date, deadline and repeating duties
+   such as "report every advertisement within three working days" (Gemini, JSON output);
 2. validates the output: dates are kept only if they appear in the circular text near cue words
-   such as "force", "effect" or "within" (otherwise shown as "not found"), with one retry on failure;
+   such as "force", "effect" or "within" (otherwise shown as "not found"), with one retry on failure. A repeating duty is kept only if its time limit is in the text word for word;
 3. finds possibly related earlier circulars (retrieval, then an LLM check on titles);
 4. renders an HTML digest and sends it by email (Gmail SMTP).
 
@@ -80,7 +81,7 @@ pip install pytest httpx
 python -m pytest -v
 ```
 
-79 automated tests (no internet or LLM needed) check chunking, circular-page parsing (including regression
+87 automated tests (no internet or LLM needed) check chunking, circular-page parsing (including regression
 tests for uppercase `.PDF` links and wrong publish dates), the date repair script, the Monday heartbeat, retry of failed summaries, date validation in the agent, the API endpoints (including the calendar and
 single-circular questions), question suggestions
 and the HTML email.

@@ -29,10 +29,14 @@ Return ONLY JSON with these keys:
 - "applies_to": who must comply (short)
 - "effective_date": ONLY if the text explicitly says when the circular comes into force or takes effect (e.g. "with immediate effect", "with effect from ..."), copied exactly. Do NOT use the date the circular was issued. Otherwise null.
 - "deadline": ONLY a date or period by which regulated entities must comply or implement, stated explicitly in the text, copied exactly. If there are several, copy only the earliest one. Do NOT use the issue date. Otherwise null.
+- "recurring": duties that regulated entities must repeat (each time an event happens, or every month, quarter or year), most important first, at most 3. Each item is {{"duty": what must be done and to whom it is sent, short plain English, without the time limit, "when": ONLY the time limit, copied exactly from the text, e.g. "within three working days"}}. Do NOT include one-time implementation steps, or duties of SEBI, supervisory bodies or stock exchanges, unless the circular is addressed only to them. Otherwise [].
 
 TITLE: {title}
 TEXT:
 {text}"""
+
+MAX_RECURRING = 3
+TIME_WORDS = r"(day|week|fortnight|month|quarter|half[- ]year|year|annual|daily|hour|immediately)"
 
 CUES = {
     "effective_date": r"(force|effect|effective|implement|applicable|w\.e\.f)",
@@ -73,6 +77,29 @@ def extract(state):
         return {"extraction": None, "attempts": attempts, "error": str(e)[:150]}
 
 
+def _clean(text):
+    """Single spaces, no footnote marks glued to a word ("three working days1 of" in the PDF text)."""
+    return re.sub(r"([A-Za-z])\d{1,2}\b", r"\1", re.sub(r"\s+", " ", str(text))).strip()
+
+
+def _norm(text):
+    return _clean(text).lower()
+
+
+def valid_recurring(items, text):
+    """Keep a repeating duty only if its time limit is really in the circular, word for word."""
+    norm, out = _norm(text), []
+    for item in items if isinstance(items, list) else []:
+        if not isinstance(item, dict):
+            continue
+        duty, when = item.get("duty"), item.get("when")
+        if not (isinstance(duty, str) and duty.strip() and isinstance(when, str) and when.strip()):
+            continue
+        if re.search(TIME_WORDS, _norm(when)) and re.search(rf"(?<!\w){re.escape(_norm(when))}(?!\w)", norm):
+            out.append({"duty": duty.strip().rstrip("."), "when": _clean(when)})
+    return out[:MAX_RECURRING]
+
+
 def validate(state):
     ex = state.get("extraction")
     if not ex:
@@ -87,6 +114,9 @@ def validate(state):
         spots = [m.start() for m in re.finditer(re.escape(v), norm)]
         if not any(re.search(cue, norm[max(0, p - 120): p + len(v) + 120]) for p in spots):
             ex[key] = None  # date text me hai par sahi context me nahi, to hata di
+    ex["recurring"] = valid_recurring(ex.get("recurring"), state["text"])
+    if ex.get("deadline") and _norm(ex["deadline"]) in [_norm(r["when"]) for r in ex["recurring"]]:
+        ex["deadline"] = None  # repeats every month or quarter, so it is not the deadline for this circular
     return {"extraction": ex if ok else None}
 
 
@@ -146,6 +176,9 @@ def render(state):
             f"**Effective date:** {ex.get('effective_date') or 'not stated in the circular'}",
             f"**Deadline:** {ex.get('deadline') or 'not stated in the circular'}",
         ]
+        if ex.get("recurring"):
+            lines.append("**Repeating duties:**")
+            lines += [f"- {r['duty']}: {r['when']}" for r in ex["recurring"]]
         if CUT_MARK in state.get("text", ""):
             lines.append("**Note:** very long circular, its middle part was not read. Check the original for dates.")
         if state.get("related"):

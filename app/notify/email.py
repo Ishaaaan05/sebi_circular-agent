@@ -65,6 +65,9 @@ def build_html(states, day):
                 _row("Effective date", _e(eff) if eff else '<span style="color:#94a3b8">not stated in the circular</span>'),
                 _row("Deadline", _e(ddl) if ddl else '<span style="color:#94a3b8">not stated in the circular</span>', hl=bool(ddl)),
             ])
+            if ex.get("recurring"):
+                duties = "<br>".join(f'{_e(r["duty"])}: <b>{_e(r["when"])}</b>' for r in ex["recurring"])
+                rows += _row("Repeating duties", duties, hl=True)
             related = ""
             if st.get("related"):
                 items = "".join(

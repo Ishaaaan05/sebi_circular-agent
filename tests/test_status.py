@@ -52,6 +52,15 @@ def test_only_listed_circulars_are_covered():
     assert status.find_links(records, pages) == {"covered": {"listed": ["M"]}, "later": {}}
 
 
+def test_list_with_a_number_cut_short():
+    # list of the Merchant Bankers master circular: ".../I/1796/20 dated January 02, 2026"
+    number = "HO/49/11/11(106)2025-CFD-RAC-DIL3/I/1796/2026"
+    listed = "26. SEBI Circular No. HO/49/11/11(106)2025-CFD-RAC- DIL3/I/1796/20 dated January 02, 2026 Specification"
+    assert status.listed_with_short_year(number, "2026-01-02", listed)
+    assert not status.listed_with_short_year(number, "2026-01-03", listed)
+    assert not status.listed_with_short_year(number.replace("1796", "1797"), "2026-01-02", listed)
+
+
 def test_newer_circular_that_refers_to_a_master_circular():
     ia = rec("IA", "2026-02-06", "Master Circular for Investment Advisers", type="master")
     records = [MASTER, ia, rec("ra_only", "2026-10-23"), rec("other", "2026-10-24")]

@@ -1618,9 +1618,17 @@ async function loadHome() {
   } catch { return; }
   const card = (title, cls, rows) => rows.length && homeEl.append(el("section", "home-card " + cls, el("h2", "", title), ...rows));
   const more = r => r.timeline ? linkButton("See how this rule changed", () => openRule(r.timeline)) : null;
-  card("Coming up", "wide", data.upcoming.map(d => el("div", "home-row",
+  const dates = data.upcoming.map(d => el("div", "home-row", d.about ? "about " : null,
     when(d.date), daysLeft(d.date), el("div", "", shorten(d.text, 220)),
-    el("div", "home-sub", sebiLink(d.link, d.title)), el("div", "home-sub", more(d)))));
+    d.about ? el("div", "home-sub", "The circular gives only a period; this date is counted from its publish date.") : null,
+    el("div", "home-sub", sebiLink(d.link, d.title)), el("div", "home-sub", more(d))));
+  const rest = dates.slice(4);
+  rest.forEach(row => row.hidden = true);
+  if (rest.length) {
+    const all = linkButton(`Show all ${dates.length} dates`, () => { rest.forEach(row => row.hidden = false); all.remove(); });
+    dates.push(all);
+  }
+  card("Coming up", "wide", dates);
   card("Deadlines moved recently", "", data.moved.map(m => {
     const p = m.step.points.find(p => p.date) || m.step.moves[0];
     return el("div", "home-row", linkButton(m.title, () => openRule(m.timeline)),

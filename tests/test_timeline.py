@@ -123,6 +123,42 @@ def test_all_duties_of_a_date_that_was_moved_without_a_table_are_dropped():
     assert [(d["id"], d["date"]) for d in result["dates"]] == [("ext", "2026-09-07")]
 
 
+def test_a_duty_is_recognised_by_the_clause_that_the_table_names():
+    # circular 98831, para 11.2.1: the table of circular 102083 calls it "Transfer of activities ... Clause 11.2.1"
+    text = ("11.2.1. The activities shall be ring-fenced. The segregation shall be done on or before July 03, 2026. "
+            "11.2.2. A report shall be sent on or before July 03, 2026.")
+    found = timeline.date_sentences(MB[0], text)["2026-07-03"]
+    left = timeline.not_moved(found, ["Transfer of activities in terms of Clause 11.2.1 of the MB Circular"], "", text)
+    assert len(left) == 1 and "A report shall be sent" in left[0]
+
+
+def test_wef_and_a_window_give_a_date():
+    r = rec("w", "2026-01-30", "Special window")
+    assert timeline.key_dates(r, "The NAV shall be used as the base price w.e.f. April 01, 2027. Next.")[0][0] == "2027-04-01"
+    # circular 99411
+    window = "This special window shall be open for a period of one year from February 05, 2026 to February 04, 2027."
+    assert [d for d, _ in timeline.key_dates(r, window)] == ["2027-02-04"]
+
+
+@pytest.mark.parametrize("sentence, day", [
+    ("The provisions of this circular shall come into force, within 90 days from the date of issuance.", "2027-03-23"),
+    ("The intermediary shall within three (3) months from the date of issuance of this circular, inform KRAs.", "2027-03-23"),
+    ("It shall take effect after a period of two years from the date of this circular.", "2028-12-23"),
+    ("A public issue may be opened within twelve months from the date of issuance of observations by SEBI.", None),
+    ("Report within five working days from the date of account closure of a client.", None),
+    ("It shall be implemented within 3 months from date of issuance of this circular i.e. by March 21, 2027.", None),   # has a date
+])
+def test_date_counted_from_a_period(sentence, day):
+    r = rec("p", "2026-12-23", "Framework for deployment of funds")
+    assert list(timeline.counted_dates(r, sentence)) == ([day] if day else [])
+
+
+def test_month_end_and_label():
+    assert timeline.add_period("2026-12-31", 2, "month") == "2027-02-28"
+    [d] = build([(rec("p", "2026-12-23", "Framework"), "This circular shall come into force after 45 days from the date of issuance.")])["dates"]
+    assert (d["date"], d["about"]) == ("2027-02-06", True)
+
+
 def test_deadline_moved_again_by_a_circular_that_names_only_the_master_circular():
     # circular 106170 names the Merchant Bankers master circular, which lists circular 102083
     again = (rec("mb3", "2026-12-09", "Extension of timelines for Separate Business Unit"),
@@ -191,3 +227,14 @@ def test_answers_point_to_the_later_circular(saved):
     _, sources = answer_mod.number_sources("A [1][2].", [hit("base"), hit("ext")])
     assert [s["history"]["latest"] for s in sources] == [None, None]                                 # already cited
     assert answer_mod.number_sources("A [1].", [hit("other")])[1][0]["history"] is None
+
+
+def test_answer_gets_the_date_of_a_later_circular(saved, monkeypatch):
+    # search found only the old circular; its extension moved September 1 to September 7
+    chunk = {"circular_id": "ext", "title": "Extension", "date": "2026-08-28", "page": 2, "page_url": "u", "text": EXTENSION[1]}
+    monkeypatch.setattr(answer_mod, "circular_chunks", lambda cid: [chunk] if cid == "ext" else [])
+    extra = answer_mod.date_sources([hit("base")])
+    assert [(e["circular_id"], e["page"]) for e in extra] == [("ext", 2)]
+    assert "7th September 2026" in extra[0]["text"]
+    _, sources = answer_mod.number_sources("From September 7 [2].", [hit("base")] + extra)
+    assert [s["title"] for s in sources] == ["Extension"]

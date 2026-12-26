@@ -5,8 +5,9 @@ import re
 from dotenv import load_dotenv
 from google import genai
 from app.index.rerank import search_circular, search_rerank
-from app.index.status import notes
-from app.index.timeline import history
+from app.index.search import circular_chunks
+from app.index.status import moved_after_master, notes
+from app.index.timeline import date_facts, history, later_steps
 
 load_dotenv()
 
@@ -32,6 +33,8 @@ PROMPT = """You are an assistant answering questions about SEBI circulars.
 Answer ONLY from the numbered sources below. Cite sources inline like [1] or [2][3].
 If the sources do not contain the answer, say exactly: "I could not find this in the indexed circulars."
 If sources disagree, follow the newest one and say in one short sentence that the rule was changed.
+For a question about a date or deadline, compare all sources on that rule: a later circular can move the date again or
+replace the rule. Give the date that applies now, not an earlier one.
 A line starting with "Note:" under a source title says how it relates to other circulars. Do not quote it.
 Answer only what the question asks. Do not add related facts from sources about a different topic.
 Use plain text only: no markdown, no asterisks. Use "- " at the start of list items.
@@ -43,6 +46,40 @@ SOURCES:
 QUESTION: {question}
 
 ANSWER:"""
+
+
+MAX_DATE_CIRCULARS = 12
+
+
+def _page_of(sentence, chunks):
+    """Page of the chunk that has the start (or else the end) of the sentence."""
+    for part in (sentence[:60], sentence[:25], sentence[-40:]):
+        for c in chunks:
+            if part in c["text"]:
+                return c["page"]
+    return None
+
+
+def date_sources(hits):
+    """Extra sources: the sentences that set dates, from the circulars found and from later circulars on the same rule.
+
+    Search finds the right circular, but often not the chunk with its date, or only the circular whose deadline was
+    moved later. Without these sources the answer would give the old date.
+    """
+    ids = list(dict.fromkeys(h["circular_id"] for h in hits))
+    later = [s["id"] for cid in ids for s in later_steps(cid)] + [c for cid in ids for c in moved_after_master(cid)]
+    out = []
+    for cid in list(dict.fromkeys(later + ids))[:MAX_DATE_CIRCULARS]:
+        facts = date_facts(cid)
+        chunks = circular_chunks(cid) if facts else []
+        pages = {}
+        for f in facts:
+            page = _page_of(f["find"], chunks)
+            if page is not None:
+                pages.setdefault(page, []).append(f["text"][:900])
+        for page, texts in sorted(pages.items()):
+            out.append({**chunks[0], "page": page, "text": "Dates in this circular:\n" + "\n".join(f"- {t}" for t in texts)})
+    return out
 
 
 def build_sources(hits):
@@ -86,6 +123,7 @@ def answer(question, k=8, circular_id=None):
         client = _get_client()
         search_q = rewrite_for_search(client, question)
         hits = search_rerank(search_q, k=k)
+        hits = hits + date_sources(hits)
     resp = client.models.generate_content(
         model=MODEL,
         contents=PROMPT.format(sources=build_sources(hits), question=question),

@@ -62,6 +62,16 @@ def rescinded_list(pages):
     return " ".join(runs[-1]) if runs else ""
 
 
+def listed_with_short_year(number, day, listed):
+    """The list can cut the last year of a number: '.../I/1796/20 dated January 02, 2026' (circular 98831). Then the
+    rest of the number and the date must both match. Only for numbers that end with the year: the part before it is unique."""
+    m = re.fullmatch(r"(.+/I/\d+)/(20\d\d)", number)
+    if not m:
+        return False
+    cut = re.compile(number_pattern(m[1]).pattern + r"\s?/\s?\d{0,3}(?!\d)\s*(?:dated)?\s*" + _date_forms(day).pattern, re.I)
+    return bool(cut.search(listed))
+
+
 def _date_forms(iso):
     d = date.fromisoformat(iso)
     return re.compile(rf"{d.strftime('%B')}\s*0?{d.day}\s*,?\s*{d.year}")
@@ -102,7 +112,8 @@ def find_links(records, pages):
         same_day = sum(x["date"] == m["date"] for x in masters) > 1
         for r in others:
             if r["date"] <= m["date"]:
-                if number[r["id"]] and number_pattern(number[r["id"]]).search(listed):
+                own = number[r["id"]]
+                if own and (number_pattern(own).search(listed) or listed_with_short_year(own, r["date"], listed)):
                     covered.setdefault(r["id"], []).append(m["id"])
             elif refers_to(text[r["id"]], m, number[m["id"]], same_day):
                 later.setdefault(m["id"], []).append(r["id"])
@@ -151,6 +162,17 @@ def _read_records():
 
 def master_ids():
     return {r["id"] for r in _read_records() if r.get("type") == "master"}
+
+
+def moved_after_master(master_id):
+    """Newer circulars that moved a deadline of this master circular."""
+    if not STATUS_FILE.exists():
+        return []
+    newer = json.loads(STATUS_FILE.read_text(encoding="utf-8"))["later"].get(master_id, [])
+    if not newer:
+        return []
+    title = {r["id"]: r["title"] for r in _read_records()}
+    return [c for c in newer if c in title and timeline.kind(title[c]) == "moved"]
 
 
 def notes(circular_ids):

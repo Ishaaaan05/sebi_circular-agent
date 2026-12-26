@@ -15,14 +15,14 @@
      "no_text": false,
      "points": [
       {
+       "date": "2026-01-03",
+       "tba": false,
+       "text": "This requirement shall be applicable to the public issues filed with SEBI or stock exchange(s), on or after the effective date, i.e., w.e.f. January 03, 2026."
+      },
+      {
        "date": "2026-02-02",
        "tba": false,
        "text": "Existing MBs undertaking non-SEBI regulated activities as on the effective date shall make the said disclosure on its website, within thirty days from the effective date, i.e., on or before February 02, 2026."
-      },
-      {
-       "date": "2026-04-03",
-       "tba": false,
-       "text": "It is, accordingly, specified that existing MBs shall comply with the requirement of compliance officer to be separate and independent from principal officer and the employees referred to in clause (b) of regulation 6, within ninety days from the effective date, i.e., on or before April 03, 2026."
       }
      ],
      "moves": []
@@ -894,7 +894,13 @@
      "kind": "followed",
      "replaced_by": null,
      "no_text": false,
-     "points": [],
+     "points": [
+      {
+       "date": "2027-02-04",
+       "tba": false,
+       "text": "This special window shall be open for a period of one year from February 05, 2026 to February 04, 2027."
+      }
+     ],
      "moves": []
     }
    ]
@@ -934,6 +940,69 @@
        "date": "2026-03-01",
        "tba": false,
        "text": "Accordingly, the provisions of the aforesaid circular shall now come into effect from March 01, 2026."
+      }
+     ],
+     "moves": []
+    }
+   ]
+  },
+  {
+   "id": "94293",
+   "title": "Measures for Enhancing Trading Convenience and Strengthening Risk Monitoring in Equity Derivatives",
+   "starts_earlier": false,
+   "steps": [
+    {
+     "id": "94293",
+     "title": "Measures for Enhancing Trading Convenience and Strengthening Risk Monitoring in Equity Derivatives",
+     "date": "2025-05-29",
+     "url": "https://www.sebi.gov.in/legal/circulars/may-2025/measures-for-enhancing-trading-convenience-and-strengthening-risk-monitoring-in-equity-derivatives_94293.html",
+     "kind": "started",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2025-07-01",
+       "tba": false,
+       "text": "Considering that market participants may be in the process of designing systems to monitor their FutEq OI, in discussion with market participants and Stock Exchanges/CCs, following glide path for implementing aforesaid position limits for index options, shall be provided by Stock Exchanges w.e.f. July 01, 2025:"
+      },
+      {
+       "date": "2025-12-05",
+       "tba": false,
+       "text": "The above glide path will be applicable till December 05, 2025, post which entities willing to take large delta positions in index options are expected to have their own delta computing / monitoring system."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "96376",
+     "title": "Framework for Intraday Position Limits Monitoring for Equity Index Derivatives",
+     "date": "2025-09-01",
+     "url": "https://www.sebi.gov.in/legal/circulars/sep-2025/framework-for-intraday-position-limits-monitoring-for-equity-index-derivatives_96376.html",
+     "kind": "followed",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2025-10-01",
+       "tba": false,
+       "text": "The provisions of the Circular shall come into effect from October 01, 2025 except for the provision mentioned at para 4.7 above which shall come into effect from December 6, 2025 (i.e. at the end of glide path of FutEq based positions limits, as mentioned at Para 2 above)."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "97564",
+     "title": "Implementation of eligibility criteria for derivatives on existing Non-Benchmark Indices",
+     "date": "2025-10-30",
+     "url": "https://www.sebi.gov.in/legal/circulars/oct-2025/implementation-of-eligibility-criteria-for-derivatives-on-existing-non-benchmark-indices_97564.html",
+     "kind": "followed",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2026-03-31",
+       "tba": false,
+       "text": "4.3.1. upto March 31, 2026 for BANKNIFTY. 4.3.2. upto December 31, 2025 for BANKEX and FINNIFTY. 4.4 Stock Exchanges shall ensure that the process of compliance with prudential norms for the aforementioned indices are implemented latest by the aforementioned timelines."
       }
      ],
      "moves": []
@@ -1057,47 +1126,6 @@
        "date": "2026-04-01",
        "tba": false,
        "text": "April 01, 2026, algo framework specified in circular dated February 04, 2025 along with implementation standards and detailed operational modalities (issued by exchanges) will be applicable for all stock brokers."
-      }
-     ],
-     "moves": []
-    }
-   ]
-  },
-  {
-   "id": "94293",
-   "title": "Measures for Enhancing Trading Convenience and Strengthening Risk Monitoring in Equity Derivatives",
-   "starts_earlier": false,
-   "steps": [
-    {
-     "id": "94293",
-     "title": "Measures for Enhancing Trading Convenience and Strengthening Risk Monitoring in Equity Derivatives",
-     "date": "2025-05-29",
-     "url": "https://www.sebi.gov.in/legal/circulars/may-2025/measures-for-enhancing-trading-convenience-and-strengthening-risk-monitoring-in-equity-derivatives_94293.html",
-     "kind": "started",
-     "replaced_by": null,
-     "no_text": false,
-     "points": [
-      {
-       "date": "2025-12-05",
-       "tba": false,
-       "text": "The above glide path will be applicable till December 05, 2025, post which entities willing to take large delta positions in index options are expected to have their own delta computing / monitoring system."
-      }
-     ],
-     "moves": []
-    },
-    {
-     "id": "96376",
-     "title": "Framework for Intraday Position Limits Monitoring for Equity Index Derivatives",
-     "date": "2025-09-01",
-     "url": "https://www.sebi.gov.in/legal/circulars/sep-2025/framework-for-intraday-position-limits-monitoring-for-equity-index-derivatives_96376.html",
-     "kind": "followed",
-     "replaced_by": null,
-     "no_text": false,
-     "points": [
-      {
-       "date": "2025-10-01",
-       "tba": false,
-       "text": "The provisions of the Circular shall come into effect from October 01, 2025 except for the provision mentioned at para 4.7 above which shall come into effect from December 6, 2025 (i.e. at the end of glide path of FutEq based positions limits, as mentioned at Para 2 above)."
       }
      ],
      "moves": []
@@ -1291,6 +1319,11 @@
   },
   {
    "date": "2025-07-01",
+   "text": "Considering that market participants may be in the process of designing systems to monitor their FutEq OI, in discussion with market participants and Stock Exchanges/CCs, following glide path for implementing aforesaid position limits for index options, shall be provided by Stock Exchanges w.e.f. July 01, 2025:",
+   "id": "94293"
+  },
+  {
+   "date": "2025-07-01",
    "text": "The detailed operating guidelines shall be specified by depositories on or before July 01, 2025.",
    "id": "94363"
   },
@@ -1305,9 +1338,21 @@
    "id": "93166"
   },
   {
+   "date": "2025-08-16",
+   "text": "Effective date Clauses 5.2, 8.1.2, 8.1.4, 8.1.5 and 12.2 of Chapter VI of the Master circular and Clause 3 of Chapter VII of the Master circular 3 months from the date of this circular Clauses 3 and 7.11.3 of Chapter VI of the Master circular 6 months from the date of this circular Other provisions in Chapter VI and Chapter VII of the Master circular dated May 22, 2024 shall remain unchanged.",
+   "id": "94020",
+   "about": true
+  },
+  {
    "date": "2025-08-18",
    "text": "This circular shall come into force with effect from August 18, 2025 5.",
    "id": "94018"
+  },
+  {
+   "date": "2025-08-28",
+   "text": "3.3. evolve the necessary guidelines for changing the current operational processes and issue the same on or before 30 days from the date of issuance of this circular.",
+   "id": "95679",
+   "about": true
   },
   {
    "date": "2025-08-31",
@@ -1325,6 +1370,12 @@
    "id": "94363"
   },
   {
+   "date": "2025-09-16",
+   "text": "Stock Exchanges and Clearing Corporations are advised to prepare a joint Standard Operating Procedure (SOP) detailing modalities for intraday monitoring in line with the instant circular and submit the same to SEBI within 15 days from the date of this circular and issue an SOP to market participants before the Circular becomes effective.",
+   "id": "96376",
+   "about": true
+  },
+  {
    "date": "2025-09-30",
    "text": "IAs and RAs shall comply with the deposit requirements latest by September 30, 2025.",
    "id": "96052"
@@ -1336,13 +1387,35 @@
   },
   {
    "date": "2025-10-01",
+   "text": "The standardised, validated and exclusive UPI IDs shall be available for investors for making payments to intermediaries w.e.f. October 01, 2025.",
+   "id": "94535"
+  },
+  {
+   "date": "2025-10-01",
    "text": "The provisions of the Circular shall come into effect from October 01, 2025 except for the provision mentioned at para 4.7 above which shall come into effect from December 6, 2025 (i.e. at the end of glide path of FutEq based positions limits, as mentioned at Para 2 above).",
    "id": "96376"
+  },
+  {
+   "date": "2025-10-01",
+   "text": "Accordingly, it has been decided that stock brokers who are ready with the required systems shall go live w.e.f. October 01, 2025.",
+   "id": "96979"
   },
   {
    "date": "2025-10-10",
    "text": "Based on the same and in order to ensure smooth implementation without any disruption to the market players and investors, it has been decided to extend the timeline for implementation to October 10, 2025.",
    "id": "96126"
+  },
+  {
+   "date": "2025-10-16",
+   "text": "Para 2.2 to 2.7 shall come into effect after 5 months from the date of this Circular……. 5. / Depositories are advised to put in place appropriate systems, procedures and mechanisms to ensure compliance with the provisions of this Circular within 5 months from the date of this Circular.” 3.",
+   "id": "93980",
+   "about": true
+  },
+  {
+   "date": "2025-10-27",
+   "text": "3.4. advise their members to provide an option to existing NRI clients to exit from CP code on submission of request through email communication within 90 days from issuance of this circular.",
+   "id": "95679",
+   "about": true
   },
   {
    "date": "2025-11-01",
@@ -1355,9 +1428,21 @@
    "id": "97551"
   },
   {
+   "date": "2025-11-16",
+   "text": "Effective date Clauses 5.2, 8.1.2, 8.1.4, 8.1.5 and 12.2 of Chapter VI of the Master circular and Clause 3 of Chapter VII of the Master circular 3 months from the date of this circular Clauses 3 and 7.11.3 of Chapter VI of the Master circular 6 months from the date of this circular Other provisions in Chapter VI and Chapter VII of the Master circular dated May 22, 2024 shall remain unchanged.",
+   "id": "94020",
+   "about": true
+  },
+  {
    "date": "2025-12-01",
    "text": "The provisions of this circular shall come into force with effect from December 01, 2025.",
    "id": "95897"
+  },
+  {
+   "date": "2025-12-04",
+   "text": "KRA shall make the SOP available on their websites within 90 days from the date of issuance of this circular.",
+   "id": "96450",
+   "about": true
   },
   {
    "date": "2025-12-05",
@@ -1405,6 +1490,16 @@
    "id": "96979"
   },
   {
+   "date": "2026-01-03",
+   "text": "This requirement shall be applicable to the public issues filed with SEBI or stock exchange(s), on or after the effective date, i.e., w.e.f. January 03, 2026.",
+   "id": "98831"
+  },
+  {
+   "date": "2026-01-05",
+   "text": "Stock brokers, who fail to adhere to the above milestones, shall be barred from onboarding new retail clients for API based algo trading framework w.e.f. January 05, 2026.",
+   "id": "96979"
+  },
+  {
    "date": "2026-01-06",
    "text": "Thus, in order to facilitate ease of investing for investors and to secure the rights of investors in the securities which were purchased by them, it has been decided to open a special window only for re-lodgement of transfer deeds, which were lodged prior to the deadline of April 01, 2019 and rejected/returned/not attended to due to deficiency in the documents/process/or otherwise, for a period of six months from July 07, 2025 till January 06, 2026.",
    "id": "94973"
@@ -1430,9 +1525,21 @@
    "id": "98962"
   },
   {
+   "date": "2026-03-07",
+   "text": "The revised reporting formats shall be made available on the website of Standards Forum i.e. IVCA within 3 days from the date of issuance of this circular.",
+   "id": "100120",
+   "about": true
+  },
+  {
    "date": "2026-03-24",
    "text": "The provisions of this Circular, except for the following, shall come into force with effect from March 24, 2026.",
    "id": "100118"
+  },
+  {
+   "date": "2026-03-24",
+   "text": "8.2. bring the provisions of this circular to the notice of their DPs and also to disseminate the same on their website; and 8.3. put in place appropriate systems and procedures to give effect to the provisions made in this circular within a period of 75 days, and implement the provisions after user testing within 90 days from the date of issuance of this circular.",
+   "id": "98667",
+   "about": true
   },
   {
    "date": "2026-03-31",
@@ -1485,6 +1592,12 @@
    "id": "99546"
   },
   {
+   "date": "2026-04-11",
+   "text": "The remaining provisions specified above shall come into effect after the expiry of sixty days from the date of issuance of this circular.",
+   "id": "99670",
+   "about": true
+  },
+  {
    "date": "2026-04-17",
    "text": "The provisions of this circular shall come into force with effect from April 17, 2026.",
    "id": "100511"
@@ -1510,6 +1623,12 @@
    "id": "100005"
   },
   {
+   "date": "2026-05-11",
+   "text": "Considering the above, Stock Exchanges and Clearing Corporations are advised to prepare and submit their Capacity Planning and Real Time Performance Monitoring Policy document for Commodity Derivatives Segment to SEBI within three months from the date of this Circular, after taking approval from their SCOT and the Governing Board. / The provisions of this circular shall come into effect three months from the date of this circular.",
+   "id": "99703",
+   "about": true
+  },
+  {
    "date": "2026-05-31",
    "text": "The first such Annual Activity Report shall be submitted for the year ending March 2026 latest by May 31, 2026.",
    "id": "100120"
@@ -1530,14 +1649,27 @@
    "id": "101293"
   },
   {
-   "date": "2026-07-03",
-   "text": "The segregation shall be done within a period of six months from the effective date, i.e., on or before July 03, 2026.",
-   "id": "98831"
-  },
-  {
    "date": "2026-07-15",
    "text": "In order to address the operational challenges raised by asset management companies with respect to intraday borrowings by mutual funds, it has been decided that the applicability of guidelines related to the intraday borrowings in the circular, i.e., clause 5.9.1 of the master circular shall now come into effect from July 15, 2026.",
    "id": "100560"
+  },
+  {
+   "date": "2026-07-23",
+   "text": "Persons associated with research services shall obtain the relevant certification from NISM as specified by SEBI within one year from the date of this circular. ii. / Persons associated with research services shall obtain the relevant certification from NISM as specified by SEBI within one year from the date of this circular or within the timeline as may be specified by SEBI. 33.",
+   "id": "95549",
+   "about": true
+  },
+  {
+   "date": "2026-08-02",
+   "text": "Stock exchanges shall issue operational guidelines for implementation of provisions of this circular, in consultation with depositories within 30 days from the date of issuance of this circular.",
+   "id": "102584",
+   "about": true
+  },
+  {
+   "date": "2026-08-22",
+   "text": "The provisions of this circular and the revised transmission framework specified in Annexure along with model forms provided therein, shall come into force with effect from 30 days from the date of issuance of this circular.",
+   "id": "103030",
+   "about": true
   },
   {
    "date": "2026-09-01",
@@ -1590,9 +1722,21 @@
    "id": "100786"
   },
   {
+   "date": "2026-10-22",
+   "text": "The Stock Exchanges and Clearing Corporations shall jointly make appropriate modifications in their Standard Operating Procedures (SOPs) to give effect to the provisions at para 4 above, in consultation with SEBI, within 7 days from the date of issuance of this circular.",
+   "id": "105293",
+   "about": true
+  },
+  {
    "date": "2026-10-31",
    "text": "Jointly publish a standard framework on their website to operationalize the aforesaid facility by October 31, 2026.",
    "id": "102914"
+  },
+  {
+   "date": "2026-11-05",
+   "text": "Index Providers providing any of the ‘Significant Indices’ listed in Annexure-A shall submit an application for registration as an Index Provider to SEBI, in accordance with Regulation 4 of the IP Regulations, within a period of six months from the date of issuance of this circular. / An Index Provider providing ‘Significant Indices’ as on the date of this circular, may continue to carry on its Index Provider activity, provided it submit an application for registration as an Index Provider to SEBI within a period of six months from the date of this circular.",
+   "id": "101271",
+   "about": true
   },
   {
    "date": "2026-11-08",
@@ -1620,6 +1764,12 @@
    "id": "105293"
   },
   {
+   "date": "2026-12-25",
+   "text": "Further, KRAs shall, within thirty (30) days from the date of issue of this circular, issue a Standard Operating Procedure (SOP) for implementing the provisions herein.",
+   "id": "105839",
+   "about": true
+  },
+  {
    "date": "2026-12-31",
    "text": "The provisions of this circular shall be implemented on or before December 31, 2026.",
    "id": "101090"
@@ -1633,6 +1783,12 @@
    "date": "2027-01-02",
    "text": "For an existing MB, a) an existing employee shall obtain requisite certification within one year from effective date, i.e., on or before January 02, 2027. b) the employees, who are appointed on or after January 3, 2026, shall be required to obtain requisite certification within ninety days from the date of his/ her appointment. / For an existing MB, a) an existing compliance officer shall obtain requisite certifications within one year i.e., on or before January 02, 2027. b) the compliance officer, who is appointed on or after January 3, 2026, shall be required to obtain requisite certifications within ninety days from the date of his/ her appointment. / It is accordingly specified that existing MBs shall comply with this requirement within one year from the effective date i.e., on or before January 02, 2027.",
    "id": "98831"
+  },
+  {
+   "date": "2027-01-03",
+   "text": "The amended provisions of Paragraph 46.12 to 46.14 of Master Circular shall come into force with effect from six months from the date of issuance of this circular.",
+   "id": "102584",
+   "about": true
   },
   {
    "date": "2027-01-07",
@@ -1655,9 +1811,32 @@
    "id": "105523"
   },
   {
+   "date": "2027-02-04",
+   "text": "This special window shall be open for a period of one year from February 05, 2026 to February 04, 2027.",
+   "id": "99411"
+  },
+  {
    "date": "2027-02-08",
    "text": "The modifications specified at para 4.8 shall come into effect from February 08, 2027.",
    "id": "105293"
+  },
+  {
+   "date": "2027-02-10",
+   "text": "The provisions specified under Paragraph 2.1 and 2.5.2 above shall come into effect after the expiry of twelve months from the date of issuance of this circular.",
+   "id": "99670",
+   "about": true
+  },
+  {
+   "date": "2027-02-22",
+   "text": "The provisions of this circular shall come into force with effect from four months from the date of issuance of this circular.",
+   "id": "105364",
+   "about": true
+  },
+  {
+   "date": "2027-02-25",
+   "text": "Further, the intermediary shall within three months from the date of issuance of this circular, inform KRA(s) about account closures for existing KYC records linked to it. / Further, Mutual Fund or the RTA appointed by it, shall within three months from the date of issuance of this circular, inform KRA about the status of existing KYC records linked to it. / Further, the intermediary shall within three months from the date of issuance of this circular, inform KRA about the status of the existing KYC records linked to it.",
+   "id": "105839",
+   "about": true
   },
   {
    "date": "2027-02-28",
@@ -1670,6 +1849,12 @@
    "id": "83903"
   },
   {
+   "date": "2027-03-23",
+   "text": "The provisions of this circular shall come into force, within 90 days from the date of issuance.",
+   "id": "106454",
+   "about": true
+  },
+  {
    "date": "2027-03-31",
    "text": "Compliance with net worth requirements under Regulation 7 of the MB Regulations – Phase I / Compliance with liquid net worth requirements under Regulation 7A of the MB Regulations – Phase I / Intimation to SEBI regarding categorisation as Category I or Category II Merchant Banker",
    "id": "102083"
@@ -1678,6 +1863,11 @@
    "date": "2027-03-31",
    "text": "Based on representation from the AIF industry requesting additional time for the then existing Angel Funds to meet the Accredited Investor mandate, it has been decided to extend the said timeline specified at para 4(a) and 4(b) above till March 31, 2027, for their ease of compliance.",
    "id": "104323"
+  },
+  {
+   "date": "2027-04-01",
+   "text": "However, the Stock Exchanges and Asset Management Companies of Mutual Funds shall jointly address the operational challenges to implement the use of T-1 day closing NAV of the ETFs as the base price w.e.f. April 01, 2027.",
+   "id": "102121"
   },
   {
    "date": "2027-04-01",
@@ -1700,6 +1890,12 @@
    "id": "105454"
   },
   {
+   "date": "2027-04-29",
+   "text": "Considering the challenges faced by Category II ERPs in the initial years of operation, the requirement to conduct internal audit shall become effective for Category-II ERPs after a period of two years from the date of issuance of this Circular. / Considering the challenges faced by Category II ERPs in the initial years of operation, the requirement for constitution of an ESG Ratings Sub- Committee and NRC shall become effective for Category-II ERPs after a period of two years from the date of issuance of this Circular.",
+   "id": "93704",
+   "about": true
+  },
+  {
    "date": "2027-04-30",
    "text": "Depositories shall be the nodal facilitator for implementation of this framework and shall ensure the implementation of Phase - I by January 31, 2027 and implementation of Phase - ll by April 30, 2027.",
    "id": "102914"
@@ -1720,6 +1916,12 @@
    "id": "106170"
   },
   {
+   "date": "2027-11-17",
+   "text": "This circular shall be applicable for a period of one year from the date of issuance of this circular.",
+   "id": "105799",
+   "about": true
+  },
+  {
    "date": "2028-01-02",
    "text": "Accordingly, it is specified that existing MBs shall comply with this requirement within two years from the effective date, i.e., by January 02, 2028.",
    "id": "98831"
@@ -1733,6 +1935,18 @@
    "date": "2028-05-03",
    "text": "IAs/RAs may communicate certified past performance data to clients (including prospective clients), only up to May 03, 2028.",
    "id": "101185"
+  },
+  {
+   "date": "2028-05-05",
+   "text": "If an entity registered with SEBI in any other capacity, also provides ‘Significant Indices’ by undertaking Index Provider activities departmentally, shall be required to form a separate legal entity to carry out the activities of an Index Provider within a period of two years from the date of this circular.",
+   "id": "101271",
+   "about": true
+  },
+  {
+   "date": "2029-02-26",
+   "text": "2.6.3.7 Existing sectoral/thematic schemes shall ensure compliance with regard to portfolio overlap limits within 3 years from the date of this circular.",
+   "id": "99983",
+   "about": true
   },
   {
    "date": "2029-03-23",

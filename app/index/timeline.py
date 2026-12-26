@@ -3,9 +3,10 @@
 Built by `python -m app.index.status` together with the out-of-date notes, and saved in data/timelines.json.
 No LLM is used. A circular is linked to an earlier one only if it names it, by number or by date and subject.
 """
+import calendar
 import json
 import re
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 TIMELINES_FILE = Path("data/timelines.json")
@@ -23,6 +24,7 @@ CLARIFIED = re.compile(r"\bclarif|\bfaqs?\b|frequently asked|compliance guidelin
 CHANGED = re.compile(r"\bmodif|\bamend|\baddendum|\brevis|\breview|\brelax|\brationalis|\bupdat", re.I)
 REPLACES = re.compile(r"supersed|rescind|stands? withdrawn", re.I)
 EARLY = 1600            # a circular names the rule it continues in its first paragraphs
+OPENING = 500           # a circular that carries out one clause of an older one names it in its first sentence
 
 
 def words(text):
@@ -96,7 +98,8 @@ def find_edges(records, text, patterns):
             around = t[max(0, at - 700):at + 350]
             replaces = bool(REPLACES.search(around)) and at > EARLY
             same_subject = _overlap(r["title"], by_id[old_id]["title"]) >= 2
-            if replaces or (at <= EARLY and (same_subject or kind(r["title"]) != "followed")) or (same_subject and at <= 2 * EARLY):
+            carries_out = at <= OPENING and re.match(r"implementation of\b", r["title"].strip(), re.I)
+            if replaces or carries_out or (at <= EARLY and (same_subject or kind(r["title"]) != "followed")) or (same_subject and at <= 2 * EARLY):
                 edges.append((r["id"], old_id, replaces))
     return edges
 
@@ -119,12 +122,14 @@ def groups(edges):
 
 def sentences(text):
     text = re.sub(r"\s+", " ", text)
-    return [s.strip() for s in re.split(r"(?<=[a-z)\d”\"’][.;:])\s+(?=[A-Z(\d“])", text)]
+    return [s.strip() for s in re.split(r"(?<=[a-z)\d”\"’][.;:])(?<!w\.e\.f\.)(?<!i\.e\.)\s+(?=[A-Z(\d“])", text)]
 
 
 WHEN = re.compile(r"come into (?:force|effect)|with effect from|effective from|on or before|not later than|latest by|"
                   r"\bexten(?:d|ded|sion)\b|\bdefer|\btill\b|\buntil\b|\bupto\b|\bup to\b|\bby\s+(?=[A-Z][a-z]+ \d)|"
-                  r"applicable from", re.I)
+                  r"applicable from|\bw\.?e\.?f\b", re.I)
+# "This special window shall be open ... from February 05, 2026 to February 04, 2027"
+WINDOW = re.compile(r"\b(?:open|window|available)\b", re.I)
 # the sentence that sets a new date, not the one that recalls the old date
 DECIDED = re.compile(r"decided to (?:extend|defer|grant)|extension is granted|stands? deferred|now come into|"
                      r"decided that .{0,250}come into|now be (?:applicable|effective)", re.I)
@@ -197,15 +202,50 @@ def date_sentences(rec, text):
     Sentences that only recall an earlier circular are left out."""
     found = {}
     for s in sentences(text):
-        if len(s) > 600 or not WHEN.search(s) or RECALLS.search(s) or REFERENCE_START.search(s):
+        if len(s) > 600 or not (WHEN.search(s) or WINDOW.search(s)) or RECALLS.search(s) or REFERENCE_START.search(s):
             continue
         previous = 0
         for m in DAY.finditer(s):
             day = to_iso(m)
-            if day and day > rec["date"] and WHEN.search(s[max(previous, m.start() - 60):m.end()]):
+            window = previous and WINDOW.search(s) and re.fullmatch(r"\s*(?:to|till|until|up\s?to)\s*", s[previous:m.start()])
+            if day and day > rec["date"] and (window or WHEN.search(s[max(previous, m.start() - 60):m.end()])):
                 if s not in found.setdefault(day, []):
                     found[day].append(s)
             previous = m.end()
+    return found
+
+
+NUMBERS = {w: n for n, w in enumerate("one two three four five six seven eight nine ten eleven twelve".split(), start=1)}
+NUMBERS |= {"fifteen": 15, "eighteen": 18, "twenty": 20, "thirty": 30, "forty-five": 45, "sixty": 60, "ninety": 90}
+# "within three (3) months from the date of issuance of this circular"
+PERIOD = re.compile(rf"\b(\d{{1,3}}|{'|'.join(NUMBERS)})\s*(?:\(\s*[\w\s-]+\)\s*)?(day|week|month|year)s?\s+(?:from|of|after)\s+(?:the\s+)?"
+                    r"(?:(?:date\s+of\s+)?(?:the\s+)?(?:issue|issuance|publication)(\s+of\s+(?:this|the)\s+circular)?\b|"
+                    r"(?:date\s+of\s+)?(this\s+circular))", re.I)
+OWN = re.compile(r"\bprovisions? of (?:this|the) circular shall|\bthis circular shall", re.I)
+
+
+def add_period(day, count, unit):
+    d = date.fromisoformat(day)
+    if unit in ("day", "week"):
+        return (d + timedelta(days=count * (7 if unit == "week" else 1))).isoformat()
+    months = d.year * 12 + d.month - 1 + count * (12 if unit == "year" else 1)
+    year, month = months // 12, months % 12 + 1
+    return date(year, month, min(d.day, calendar.monthrange(year, month)[1])).isoformat()
+
+
+def counted_dates(rec, text):
+    """{date: [sentences]} for deadlines given only as a period ("within 90 days from the date of issuance"), counted
+    from the publish date. SEBI itself sometimes counts a day or two differently, so these are shown as "about"."""
+    found = {}
+    for s in sentences(text):
+        if len(s) > 600 or RECALLS.search(s) or REFERENCE_START.search(s) or _dates_from(s, 0, rec["date"]):
+            continue
+        for m in PERIOD.finditer(s):
+            if m[3] or m[4] or OWN.search(s):            # not "from the date of issuance of observations by SEBI"
+                count = int(m[1]) if m[1].isdigit() else NUMBERS[m[1].lower()]
+                day = add_period(rec["date"], count, m[2].lower())
+                if s not in found.setdefault(day, []):
+                    found[day].append(s)
     return found
 
 
@@ -217,11 +257,20 @@ def key_dates(rec, text):
 GENERIC = {"requirement", "under", "phase", "clause", "existing", "shall", "date", "effective", "within", "year"}
 
 
-def not_moved(found, requirements, title):
+def _clause(sentence, text):
+    """Number of the paragraph a sentence is in: '11.2.1', or None."""
+    text = re.sub(r"\s+", " ", text)
+    numbers = re.findall(r"(?<!\d)(?<!\.)(\d{1,2}(?:\.\d{1,2})+)\.?\s+(?=[A-Z])", text[:text.find(sentence) + 15])
+    return numbers[-1] if numbers else None
+
+
+def not_moved(found, requirements, title, text=""):
     """Sentences about something else than the requirements in a table of moved deadlines. The table moves only
-    those: other duties of the same circular keep the old date. Words of the circular's title do not count."""
+    those: other duties of the same circular keep the old date. A requirement is recognised by its words (words of
+    the circular's title do not count) or by the clause it names ("Clause 11.2.1 of the MB Circular")."""
     moved = words(" ".join(requirements)) - words(title) - GENERIC
-    return [s for s in found if not words(s) & moved]
+    clauses = set(re.findall(r"\bclause\s+(\d+(?:\.\d+)+)", " ".join(requirements), re.I))
+    return [s for s in found if not words(s) & moved and not (clauses and _clause(s, text) in clauses)]
 
 
 PREFIX = re.compile(r"^(?:further )?(?:extension|deferment) (?:of|towards) (?:timelines? )?(?:for |of |with respect to )?"
@@ -254,7 +303,7 @@ def build(records, text, patterns, links):
     by_id = {r["id"]: r for r in records}
     edges = find_edges(records, text, patterns) + _through_master(records, text, links)
     replaced = {old: new for new, old, replaces in edges if replaces}
-    timelines, outdated, partly = [], set(), {}      # partly: {(id, date): requirements that a table moved}
+    timelines, outdated, partly, extended = [], set(), {}, set()      # partly: {(id, date): requirements that a table moved}
     for group in groups(edges):
         rows = sorted((by_id[i] for i in group), key=lambda r: (r["date"], r["id"]))
         steps = []
@@ -270,6 +319,7 @@ def build(records, text, patterns, links):
                 table = {}
                 for m in steps[-1]["moves"]:
                     table.setdefault(m["old"], []).append(m["text"])
+                extended |= {older["id"] for older in rows[:n]}
                 for older in rows[:n]:
                     for d in recalled - new - {None}:
                         if d in table:
@@ -289,10 +339,13 @@ def build(records, text, patterns, links):
         found = dict(key_dates(r, text.get(r["id"], "")))
         for d, all_found in date_sentences(r, text.get(r["id"], "")).items():
             if (r["id"], d) in partly:
-                found[d] = " / ".join(not_moved(all_found, partly[r["id"], d], r["title"]))
+                found[d] = " / ".join(not_moved(all_found, partly[r["id"], d], r["title"], text[r["id"]]))
         for m in moves(r, text.get(r["id"], "")):
             found[m["new"]] = m["text"] if m["new"] not in found else found[m["new"]] + " / " + m["text"]
         dates += [{"date": d, "text": s, "id": r["id"]} for d, s in found.items() if s and (r["id"], d) not in outdated]
+        if r["id"] not in extended:                      # a period may have been extended without naming its last day
+            dates += [{"date": d, "text": " / ".join(s), "id": r["id"], "about": True}
+                      for d, s in counted_dates(r, text.get(r["id"], "")).items() if d not in found]
     dates.sort(key=lambda d: (d["date"], d["id"]))
     return {"timelines": timelines, "dates": dates}
 
@@ -319,6 +372,33 @@ def history(circular_id):
             latest = None if last["id"] == circular_id else {k: last[k] for k in ("id", "title", "date", "url")}
             return {"id": t["id"], "steps": len(ids), "latest": latest}
     return None
+
+
+def later_steps(circular_id):
+    """Steps of the rule history that come after this circular, oldest first."""
+    for t in load()["timelines"]:
+        ids = [s["id"] for s in t["steps"]]
+        if circular_id in ids:
+            return t["steps"][ids.index(circular_id) + 1:]
+    return []
+
+
+def date_facts(circular_id):
+    """Sentences of this circular that set a date or deadline: [{"find": text as in the PDF, "text": text to show}]."""
+    saved, out = load(), {}
+    for t in saved["timelines"]:
+        for s in t["steps"]:
+            if s["id"] == circular_id:
+                for m in s["moves"]:
+                    out[m["text"]] = f"{m['text']}: " + (f"{m['old']} is moved to {m['new']}" if m["old"] else f"new date {m['new']}")
+                for p in s["points"]:
+                    out[p["text"]] = p["text"]
+    for d in saved["dates"]:
+        if d["id"] == circular_id:
+            for text in d["text"].split(" / "):
+                note = f" (about {d['date']}, counted from the publish date)" if d.get("about") else ""
+                out.setdefault(text, text + note)
+    return [{"find": find, "text": text} for find, text in out.items()]
 
 
 def _tidy(title):

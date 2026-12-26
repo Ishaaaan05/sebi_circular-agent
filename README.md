@@ -14,7 +14,7 @@ not contain the answer, it says so instead of guessing.
 
   ![Rule history of the merchant banker rules](docs/history.png)
 
-- Start page with the next dates to comply with, deadlines that moved recently, and the newest circulars.
+- Start page with the coming dates to comply with (a date counted from a period such as "within 90 days" is shown as "about"), deadlines that moved recently, and the newest circulars.
 - Knows which circulars are out of date: if a cited circular is now part of a master circular, or a newer
   circular refers to it, a yellow note under the answer says so and links to it.
 - Chat UI with live question suggestions (matched against circular titles), dark mode and a copy button.
@@ -69,7 +69,8 @@ not contain the answer, it says so instead of guessing.
    (`app/index/timeline.py`, saved in `data/timelines.json`). Dates come from the sentence or table row that sets
    them. A date that a later circular moved is not shown as coming up; if it moved only some duties, the others keep
    the old date. The 24 histories were checked against the text of the circulars.
-6. **Answer:** top chunks are passed to a Gemini model, which must answer only from the sources
+6. **Answer:** top chunks, plus the sentences that set dates in those circulars and in later circulars on the same rule
+   (so that an extended deadline is not missed), are passed to a Gemini model, which must answer only from the sources
    and cite them as [1], [2]. Only cited sources are shown, numbered to match the answer (one number per circular).
 7. **UI:** FastAPI backend with a simple chat page.
 
@@ -105,7 +106,7 @@ pip install pytest httpx
 python -m pytest -v
 ```
 
-124 automated tests (no internet or LLM needed) check chunking, circular-page parsing (including regression
+135 automated tests (no internet or LLM needed) check chunking, circular-page parsing (including regression
 tests for uppercase `.PDF` links and wrong publish dates), the date repair script, the Monday heartbeat, retry of failed summaries, out-of-date notes, rule histories, date validation in the agent, the API endpoints (including the calendar and
 single-circular questions), question suggestions
 and the HTML email.
@@ -175,9 +176,12 @@ python -m eval.run_eval eval/questions_final.csv --mode rerank
 ## Limitations
 
 - Scanned (image-only) PDFs have no extractable text and are skipped; OCR is not added yet.
+- The master circular for stock exchanges and clearing corporations is only a cover letter on SEBI's page; its chapters
+  are separate PDFs and are not indexed.
 - A rule history covers only the circulars in the index and only links written in their text, so it can miss a
   change. A replaced circular may still apply to entities the master circular does not cover.
 - Only SEBI circulars are indexed (about 200 recent ones), not RBI or older documents.
+- Coming dates are found by rules in the text, without an LLM, so some can be missing.
 - LLM answers and extracted effective dates or deadlines can be incomplete, and the calendar shows publish
   dates only. Always check the original circular; this is not legal or financial advice.
 - The app runs locally; there is no public deployment.

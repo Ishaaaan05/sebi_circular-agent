@@ -164,7 +164,7 @@ def home_page():
     moved = [t for t in saved["timelines"] if t["steps"][-1]["kind"] == "moved"]
     return {
         "newest": [info(r) for r in newest[:4]],
-        "upcoming": [{"date": d["date"], "text": d["text"], **info(records[d["id"]])} for d in dates[:4]],
+        "upcoming": [{"date": d["date"], "about": d.get("about", False), "text": d["text"], **info(records[d["id"]])} for d in dates],
         "moved": [{"timeline": t["id"], "title": t["title"], "step": t["steps"][-1]} for t in moved[:4]],
     }
 

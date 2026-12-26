@@ -1007,7 +1007,7 @@ document.getElementById("scopeClear").onclick = () => { setScope(null); qEl.focu
 
 /* --- Press '/' to focus search --- */
 document.addEventListener("keydown", e => {
-  if (e.key === "/" && document.activeElement !== qEl && !welcomeModal.classList.contains("open")) {
+  if (e.key === "/" && !e.target.closest("input, textarea") && !welcomeModal.classList.contains("open")) {
     e.preventDefault();
     showTab("ask");
     qEl.focus();

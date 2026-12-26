@@ -70,6 +70,8 @@ def get_listing_links(pages=1, section=CIRCULARS):
     """Page 1 normal GET se, aage ke pages POST (nextValue = page_index) se."""
     listing_url = LISTING_URL.format(ssid=section["ssid"])
     all_links = extract_circular_links(get(listing_url).text, section)  # page 1 (cookies bhi set hote hain)
+    if not all_links:       # the listing is never empty: fail loudly instead of reporting "no new circulars"
+        raise RuntimeError(f"No links found on SEBI's {section['name']} listing. The page may be down or changed.")
     for p in range(1, pages):
         time.sleep(DELAY)
         data = {

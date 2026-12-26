@@ -192,10 +192,10 @@ def points(rec, text):
     return unique[:2]
 
 
-def key_dates(rec, text):
-    """[(date, sentence)] for every date after the publish date that a sentence gives as a start or a deadline.
-    Sentences that only recall an earlier circular are left out. The shortest sentence is kept for each date."""
-    best = {}
+def date_sentences(rec, text):
+    """{date: [sentences]} for every date after the publish date that a sentence gives as a start or a deadline.
+    Sentences that only recall an earlier circular are left out."""
+    found = {}
     for s in sentences(text):
         if len(s) > 600 or not WHEN.search(s) or RECALLS.search(s) or REFERENCE_START.search(s):
             continue
@@ -203,10 +203,25 @@ def key_dates(rec, text):
         for m in DAY.finditer(s):
             day = to_iso(m)
             if day and day > rec["date"] and WHEN.search(s[max(previous, m.start() - 60):m.end()]):
-                if day not in best or len(s) < len(best[day]):
-                    best[day] = s
+                if s not in found.setdefault(day, []):
+                    found[day].append(s)
             previous = m.end()
-    return sorted(best.items())
+    return found
+
+
+def key_dates(rec, text):
+    """[(date, sentence)]: the shortest sentence for each date of date_sentences."""
+    return sorted((day, min(found, key=len)) for day, found in date_sentences(rec, text).items())
+
+
+GENERIC = {"requirement", "under", "phase", "clause", "existing", "shall", "date", "effective", "within", "year"}
+
+
+def not_moved(found, requirements, title):
+    """Sentences about something else than the requirements in a table of moved deadlines. The table moves only
+    those: other duties of the same circular keep the old date. Words of the circular's title do not count."""
+    moved = words(" ".join(requirements)) - words(title) - GENERIC
+    return [s for s in found if not words(s) & moved]
 
 
 PREFIX = re.compile(r"^(?:further )?(?:extension|deferment) (?:of|towards) (?:timelines? )?(?:for |of |with respect to )?"
@@ -239,7 +254,7 @@ def build(records, text, patterns, links):
     by_id = {r["id"]: r for r in records}
     edges = find_edges(records, text, patterns) + _through_master(records, text, links)
     replaced = {old: new for new, old, replaces in edges if replaces}
-    timelines, outdated = [], set()
+    timelines, outdated, partly = [], set(), {}      # partly: {(id, date): requirements that a table moved}
     for group in groups(edges):
         rows = sorted((by_id[i] for i in group), key=lambda r: (r["date"], r["id"]))
         steps = []
@@ -252,7 +267,15 @@ def build(records, text, patterns, links):
             if k == "moved":                             # a date that a later circular recalls and moves is out of date
                 recalled = {to_iso(d) for d in DAY.finditer(text.get(r["id"], ""))}
                 new = {p["date"] for p in steps[-1]["points"]} | {m["new"] for m in steps[-1]["moves"]}
-                outdated |= {(older["id"], d) for older in rows[:n] for d in recalled - new if d}
+                table = {}
+                for m in steps[-1]["moves"]:
+                    table.setdefault(m["old"], []).append(m["text"])
+                for older in rows[:n]:
+                    for d in recalled - new - {None}:
+                        if d in table:
+                            partly.setdefault((older["id"], d), []).extend(table[d])
+                        else:
+                            outdated.add((older["id"], d))
         names = [s["title"] for s in steps if s["kind"] != "moved"]
         title = names[0] if names else PREFIX.sub("", steps[-1]["title"])
         timelines.append({"id": rows[0]["id"], "title": title[:1].upper() + title[1:],
@@ -264,9 +287,12 @@ def build(records, text, patterns, links):
         if r.get("type") == "master" or not r.get("date") or r["id"] in replaced:
             continue
         found = dict(key_dates(r, text.get(r["id"], "")))
+        for d, all_found in date_sentences(r, text.get(r["id"], "")).items():
+            if (r["id"], d) in partly:
+                found[d] = " / ".join(not_moved(all_found, partly[r["id"], d], r["title"]))
         for m in moves(r, text.get(r["id"], "")):
             found[m["new"]] = m["text"] if m["new"] not in found else found[m["new"]] + " / " + m["text"]
-        dates += [{"date": d, "text": s, "id": r["id"]} for d, s in found.items() if (r["id"], d) not in outdated]
+        dates += [{"date": d, "text": s, "id": r["id"]} for d, s in found.items() if s and (r["id"], d) not in outdated]
     dates.sort(key=lambda d: (d["date"], d["id"]))
     return {"timelines": timelines, "dates": dates}
 

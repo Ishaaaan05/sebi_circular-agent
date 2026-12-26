@@ -109,6 +109,20 @@ def test_table_of_old_and_new_deadlines():
     assert dates == [("mb2", "2026-12-31"), ("mb2", "2027-03-31")]                # not January 02, 2027
 
 
+def test_duties_that_the_table_does_not_move_keep_their_date():
+    # circular 98831: certification was also due on January 02, 2027, and circular 102083 did not move it
+    duty = "An existing employee shall obtain requisite certification within one year, i.e., on or before January 02, 2027."
+    limit = "Existing MBs shall comply with the underwriting limit by January 02, 2028."
+    dates = build([(MB[0], f"{MB[1]} {duty} {limit}"), MB_MOVED])["dates"]
+    assert [(d["date"], d["text"]) for d in dates if d["id"] == "mb"] == [("2027-01-02", duty), ("2028-01-02", limit)]
+
+
+def test_all_duties_of_a_date_that_was_moved_without_a_table_are_dropped():
+    duty = "An existing employee shall obtain requisite certification on or before 1st September, 2026."
+    result = build([(BASE[0], f"{BASE[1]} {duty}"), EXTENSION])
+    assert [(d["id"], d["date"]) for d in result["dates"]] == [("ext", "2026-09-07")]
+
+
 def test_deadline_moved_again_by_a_circular_that_names_only_the_master_circular():
     # circular 106170 names the Merchant Bankers master circular, which lists circular 102083
     again = (rec("mb3", "2026-12-09", "Extension of timelines for Separate Business Unit"),

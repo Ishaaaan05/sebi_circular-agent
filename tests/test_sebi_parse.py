@@ -1,3 +1,8 @@
+import types
+
+import pytest
+
+from app.ingest import sebi
 from app.ingest.sebi import circular_id, extract_circular_links, parse_circular_page, pick_date, url_month
 
 PAGE_URL = "https://www.sebi.gov.in/legal/circulars/dec-2026/some-circular_84390.html"
@@ -82,3 +87,10 @@ def test_url_month():
     assert url_month(MAR_URL) == (2025, 3)
     assert url_month("https://x/abc-2025/a_1.html") is None
     assert url_month("https://x/a_1.html") is None
+
+
+@pytest.mark.parametrize("section", [sebi.CIRCULARS, sebi.MASTER_CIRCULARS])
+def test_empty_listing_is_an_error_not_no_new_circulars(monkeypatch, section):
+    monkeypatch.setattr(sebi, "get", lambda url: types.SimpleNamespace(text="<html>Under maintenance</html>"))
+    with pytest.raises(RuntimeError, match="No links found"):
+        sebi.get_listing_links(1, section)

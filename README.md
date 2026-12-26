@@ -48,6 +48,8 @@ not contain the answer, it says so instead of guessing.
 - To add SEBI's master circulars (the newest one of each topic) to the local index, run
   `python -m app.ingest.add_master`. The daily job does not check for these yet.
 - After adding circulars, run `python -m app.index.status` to update the out-of-date notes and rule histories.
+- Restart the web server after adding circulars. A server that is already running does not search them, and its
+  questions can fail until it is restarted.
 - If stored publish dates do not match the month in the circular's URL, list them with
   `python -m app.ingest.fix_dates --dry-run` and repair them (metadata and Chroma) by running it without the flag.
 
@@ -65,7 +67,8 @@ not contain the answer, it says so instead of guessing.
    matched with the indexed circulars, without an LLM (`app/index/status.py`, saved in `data/status.json`).
 5. **Rule histories:** a circular is linked to an earlier one if it names it, by number or by date and subject
    (`app/index/timeline.py`, saved in `data/timelines.json`). Dates come from the sentence or table row that sets
-   them. A date that a later circular moved is not shown as coming up. The 24 histories were checked against the text of the circulars.
+   them. A date that a later circular moved is not shown as coming up; if it moved only some duties, the others keep
+   the old date. The 24 histories were checked against the text of the circulars.
 6. **Answer:** top chunks are passed to a Gemini model, which must answer only from the sources
    and cite them as [1], [2]. Only cited sources are shown, numbered to match the answer (one number per circular).
 7. **UI:** FastAPI backend with a simple chat page.
@@ -102,7 +105,7 @@ pip install pytest httpx
 python -m pytest -v
 ```
 
-120 automated tests (no internet or LLM needed) check chunking, circular-page parsing (including regression
+124 automated tests (no internet or LLM needed) check chunking, circular-page parsing (including regression
 tests for uppercase `.PDF` links and wrong publish dates), the date repair script, the Monday heartbeat, retry of failed summaries, out-of-date notes, rule histories, date validation in the agent, the API endpoints (including the calendar and
 single-circular questions), question suggestions
 and the HTML email.

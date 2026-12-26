@@ -1,6 +1,6 @@
 """Which circulars are now part of a master circular, and which newer circulars refer to a master circular.
 
-    python -m app.index.status        # rebuild data/status.json (run after adding circulars)
+    python -m app.index.status        # rebuild data/status.json and data/timelines.json (run after adding circulars)
 
 No LLM is used. Both facts are read from the PDFs:
 - a master circular ends with a list of the circulars it rescinds or replaces, with their numbers;
@@ -14,6 +14,7 @@ import re
 from datetime import date
 from pathlib import Path
 
+from app.index import timeline
 from app.index.chunking import extract_pages
 
 META_FILE = Path("data/metadata.jsonl")
@@ -120,9 +121,6 @@ def cached_pages(rec):
 
 def build():
     records = _read_records()
-    if not any(r.get("type") == "master" for r in records):
-        print("No master circulars in the index, nothing to link.")
-        return
     pages = {}
     print(f"Reading {len(records)} PDFs (slow only the first time)", flush=True)
     for n, r in enumerate(records, start=1):
@@ -136,6 +134,13 @@ def build():
     STATUS_FILE.write_text(json.dumps(links, indent=1) + "\n", encoding="utf-8")
     print(f"{len(links['covered'])} circulars are now covered by a master circular, "
           f"{sum(map(len, links['later'].values()))} newer circulars refer to one. Saved to {STATUS_FILE}")
+
+    text = {cid: " ".join(t for _, t in p) for cid, p in pages.items()}
+    numbers = {r["id"]: own_number(text[r["id"]]) for r in records if r["id"] in text and r.get("type") != "master"}
+    patterns = {cid: number_pattern(n) for cid, n in numbers.items() if n}
+    history = timeline.build([r for r in records if r["id"] in text], text, patterns, links)
+    timeline.TIMELINES_FILE.write_text(json.dumps(history, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"{len(history['timelines'])} rule histories. Saved to {timeline.TIMELINES_FILE}")
 
 
 def _read_records():

@@ -8,6 +8,7 @@ from fastapi import FastAPI, Query
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
 
+from app.index import timeline
 from app.index.answer import CircularNotSearchable, answer, number_sources
 
 log = logging.getLogger("uvicorn.error")
@@ -139,6 +140,33 @@ def circulars(from_: str | None = Query(None, alias="from"), to: str | None = No
     if not from_:                                         # no start given: report the oldest date found
         first = items[-1]["date"] if items else last
     return {"from": first, "to": last, "total": len(items), "circulars": items}
+
+
+@app.get("/timelines")
+def timelines():
+    """How each rule changed: the circular that started it and the later ones that moved, changed or replaced it."""
+    return {"timelines": timeline.load()["timelines"]}
+
+
+@app.get("/home")
+def home_page():
+    """For the start page: newest circulars, next dates, and rules whose deadline was moved most recently."""
+    records = {r["id"]: r for r in _load_meta()["records"]}
+    saved = timeline.load()
+    rule = {s["id"]: t["id"] for t in saved["timelines"] for s in t["steps"]}
+    today = date.today().isoformat()
+
+    def info(r):
+        return {"id": r["id"], "title": _clean(r.get("title")), "published": r["date"], "link": r["page_url"],
+                "timeline": rule.get(r["id"])}
+    newest = sorted((r for r in records.values() if r.get("date")), key=lambda r: r["date"], reverse=True)
+    dates = [d for d in saved["dates"] if d["date"] >= today and d["id"] in records]
+    moved = [t for t in saved["timelines"] if t["steps"][-1]["kind"] == "moved"]
+    return {
+        "newest": [info(r) for r in newest[:4]],
+        "upcoming": [{"date": d["date"], "text": d["text"], **info(records[d["id"]])} for d in dates[:4]],
+        "moved": [{"timeline": t["id"], "title": t["title"], "step": t["steps"][-1]} for t in moved[:4]],
+    }
 
 
 @app.post("/ask")

@@ -599,7 +599,59 @@
   }
   .modal-ok-btn:hover { opacity: 0.92; transform: translateY(-1px); }
 
-  /* --- Ask / Calendar tabs --- */
+  /* --- Rule history --- */
+  .hist, .home { max-width: 760px; margin: 0 auto; }
+  .hist-intro { text-align: center; color: var(--muted); font-size: .9rem; margin: 0 0 1rem; }
+  .hist-search {
+    width: 100%; box-sizing: border-box; font: inherit; font-size: .95rem; color: var(--text);
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: .7rem 1rem; margin-bottom: 1rem;
+  }
+  .rule { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); margin-bottom: .8rem; }
+  .rule summary { cursor: pointer; padding: 1rem 1.1rem; list-style: none; display: flex; gap: .8rem; align-items: flex-start; }
+  .rule summary::-webkit-details-marker { display: none; }
+  .rule summary::after { content: "▾"; color: var(--muted); margin-left: auto; transition: transform .15s; }
+  .rule[open] summary::after { transform: rotate(180deg); }
+  .rule-title { font-weight: 650; line-height: 1.4; overflow-wrap: anywhere; }
+  .rule-now { font-size: .84rem; color: var(--muted); margin-top: .25rem; line-height: 1.45; }
+  .steps { list-style: none; margin: 0; padding: .3rem 1.1rem 1rem 1.3rem; }
+  .step { position: relative; padding: 0 0 1.3rem 1.6rem; border-left: 2px solid var(--border); --dot: #64748b; }
+  .step:last-child { border-left-color: transparent; padding-bottom: .2rem; }
+  .step::before {
+    content: ""; position: absolute; left: -8px; top: .25rem; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--dot); box-sizing: border-box; border: 3px solid var(--bg);
+  }
+  .step.started { --dot: #2563eb; }
+  .step.moved { --dot: #f59e0b; }
+  .step.changed, .step.clarified, .step.followed { --dot: #0d9488; }
+  .step.now::before { width: 18px; height: 18px; left: -10px; box-shadow: 0 0 0 3px var(--primary-glow); }
+  .step-head { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: baseline; font-size: .82rem; color: var(--muted); }
+  .step-kind { font-weight: 700; color: var(--text); }
+  .step-latest { background: var(--primary); color: #fff; border-radius: 999px; padding: .05rem .55rem; font-size: .72rem; font-weight: 700; }
+  .step-title { font-size: .93rem; line-height: 1.45; margin: .2rem 0 .35rem; overflow-wrap: anywhere; }
+  .step-point { font-size: .85rem; line-height: 1.5; color: var(--text-secondary); margin: .35rem 0; overflow-wrap: anywhere; }
+  .when { display: inline-block; font-weight: 700; font-size: .8rem; color: var(--primary); background: var(--badge-bg);
+    border: 1px solid var(--badge-border); border-radius: 7px; padding: .1rem .5rem; margin-right: .4rem; white-space: nowrap; }
+  .when s { color: var(--muted); font-weight: 500; }
+  .step-links { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .82rem; margin-top: .4rem; }
+  .step-links a, .link-btn { color: var(--primary); }
+  .link-btn { background: none; border: 0; padding: 0; font: inherit; text-decoration: underline; cursor: pointer; text-align: left; }
+
+  /* --- Start page --- */
+  .home { margin-top: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+  .home-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 1rem 1.1rem; box-shadow: var(--shadow); min-width: 0; }
+  .home-card.wide { grid-column: 1 / -1; }
+  .home-card h2 { font-size: .98rem; margin: 0 0 .3rem; }
+  .home-row { padding: .6rem 0; border-top: 1px solid var(--border); font-size: .87rem; line-height: 1.45; overflow-wrap: anywhere; }
+  .home-row:first-of-type { border-top: 0; }
+  .home-row a { color: var(--text); text-decoration: none; }
+  .home-row a:hover { color: var(--primary); text-decoration: underline; }
+  .home-row .link-btn { color: var(--text); text-decoration: none; }
+  .home-row .link-btn:hover { color: var(--primary); text-decoration: underline; }
+  .home-sub { color: var(--muted); font-size: .8rem; margin-top: .15rem; }
+  .home-row .home-sub a, .home-row .home-sub .link-btn { color: var(--primary); }
+  .home-more { font-size: .84rem; margin-top: .5rem; }
+
+  /* --- Tabs --- */
   .tabs { display: flex; justify-content: center; gap: .4rem; margin-bottom: 1.5rem; }
   .tab {
     background: transparent;
@@ -749,7 +801,7 @@
 <nav class="topbar">
   <div class="status-pill">
     <span class="pulse-dot"></span>
-    <span>~200 SEBI Circulars Indexed</span>
+    <span>230+ SEBI Circulars Indexed</span>
   </div>
   <button class="theme-btn" id="themeToggle" title="Toggle Dark/Light Mode">🌙 Dark</button>
 </nav>
@@ -764,6 +816,7 @@
   <div class="tabs" role="tablist" aria-label="Views">
     <button class="tab" role="tab" id="tabAsk" aria-controls="askView" aria-selected="true">Ask</button>
     <button class="tab" role="tab" id="tabCal" aria-controls="calView" aria-selected="false" tabindex="-1">Calendar</button>
+    <button class="tab" role="tab" id="tabHist" aria-controls="histView" aria-selected="false" tabindex="-1">Rule history</button>
   </div>
 
   <div id="askView" role="tabpanel" aria-labelledby="tabAsk">
@@ -800,6 +853,17 @@
 
   <!-- Results -->
   <div id="out"></div>
+
+  <!-- Start page: shown until the first answer -->
+  <div class="home" id="home"></div>
+  </div>
+
+  <!-- Rule history -->
+  <div id="histView" class="hist" role="tabpanel" aria-labelledby="tabHist" hidden>
+    <p class="hist-intro">How a rule changed over time: when it started, when its deadline moved, and what applies now.</p>
+    <input class="hist-search" id="histSearch" type="search" placeholder="Filter, e.g. nomination, FPI, cybersecurity" aria-label="Filter rule histories">
+    <div id="histList" role="status"></div>
+    <div class="cal-msg">Built from circulars that name each other, for the circulars in this app only. A rule can have more changes.</div>
   </div>
 
   <!-- Calendar -->
@@ -902,10 +966,11 @@ themeToggle.onclick = () => {
   applyTheme(current === "dark" ? "light" : "dark");
 };
 
-/* --- Ask / Calendar tabs --- */
+/* --- Tabs --- */
 const tabs = {
   ask: [document.getElementById("tabAsk"), document.getElementById("askView")],
   cal: [document.getElementById("tabCal"), document.getElementById("calView")],
+  hist: [document.getElementById("tabHist"), document.getElementById("histView")],
 };
 function showTab(name) {
   for (const [key, [tab, view]] of Object.entries(tabs)) {
@@ -914,12 +979,15 @@ function showTab(name) {
     view.hidden = key !== name;
   }
   if (name === "cal") loadCalendar();
+  if (name === "hist") loadRules();
 }
 for (const [key, [tab]] of Object.entries(tabs)) {
   tab.onclick = () => showTab(key);
   tab.onkeydown = e => {
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-    const other = key === "ask" ? "cal" : "ask";
+    const names = Object.keys(tabs);
+    const step = e.key === "ArrowRight" ? 1 : names.length - 1;
+    const other = names[(names.indexOf(key) + step) % names.length];
     showTab(other);
     tabs[other][0].focus();
   };
@@ -949,6 +1017,7 @@ document.addEventListener("keydown", e => {
 function updateToolbar() {
   const total = out.children.length;
   toolbar.style.display = total > 0 ? "flex" : "none";
+  document.getElementById("home").hidden = total > 0;
   countEl.textContent = `${total} ${total === 1 ? 'answer' : 'answers'}`;
 }
 
@@ -1217,6 +1286,15 @@ function sourceNotes(sources) {
   sources.forEach(x => {
     add(`[${x.n}] is an older circular. It is now included in: `, x.covered_by || [],
         ". For entities not covered there, the older circular may still apply.");
+    const h = x.history;
+    if (h && h.latest) add(`A later circular on the same rule as [${x.n}]: `, [h.latest], ". Check it for a new deadline or changes.");
+    if (h) {
+      const row = document.createElement("div");
+      const b = linkButton(`🕘 See how the rule in [${x.n}] changed (${h.steps} circulars)`, () => openRule(h.id));
+      row.className = "home-more";
+      row.append(b);
+      box.append(row);
+    }
     add(`A newer circular refers to [${x.n}]: `, x.newer || [], ". Check it for changes to this rule.");
   });
   return box.childElementCount ? box : null;
@@ -1421,6 +1499,137 @@ function goMonth(by) {
 calPrev.onclick = () => goMonth(-1);
 calNext.onclick = () => goMonth(1);
 
+/* --- Rule history and start page --- */
+const KINDS = {started: "Rule started", moved: "Deadline moved", changed: "Rule changed", clarified: "Clarified", followed: "Follow-up circular"};
+const histList = document.getElementById("histList");
+const histSearch = document.getElementById("histSearch");
+const homeEl = document.getElementById("home");
+let rules = null;                                 // loaded once
+
+function el(tag, cls, ...children) {              // children: text (always escaped by the browser) or elements
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  e.append(...children.filter(c => c !== null && c !== undefined));
+  return e;
+}
+function sebiLink(url, text) {
+  if (!/^https?:\/\//.test(url || "")) return document.createTextNode(text);
+  const a = el("a", "", text);
+  a.href = url;
+  a.target = "_blank";
+  a.rel = "noopener";
+  return a;
+}
+function linkButton(text, onclick) {
+  const b = el("button", "link-btn", text);
+  b.onclick = onclick;
+  return b;
+}
+function when(iso, old) {
+  const w = el("span", "when");
+  if (old) w.append(el("s", "", longDate(old)), " → ");
+  w.append(longDate(iso));
+  return w;
+}
+function daysLeft(iso) {
+  const n = Math.round((new Date(iso + "T00:00") - new Date(new Date().toDateString())) / 864e5);
+  return n === 0 ? "today" : n === 1 ? "tomorrow" : `in ${n} days`;
+}
+function shorten(text, max = 260) {
+  return text.length <= max ? text : text.slice(0, max).replace(/\s+\S*$/, "") + " …";
+}
+
+function renderStep(s, last) {
+  const li = el("li", `step ${s.kind}${last ? " now" : ""}`);
+  li.append(
+    el("div", "step-head", el("span", "step-kind", KINDS[s.kind] || s.kind), longDate(s.date), last ? el("span", "step-latest", "Latest") : null),
+    el("div", "step-title", s.title));
+  const rows = new Map();                         // the table can repeat the same two dates for several duties
+  s.moves.forEach(m => {
+    const key = m.old + m.new;
+    if (!rows.has(key)) rows.set(key, {...m, texts: []});
+    rows.get(key).texts.push(m.text);
+  });
+  rows.forEach(m => li.append(el("div", "step-point", when(m.new, m.old), shorten(m.texts.join("; "), 320))));
+  s.points.forEach(p => {
+    if (rows.size && !p.date) return;             // the table already says it
+    li.append(el("div", "step-point", p.date ? when(p.date) : p.tba ? el("span", "when", "New date to be announced") : null, shorten(p.text)));
+  });
+  if (!rows.size && !s.points.length) {
+    li.append(el("div", "step-point", s.no_text ? "This PDF is a scan, so its dates could not be read. Open it on SEBI."
+      : "No start date or deadline was found in the text. Open it on SEBI to check."));
+  }
+  const links = el("div", "step-links", sebiLink(s.url, "Open on SEBI"));
+  if (!s.no_text) links.append(linkButton("Ask about this circular", () => { setScope({id: s.id, title: s.title}); showTab("ask"); qEl.focus(); }));
+  li.append(links);
+  return li;
+}
+
+function renderRules() {
+  const words = histSearch.value.toLowerCase().split(/\s+/).filter(Boolean);
+  const shown = rules.filter(r => words.every(w => (r.title + " " + r.steps.map(s => s.title).join(" ")).toLowerCase().includes(w)));
+  histList.replaceChildren(...shown.map(r => {
+    const last = r.steps[r.steps.length - 1];
+    const d = el("details", "rule");
+    d.id = "rule-" + r.id;
+    d.append(el("summary", "", el("div", "", el("div", "rule-title", r.title),
+      el("div", "rule-now", `${r.steps.length} circulars · latest: ${(KINDS[last.kind] || "").toLowerCase()} on ${longDate(last.date)}`))));
+    const steps = el("ol", "steps");
+    if (r.starts_earlier) steps.append(el("li", "step", el("div", "step-point", "This rule started before the circulars in this app.")));
+    r.steps.forEach((s, i) => steps.append(renderStep(s, i === r.steps.length - 1)));
+    d.append(steps);
+    return d;
+  }));
+  if (!shown.length) histList.append(el("div", "cal-msg", rules.length ? "No rule matches these words." : "No rule histories yet. Run: python -m app.index.status"));
+}
+
+async function loadRules() {
+  if (rules) return;
+  histList.replaceChildren(el("div", "cal-msg", "Loading..."));
+  try {
+    const r = await fetch("/timelines");
+    if (!r.ok) throw new Error(r.status);
+    rules = (await r.json()).timelines;
+    renderRules();
+  } catch {
+    histList.replaceChildren(el("div", "cal-msg", "Could not load the rule histories. Open this tab again to retry."));
+  }
+}
+histSearch.oninput = () => { if (rules) renderRules(); };
+
+async function openRule(id) {
+  showTab("hist");
+  await loadRules();
+  histSearch.value = "";
+  if (!rules) return;
+  renderRules();
+  const d = document.getElementById("rule-" + id);
+  if (!d) return;
+  d.open = true;
+  d.scrollIntoView({behavior: "smooth", block: "start"});
+}
+
+async function loadHome() {
+  let data;
+  try {
+    const r = await fetch("/home");
+    if (!r.ok) return;                            // the start page works without these cards
+    data = await r.json();
+  } catch { return; }
+  const card = (title, cls, rows) => rows.length && homeEl.append(el("section", "home-card " + cls, el("h2", "", title), ...rows));
+  const more = r => r.timeline ? linkButton("See how this rule changed", () => openRule(r.timeline)) : null;
+  card("Coming up", "wide", data.upcoming.map(d => el("div", "home-row",
+    when(d.date), daysLeft(d.date), el("div", "", shorten(d.text, 220)),
+    el("div", "home-sub", sebiLink(d.link, d.title)), el("div", "home-sub", more(d)))));
+  card("Deadlines moved recently", "", data.moved.map(m => {
+    const p = m.step.points.find(p => p.date) || m.step.moves[0];
+    return el("div", "home-row", linkButton(m.title, () => openRule(m.timeline)),
+      el("div", "home-sub", `${longDate(m.step.date)}: `, p ? `now ${longDate(p.date || p.new)}` : "new date to be announced"));
+  }));
+  card("Newest circulars", "", data.newest.map(c => el("div", "home-row", sebiLink(c.link, c.title), el("div", "home-sub", longDate(c.published)))));
+  updateToolbar();
+}
+
 /* --- Floating Help Chatbot Logic --- */
 const helpToggle = document.getElementById("helpToggle");
 const helpBox = document.getElementById("helpBox");
@@ -1432,7 +1641,7 @@ helpToggle.onclick = () => helpBox.classList.toggle("open");
 helpClose.onclick = () => helpBox.classList.remove("open");
 
 const helpReplies = {
-  how: "1️⃣ Type a full question or pick a suggestion from the dropdown.<br>2️⃣ Our assistant searches ~200 recent SEBI circulars to find relevant rules.<br>3️⃣ Each answer includes source links with circular dates and page numbers.",
+  how: "1️⃣ Type a full question or pick a suggestion from the dropdown.<br>2️⃣ Our assistant searches 230+ SEBI circulars and master circulars to find relevant rules.<br>3️⃣ Each answer includes source links with circular dates and page numbers.",
   tips: "💡 Mention both the entity (e.g., FPI, mutual fund, broker) and the rule or timeline you want to check.",
   sources: "📄 Answers are generated from official SEBI circulars. Click any source badge below an answer to open the circular on sebi.gov.in and verify it."
 };
@@ -1472,6 +1681,8 @@ welcomeModal.addEventListener("click", e => {
 document.addEventListener("keydown", e => {
   if (e.key === "Escape" && welcomeModal.classList.contains("open")) closeWelcome();
 });
+
+loadHome();
 </script>
 </body>
-</html>
+</html>

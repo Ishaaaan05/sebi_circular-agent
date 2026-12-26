@@ -1,5 +1,5 @@
 # SEBI Circular Assistant
-![SEBI Circular Assistant UI](docs/ui1.png)
+![Start page of the SEBI Circular Assistant](docs/home.png)
 A question-answering tool over ~200 recent SEBI circulars. Ask a question in plain English
 and get a short answer with citations (circular title, date, page, link). If the circulars do
 not contain the answer, it says so instead of guessing.
@@ -8,6 +8,13 @@ not contain the answer, it says so instead of guessing.
 
 - Cited answers over ~200 SEBI circulars: hybrid BM25 + dense retrieval with a cross-encoder reranker.
   It says "I could not find this in the indexed circulars" when the answer is not there.
+- Rule history: a timeline of how a rule changed. It shows the circular that started it, each time its deadline
+  moved (old date and new date), and which circular is the latest. Built without an LLM from circulars that name
+  each other, and linked from every answer that cites one of them.
+
+  ![Rule history of the merchant banker rules](docs/history.png)
+
+- Start page with the next dates to comply with, deadlines that moved recently, and the newest circulars.
 - Knows which circulars are out of date: if a cited circular is now part of a master circular, or a newer
   circular refers to it, a yellow note under the answer says so and links to it.
 - Chat UI with live question suggestions (matched against circular titles), dark mode and a copy button.
@@ -26,6 +33,8 @@ not contain the answer, it says so instead of guessing.
 | `GET /` | chat page |
 | `GET /suggest?q=...&limit=5` | question suggestions from circular titles (newest circulars when `q` is empty) |
 | `GET /circulars?from=2026-12-01&to=2026-12-31` | id, title, publish date and link of indexed circulars, newest first (both dates are optional; default: all) |
+| `GET /timelines` | how each rule changed: circulars in order, with their dates and moved deadlines |
+| `GET /home` | newest circulars, next dates, recently moved deadlines |
 | `POST /ask` with `{"question": "..."}` | answer plus cited sources (1 to 500 characters) |
 | `POST /ask` with `{"question": "...", "circular_id": "84390"}` | same, but only from that circular (404 if it has no searchable text) |
 
@@ -38,7 +47,7 @@ not contain the answer, it says so instead of guessing.
   `python -m app.agent.run --new --limit 25`
 - To add SEBI's master circulars (the newest one of each topic) to the local index, run
   `python -m app.ingest.add_master`. The daily job does not check for these yet.
-- After adding circulars, run `python -m app.index.status` to update the out-of-date notes.
+- After adding circulars, run `python -m app.index.status` to update the out-of-date notes and rule histories.
 - If stored publish dates do not match the month in the circular's URL, list them with
   `python -m app.ingest.fix_dates --dry-run` and repair them (metadata and Chroma) by running it without the flag.
 
@@ -54,9 +63,12 @@ not contain the answer, it says so instead of guessing.
    of the results.
 4. **Out-of-date notes:** each master circular ends with a list of the circulars it replaces. Their numbers are
    matched with the indexed circulars, without an LLM (`app/index/status.py`, saved in `data/status.json`).
-5. **Answer:** top chunks are passed to a Gemini model, which must answer only from the sources
+5. **Rule histories:** a circular is linked to an earlier one if it names it, by number or by date and subject
+   (`app/index/timeline.py`, saved in `data/timelines.json`). Dates come from the sentence or table row that sets
+   them. A date that a later circular moved is not shown as coming up. The 24 histories were checked against the text of the circulars.
+6. **Answer:** top chunks are passed to a Gemini model, which must answer only from the sources
    and cite them as [1], [2]. Only cited sources are shown, numbered to match the answer (one number per circular).
-6. **UI:** FastAPI backend with a simple chat page.
+7. **UI:** FastAPI backend with a simple chat page.
 
 ## Monitoring agent
 
@@ -90,8 +102,8 @@ pip install pytest httpx
 python -m pytest -v
 ```
 
-107 automated tests (no internet or LLM needed) check chunking, circular-page parsing (including regression
-tests for uppercase `.PDF` links and wrong publish dates), the date repair script, the Monday heartbeat, retry of failed summaries, out-of-date notes, date validation in the agent, the API endpoints (including the calendar and
+120 automated tests (no internet or LLM needed) check chunking, circular-page parsing (including regression
+tests for uppercase `.PDF` links and wrong publish dates), the date repair script, the Monday heartbeat, retry of failed summaries, out-of-date notes, rule histories, date validation in the agent, the API endpoints (including the calendar and
 single-circular questions), question suggestions
 and the HTML email.
 
@@ -160,8 +172,8 @@ python -m eval.run_eval eval/questions_final.csv --mode rerank
 ## Limitations
 
 - Scanned (image-only) PDFs have no extractable text and are skipped; OCR is not added yet.
-- Out-of-date notes come only from master circulars. An ordinary circular that changes another ordinary
-  circular is not detected yet. A replaced circular may still apply to entities the master circular does not cover.
+- A rule history covers only the circulars in the index and only links written in their text, so it can miss a
+  change. A replaced circular may still apply to entities the master circular does not cover.
 - Only SEBI circulars are indexed (about 200 recent ones), not RBI or older documents.
 - LLM answers and extracted effective dates or deadlines can be incomplete, and the calendar shows publish
   dates only. Always check the original circular; this is not legal or financial advice.

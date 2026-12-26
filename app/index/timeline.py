@@ -1,0 +1,299 @@
+"""The history of a rule: which circular started it, moved its deadline, changed it or replaced it.
+
+Built by `python -m app.index.status` together with the out-of-date notes, and saved in data/timelines.json.
+No LLM is used. A circular is linked to an earlier one only if it names it, by number or by date and subject.
+"""
+import json
+import re
+from datetime import datetime
+from pathlib import Path
+
+TIMELINES_FILE = Path("data/timelines.json")
+
+MONTHS = ("Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|"
+          "Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?")
+# "August 08, 2025", also with a footnote mark glued to the year ("July 30, 20253"), or "7th September 2026"
+DAY = re.compile(rf"\b(?:({MONTHS})\s*(\d{{1,2}})\s*,?\s*(20\d\d)|(\d{{1,2}})(?:st|nd|rd|th)?\s+({MONTHS})\s*,?\s*(20\d\d))")
+STOP = set("""a an and as at by for from in into is it its of on or other the their through to under via vide with sebi
+circular circulars dated framework respect regard relating related certain provisions implementation compliance timeline
+timelines extension further review ease doing business investment measures securities market regulations regulation
+norms new revised revision clarification clarifications modification modifications amendment addendum guidelines""".split())
+MOVED = re.compile(r"\bexten(?:sion|ded?|ding)\b|\bdefer|relaxation in (?:the )?timeline", re.I)
+CLARIFIED = re.compile(r"\bclarif|\bfaqs?\b|frequently asked|compliance guidelines", re.I)
+CHANGED = re.compile(r"\bmodif|\bamend|\baddendum|\brevis|\breview|\brelax|\brationalis|\bupdat", re.I)
+REPLACES = re.compile(r"supersed|rescind|stands? withdrawn", re.I)
+EARLY = 1600            # a circular names the rule it continues in its first paragraphs
+
+
+def words(text):
+    """Subject words, singular, so that 'Funds' matches 'fund'."""
+    return {w[:-1] if len(w) > 4 and w.endswith("s") else w
+            for w in re.findall(r"[a-z]{3,}", text.lower()) if w not in STOP}
+
+
+def to_iso(match):
+    month, day, year, day2, month2, year2 = match.groups()
+    try:
+        return datetime.strptime(f"{(month or month2)[:3]} {day or day2} {year or year2}", "%b %d %Y").date().isoformat()
+    except ValueError:
+        return None
+
+
+def kind(title):
+    """What a later circular did to the rule, from its title."""
+    if MOVED.search(title):
+        return "moved"
+    if CLARIFIED.search(title):
+        return "clarified"
+    if CHANGED.search(title):
+        return "changed"
+    return "followed"
+
+
+def _overlap(a, b):
+    return len(words(a) & words(b))
+
+
+def _by_date(rec, text, same_day):
+    """Earlier circulars named only by date: [(record, position)]. The subject decides if several share the date."""
+    found = {}
+    for m in DAY.finditer(text, 300):
+        day = to_iso(m)
+        if not day or day >= rec["date"] or day not in same_day:
+            continue
+        before = text[max(0, m.start() - 130):m.start()]
+        if not re.search(r"circular|/20\d\d|\bvide\b", before, re.I) or re.search(r"master\s*circular[^.;]*$", before, re.I):
+            continue
+        near = rec["title"] + " " + text[max(0, m.start() - 350):m.end() + 200]
+        scored = sorted(((_overlap(c["title"], near) / max(1, len(words(c["title"]))), c["id"]) for c in same_day[day]), reverse=True)
+        if scored[0][0] >= .5 and (len(scored) == 1 or scored[0][0] > scored[1][0]):
+            found.setdefault(scored[0][1], m.start())
+    return found
+
+
+def find_edges(records, text, patterns):
+    """[(newer id, older id, replaces)]: the newer circular continues, moves, changes or replaces the older one."""
+    normal = sorted((r for r in records if r.get("type") != "master" and r.get("date")), key=lambda r: r["date"])
+    by_id = {r["id"]: r for r in normal}
+    same_day = {}
+    for r in normal:
+        same_day.setdefault(r["date"], []).append(r)
+    edges = []
+    # two circulars that each move the deadline of the same older circular, named by its date in both titles
+    moved = [(r, {to_iso(m) for m in DAY.finditer(r["title"])} - {None}) for r in normal if kind(r["title"]) == "moved"]
+    for i, (a, days_a) in enumerate(moved):
+        edges += [(b["id"], a["id"], False) for b, days_b in moved[i + 1:] if days_a & days_b and a["date"] < b["date"]]
+    for r in normal:
+        t = text.get(r["id"], "")
+        found = _by_date(r, t, same_day)
+        for old in normal:
+            if old["date"] >= r["date"]:
+                break
+            m = patterns[old["id"]].search(t) if patterns.get(old["id"]) else None
+            if m:
+                found[old["id"]] = m.start()
+        for old_id, at in found.items():
+            around = t[max(0, at - 700):at + 350]
+            replaces = bool(REPLACES.search(around)) and at > EARLY
+            same_subject = _overlap(r["title"], by_id[old_id]["title"]) >= 2
+            if replaces or (at <= EARLY and (same_subject or kind(r["title"]) != "followed")) or (same_subject and at <= 2 * EARLY):
+                edges.append((r["id"], old_id, replaces))
+    return edges
+
+
+def groups(edges):
+    parent = {}
+
+    def root(x):
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            x = parent[x]
+        return x
+    for a, b, _ in edges:
+        parent[root(a)] = root(b)
+    out = {}
+    for x in parent:
+        out.setdefault(root(x), []).append(x)
+    return list(out.values())
+
+
+def sentences(text):
+    text = re.sub(r"\s+", " ", text)
+    return [s.strip() for s in re.split(r"(?<=[a-z)\d”\"’][.;:])\s+(?=[A-Z(\d“])", text)]
+
+
+WHEN = re.compile(r"come into (?:force|effect)|with effect from|effective from|on or before|not later than|latest by|"
+                  r"\bexten(?:d|ded|sion)\b|\bdefer|\btill\b|\buntil\b|\bupto\b|\bup to\b|\bby\s+(?=[A-Z][a-z]+ \d)|"
+                  r"applicable from", re.I)
+# the sentence that sets a new date, not the one that recalls the old date
+DECIDED = re.compile(r"decided to (?:extend|defer|grant)|extension is granted|stands? deferred|now come into|"
+                     r"decided that .{0,250}come into|now be (?:applicable|effective)", re.I)
+STARTS = re.compile(r"(?:circular|provisions?|modifications?|framework)\b.{0,200}?(?:come into (?:force|effect)|"
+                    r"be implemented|be applicable|be effective)", re.I)
+AT_ONCE = re.compile(r"immediate effect|effect immediately|from the date of (?:this|the|its) (?:circular|issu)", re.I)
+RECALLS = re.compile(r"\bvide\b|\bwere to\b|\bwas to\b|\bhad been\b|\bwas (?:further )?(?:extended|deferred)|\bwas decided\b|were required to", re.I)
+REFERENCE_START = re.compile(r"^[A-Z\d\-]{2,}[/\-]\S*/")       # a sentence cut at a circular number, "HO/47/11 dated ..."
+LATER = re.compile(r"to be notified|at a later date|be notified (?:separately|later)|until further notice", re.I)
+
+
+def _dates_from(sentence, start, published):
+    found = [to_iso(m) for m in DAY.finditer(sentence, start)]
+    return [d for d in found if d and d >= published]
+
+
+def moves(rec, text):
+    """Rows of an "Existing timeline / New timeline" table: [{"old", "new", "text": the requirement}]."""
+    if kind(rec["title"]) != "moved" or not re.search(r"new (?:timeline|date)", text, re.I):
+        return []
+    days, out, row_start = list(DAY.finditer(text)), [], 0
+    for a, b in zip(days, days[1:]):
+        old, new = to_iso(a), to_iso(b)
+        if not old or not new or b.start() - a.end() > 14 or new <= max(old, rec["date"]):
+            continue
+        row = re.split(r"new (?:timeline|date)", text[row_start:a.start()], flags=re.I)[-1]
+        row = re.sub(r"^\s*(?:[a-z]|\d{1,2})\.?\s+", "", re.sub(r"\s+", " ", row)).strip()
+        out.append({"old": old if old > rec["date"] else None, "new": new, "text": row[-300:]})
+        row_start = b.end()
+    return out
+
+
+def points(rec, text):
+    """What this circular says about dates: at most 2 of {"date", "tba", "text"}. `tba`: SEBI will announce the date."""
+    all_sentences, out = sentences(text), []
+    for n, s in enumerate(all_sentences):
+        m = DECIDED.search(s)
+        if not m or len(s) > 900 or re.search(r"\bwas decided\b", s):
+            continue
+        days = _dates_from(s, m.start(), rec["date"])
+        tba = bool(LATER.search(s))
+        if not days:                                     # "extended by six months. Accordingly, ... by October 27, 2026."
+            for following in all_sentences[n + 1:n + 3]:
+                tba = tba or bool(LATER.search(following))
+                days = _dates_from(following, 0, rec["date"]) if WHEN.search(following) and not tba else []
+                if days:
+                    s = following
+                    break
+        out.append({"date": days[-1] if days and not tba else None, "tba": tba, "text": s})
+    if not out:
+        for s in all_sentences:
+            if len(s) > 600 or not STARTS.search(s) or RECALLS.search(s):
+                continue
+            days = _dates_from(s, 0, rec["date"])
+            if days or AT_ONCE.search(s):
+                out.append({"date": days[0] if days else rec["date"], "tba": False, "text": s})
+    if not out:
+        last = {s: d for d, s in key_dates(rec, text)}   # one entry per sentence, with its last date
+        out = [{"date": d, "tba": False, "text": s} for s, d in last.items()]
+    seen, unique = set(), []
+    for p in out:
+        if p["text"] not in seen:
+            seen.add(p["text"])
+            unique.append(p)
+    return unique[:2]
+
+
+def key_dates(rec, text):
+    """[(date, sentence)] for every date after the publish date that a sentence gives as a start or a deadline.
+    Sentences that only recall an earlier circular are left out. The shortest sentence is kept for each date."""
+    best = {}
+    for s in sentences(text):
+        if len(s) > 600 or not WHEN.search(s) or RECALLS.search(s) or REFERENCE_START.search(s):
+            continue
+        previous = 0
+        for m in DAY.finditer(s):
+            day = to_iso(m)
+            if day and day > rec["date"] and WHEN.search(s[max(previous, m.start() - 60):m.end()]):
+                if day not in best or len(s) < len(best[day]):
+                    best[day] = s
+            previous = m.end()
+    return sorted(best.items())
+
+
+PREFIX = re.compile(r"^(?:further )?(?:extension|deferment) (?:of|towards) (?:timelines? )?(?:for |of |with respect to )?"
+                    r"(?:mandatory )?(?:implementation of )?(?:provisions of )?", re.I)
+
+
+def _through_master(records, text, links):
+    """A deadline can be moved again by a circular that names only the master circular. It continues the listed
+    circular that set the date it moves: [(newer id, older id, False)]."""
+    by_id = {r["id"]: r for r in records}
+    listed = {}
+    for cid, masters in links["covered"].items():
+        for m in masters:
+            listed.setdefault(m, []).append(cid)
+    out = []
+    for m, newer in links["later"].items():
+        for n in newer:
+            if kind(by_id[n]["title"]) != "moved":
+                continue
+            recalled = {to_iso(d) for d in DAY.finditer(text[n])} - {by_id[n]["date"], None}
+            for cid in listed.get(m, []):
+                row = moves(by_id[cid], text[cid])
+                if recalled & {x["new"] for x in row}:
+                    out.append((n, cid, False))
+    return out
+
+
+def build(records, text, patterns, links):
+    """{"timelines": [...newest change first...], "dates": [...]}. links: result of status.find_links."""
+    by_id = {r["id"]: r for r in records}
+    edges = find_edges(records, text, patterns) + _through_master(records, text, links)
+    replaced = {old: new for new, old, replaces in edges if replaces}
+    timelines, outdated = [], set()
+    for group in groups(edges):
+        rows = sorted((by_id[i] for i in group), key=lambda r: (r["date"], r["id"]))
+        steps = []
+        for n, r in enumerate(rows):
+            k = kind(r["title"])
+            steps.append({"id": r["id"], "title": _tidy(r["title"]), "date": r["date"], "url": r["page_url"],
+                          "kind": "started" if n == 0 and k in ("followed", "changed") else k,
+                          "replaced_by": replaced.get(r["id"]), "no_text": not text.get(r["id"], "").strip(),
+                          "points": points(r, text.get(r["id"], "")), "moves": moves(r, text.get(r["id"], ""))})
+            if k == "moved":                             # a date that a later circular recalls and moves is out of date
+                recalled = {to_iso(d) for d in DAY.finditer(text.get(r["id"], ""))}
+                new = {p["date"] for p in steps[-1]["points"]} | {m["new"] for m in steps[-1]["moves"]}
+                outdated |= {(older["id"], d) for older in rows[:n] for d in recalled - new if d}
+        names = [s["title"] for s in steps if s["kind"] != "moved"]
+        title = names[0] if names else PREFIX.sub("", steps[-1]["title"])
+        timelines.append({"id": rows[0]["id"], "title": title[:1].upper() + title[1:],
+                          "starts_earlier": steps[0]["kind"] in ("moved", "clarified"), "steps": steps})
+    timelines.sort(key=lambda t: t["steps"][-1]["date"], reverse=True)
+
+    dates = []
+    for r in records:
+        if r.get("type") == "master" or not r.get("date") or r["id"] in replaced:
+            continue
+        found = dict(key_dates(r, text.get(r["id"], "")))
+        for m in moves(r, text.get(r["id"], "")):
+            found[m["new"]] = m["text"] if m["new"] not in found else found[m["new"]] + " / " + m["text"]
+        dates += [{"date": d, "text": s, "id": r["id"]} for d, s in found.items() if (r["id"], d) not in outdated]
+    dates.sort(key=lambda d: (d["date"], d["id"]))
+    return {"timelines": timelines, "dates": dates}
+
+
+_saved = {"path": None, "mtime": None, "data": None}
+
+
+def load():
+    """data/timelines.json, read again only when the file changes."""
+    if not TIMELINES_FILE.exists():
+        return {"timelines": [], "dates": []}
+    mtime = TIMELINES_FILE.stat().st_mtime
+    if (_saved["path"], _saved["mtime"]) != (TIMELINES_FILE, mtime):
+        _saved.update(path=TIMELINES_FILE, mtime=mtime, data=json.loads(TIMELINES_FILE.read_text(encoding="utf-8")))
+    return _saved["data"]
+
+
+def history(circular_id):
+    """{"id", "steps", "latest"} of the timeline this circular is in, or None. `latest` is None if it is the newest."""
+    for t in load()["timelines"]:
+        ids = [s["id"] for s in t["steps"]]
+        if circular_id in ids:
+            last = t["steps"][-1]
+            latest = None if last["id"] == circular_id else {k: last[k] for k in ("id", "title", "date", "url")}
+            return {"id": t["id"], "steps": len(ids), "latest": latest}
+    return None
+
+
+def _tidy(title):
+    return re.sub(r"\s+", " ", title).strip()

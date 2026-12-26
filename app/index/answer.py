@@ -6,6 +6,7 @@ from dotenv import load_dotenv
 from google import genai
 from app.index.rerank import search_circular, search_rerank
 from app.index.status import notes
+from app.index.timeline import history
 
 load_dotenv()
 
@@ -52,6 +53,9 @@ def build_sources(hits):
         lines = [f"[{i}] {h['title']} ({h['date']}, page {h['page']})"]
         lines += [f"Note: now included in {m['title']} ({m['date']})" for m in note.get("covered_by", [])]
         lines += [f"Note: a newer circular refers to this one: {c['title']} ({c['date']})" for c in note.get("newer", [])]
+        rule = history(h["circular_id"])
+        if rule and rule["latest"]:
+            lines.append(f"Note: a later circular on the same rule: {rule['latest']['title']} ({rule['latest']['date']})")
         blocks.append("\n".join(lines + [h["text"]]))
     return "\n\n".join(blocks)
 
@@ -123,6 +127,9 @@ def number_sources(text, hits):
         note = about.get(cid, {})
         s["covered_by"] = note.get("covered_by", [])
         s["newer"] = [c for c in note.get("newer", []) if c["id"] not in by_id]     # already used in the answer
+        s["history"] = history(cid)
+        if s["history"] and s["history"]["latest"] and s["history"]["latest"]["id"] in by_id:
+            s["history"]["latest"] = None
     return text.strip(), sources
 
 
@@ -157,5 +164,7 @@ if __name__ == "__main__":
             print(f"[{s['n']}] {s['title']} ({s['date']}, page {', '.join(map(str, s['pages']))})\n    {s['url']}")
             for m in s["covered_by"]:
                 print(f"    ! older circular, now included in: {m['title']} ({m['date']})")
+            if s["history"] and s["history"]["latest"]:
+                print(f"    ! a later circular on the same rule: {s['history']['latest']['title']} ({s['history']['latest']['date']})")
             for c in s["newer"]:
                 print(f"    ! a newer circular refers to this one: {c['title']} ({c['date']})")

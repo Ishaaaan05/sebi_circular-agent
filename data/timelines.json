@@ -1,0 +1,1733 @@
+{
+ "timelines": [
+  {
+   "id": "98831",
+   "title": "Specification of the consequential requirements with respect to Amendment of Securities and Exchange Board of India (Merchant Bankers) Regulations, 1992",
+   "starts_earlier": false,
+   "steps": [
+    {
+     "id": "98831",
+     "title": "Specification of the consequential requirements with respect to Amendment of Securities and Exchange Board of India (Merchant Bankers) Regulations, 1992",
+     "date": "2026-01-02",
+     "url": "https://www.sebi.gov.in/legal/circulars/jan-2026/specification-of-the-consequential-requirements-with-respect-to-amendment-of-securities-and-exchange-board-of-india-merchant-bankers-regulations-1992_98831.html",
+     "kind": "started",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2026-02-02",
+       "tba": false,
+       "text": "Existing MBs undertaking non-SEBI regulated activities as on the effective date shall make the said disclosure on its website, within thirty days from the effective date, i.e., on or before February 02, 2026."
+      },
+      {
+       "date": "2026-04-03",
+       "tba": false,
+       "text": "It is, accordingly, specified that existing MBs shall comply with the requirement of compliance officer to be separate and independent from principal officer and the employees referred to in clause (b) of regulation 6, within ninety days from the effective date, i.e., on or before April 03, 2026."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "102083",
+     "title": "Extension of timelines for compliance with certain provisions of Circular dated January 02, 2026",
+     "date": "2026-06-11",
+     "url": "https://www.sebi.gov.in/legal/circulars/jun-2026/extension-of-timelines-for-compliance-with-certain-provisions-of-circular-dated-january-02-2026_102083.html",
+     "kind": "moved",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": null,
+       "tba": false,
+       "text": "Based on representations received from the industry highlighting operational challenges in establishing the necessary systems and processes for implementation of the SBU framework and seeking alignment of the compliance timeline for net worth and liquid net worth requirements with the end of the financial year, it has been decided to grant additional time for compliance with the aforesaid requirements."
+      }
+     ],
+     "moves": [
+      {
+       "old": "2026-07-03",
+       "new": "2026-12-31",
+       "text": "Transfer of activities to Separate Business Unit(s) in terms of Regulation 13A(2) of the MB Regulations and Clause 11.2.1 of the MB Circular"
+      },
+      {
+       "old": "2026-07-03",
+       "new": "2026-12-31",
+       "text": "Compliance with Clause 11.2.10 of the MB Circular"
+      },
+      {
+       "old": "2027-01-02",
+       "new": "2027-03-31",
+       "text": "Compliance with net worth requirements under Regulation 7 of the MB Regulations – Phase I"
+      },
+      {
+       "old": "2028-01-02",
+       "new": "2028-03-31",
+       "text": "Compliance with net worth requirements under Regulation 7 of the MB Regulations – Phase II"
+      },
+      {
+       "old": "2027-01-02",
+       "new": "2027-03-31",
+       "text": "Compliance with liquid net worth requirements under Regulation 7A of the MB Regulations – Phase I"
+      },
+      {
+       "old": "2028-01-02",
+       "new": "2028-03-31",
+       "text": "Compliance with liquid net worth requirements under Regulation 7A of the MB Regulations – Phase II"
+      },
+      {
+       "old": "2027-01-02",
+       "new": "2027-03-31",
+       "text": "Intimation to SEBI regarding categorisation as Category I or Category II Merchant Banker"
+      }
+     ]
+    },
+    {
+     "id": "106170",
+     "title": "Extension of timelines for compliance with the implementation of Separate Business Unit and the revised Half Yearly Report submission.",
+     "date": "2026-12-09",
+     "url": "https://www.sebi.gov.in/legal/circulars/dec-2026/extension-of-timelines-for-compliance-with-the-implementation-of-separate-business-unit-and-the-revised-half-yearly-report-submission-_106170.html",
+     "kind": "moved",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2027-06-30",
+       "tba": false,
+       "text": "Grant an additional period of six months i.e. up to June 30, 2027 to MBs for complying with the implementation of SBU framework."
+      }
+     ],
+     "moves": []
+    }
+   ]
+  },
+  {
+   "id": "101271",
+   "title": "‘Significant Indices’ under SEBI (Index Providers) Regulations, 2024",
+   "starts_earlier": false,
+   "steps": [
+    {
+     "id": "101271",
+     "title": "‘Significant Indices’ under SEBI (Index Providers) Regulations, 2024",
+     "date": "2026-05-05",
+     "url": "https://www.sebi.gov.in/legal/circulars/may-2026/-significant-indices-under-sebi-index-providers-regulations-2024_101271.html",
+     "kind": "started",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2026-05-05",
+       "tba": false,
+       "text": "The provisions of this circular shall come into force with immediate effect."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "105853",
+     "title": "Half-yearly review of -Significant Indices- under SEBI (Index Providers) Regulations, 2024",
+     "date": "2026-11-25",
+     "url": "https://www.sebi.gov.in/legal/circulars/nov-2026/half-yearly-review-of-significant-indices-under-sebi-index-providers-regulations-2024_105853.html",
+     "kind": "changed",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2026-11-25",
+       "tba": false,
+       "text": "The provisions of this circular shall come into force with immediate effect."
+      }
+     ],
+     "moves": []
+    }
+   ]
+  },
+  {
+   "id": "101090",
+   "title": "Framework for net settlement of funds for transactions done by Foreign Portfolio Investors (FPIs) in cash market",
+   "starts_earlier": false,
+   "steps": [
+    {
+     "id": "101090",
+     "title": "Framework for net settlement of funds for transactions done by Foreign Portfolio Investors (FPIs) in cash market",
+     "date": "2026-04-24",
+     "url": "https://www.sebi.gov.in/legal/circulars/apr-2026/framework-for-net-settlement-of-funds-for-transactions-done-by-foreign-portfolio-investors-fpis-in-cash-market_101090.html",
+     "kind": "started",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2026-12-31",
+       "tba": false,
+       "text": "The provisions of this circular shall be implemented on or before December 31, 2026."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "105616",
+     "title": "Framework for net settlement of funds for transactions undertaken by mutual fund schemes in cash market",
+     "date": "2026-11-05",
+     "url": "https://www.sebi.gov.in/legal/circulars/nov-2026/framework-for-net-settlement-of-funds-for-transactions-undertaken-by-mutual-fund-schemes-in-cash-market_105616.html",
+     "kind": "followed",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2027-04-01",
+       "tba": false,
+       "text": "The provisions of this circular shall come into force on April 1, 2027."
+      }
+     ],
+     "moves": []
+    }
+   ]
+  },
+  {
+   "id": "98284",
+   "title": "Relaxation on geo tagging requirement in India for NRIs while undertaking re-KYC",
+   "starts_earlier": false,
+   "steps": [
+    {
+     "id": "98284",
+     "title": "Relaxation on geo tagging requirement in India for NRIs while undertaking re-KYC",
+     "date": "2025-12-10",
+     "url": "https://www.sebi.gov.in/legal/circulars/dec-2025/relaxation-on-geo-tagging-requirement-in-india-for-nris-while-undertaking-re-kyc_98284.html",
+     "kind": "started",
+     "replaced_by": "105603",
+     "no_text": false,
+     "points": [],
+     "moves": []
+    },
+    {
+     "id": "105603",
+     "title": "Review of Know Your Client process for individual Person Resident Outside India clients",
+     "date": "2026-11-04",
+     "url": "https://www.sebi.gov.in/legal/circulars/nov-2026/review-of-know-your-client-process-for-individual-person-resident-outside-india-clients_105603.html",
+     "kind": "changed",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2026-12-03",
+       "tba": false,
+       "text": "The provisions of this circular shall come into effect, for on-boarding of every individual PROI client except client in a FATF non-compliant country, thirty (30) days from the date of issue of this circular i.e. from December 03, 2026."
+      }
+     ],
+     "moves": []
+    }
+   ]
+  },
+  {
+   "id": "95745",
+   "title": "Rights of Persons with Disabilities Act, 2016 and rules made thereunder- mandatory compliance by all Regulated Entities",
+   "starts_earlier": false,
+   "steps": [
+    {
+     "id": "95745",
+     "title": "Rights of Persons with Disabilities Act, 2016 and rules made thereunder- mandatory compliance by all Regulated Entities",
+     "date": "2025-07-31",
+     "url": "https://www.sebi.gov.in/legal/circulars/jul-2025/rights-of-persons-with-disabilities-act-2016-and-rules-made-thereunder-mandatory-compliance-by-all-regulated-entities_95745.html",
+     "kind": "started",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2025-07-31",
+       "tba": false,
+       "text": "The provisions of this circular shall be applicable to all REs with effect from the date of this circular."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "96353",
+     "title": "Extension of timelines and Update of reporting authority for IAs and RAs w.r.t. SEBI Circular for Compliance to Digital Accessibility Circular ‘Rights of Persons with Disabilities Act, 2016 and rules made thereunder- mandatory compliance by all Regulated Entities’ dated July 31, 2025 (Circular No. SEBI/HO/ITD-1/ITD_VIAP/P/CIR/2025/111)",
+     "date": "2025-08-29",
+     "url": "https://www.sebi.gov.in/legal/circulars/aug-2025/extension-of-timelines-and-update-of-reporting-authority-for-ias-and-ras-w-r-t-sebi-circular-for-compliance-to-digital-accessibility-circular-rights-of-persons-with-disabilities-act-2016-and-rules-_96353.html",
+     "kind": "moved",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [],
+     "moves": [
+      {
+       "old": "2025-08-30",
+       "new": "2025-09-30",
+       "text": "REs shall submit a compliance/ action taken report pertaining to the clauses of this circular Within 30 days"
+      },
+      {
+       "old": "2025-08-30",
+       "new": "2025-09-30",
+       "text": "REs shall submit a list of digital platforms provided by them for the investors Within 30 days"
+      },
+      {
+       "old": "2025-09-14",
+       "new": "2025-12-14",
+       "text": "Appointment of IAAP certified accessibility professionals as Auditor. Within 45 days"
+      },
+      {
+       "old": "2025-10-31",
+       "new": "2026-04-30",
+       "text": "Conduct of Accessibility Audit for the digital platforms. Within 3 months"
+      },
+      {
+       "old": null,
+       "new": "2026-07-31",
+       "text": "Remediation of findings from the audit and ensuring compliance with this circular. Within 6 months"
+      }
+     ]
+    },
+    {
+     "id": "96862",
+     "title": "Compliance Guidelines for Digital Accessibility Circular ‘Rights of Persons with Disabilities Act, 2016 and rules made thereunder- mandatory compliance by all Regulated Entities’ dated July 31, 2025 (Circular No. SEBI/HO/ITD-1/ITD_VIAP/P/CIR/2025/111)",
+     "date": "2025-09-25",
+     "url": "https://www.sebi.gov.in/legal/circulars/sep-2025/compliance-guidelines-for-digital-accessibility-circular-rights-of-persons-with-disabilities-act-2016-and-rules-made-thereunder-mandatory-compliance-by-all-regulated-entities-dated-july-31-2025-_96862.html",
+     "kind": "clarified",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2026-07-31",
+       "tba": false,
+       "text": "It should submit the consolidated initial audit reports of all the digital platforms by April 30, 2026 and consolidated final audit reports by July 31, 2026."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "98238",
+     "title": "Clarification on the Digital Accessibility circulars of SEBI",
+     "date": "2025-12-08",
+     "url": "https://www.sebi.gov.in/legal/circulars/dec-2025/clarification-on-the-digital-accessibility-circulars-of-sebi_98238.html",
+     "kind": "clarified",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2026-03-31",
+       "tba": false,
+       "text": "Instead of meeting the compliance requirement for appointment of accessibility auditor by December 14, 2025, REs shall submit a status of their readiness and compliance to the accessibility requirements for each of their digital platforms latest by March 31, 2026 to the specified reporting authorities (refer Annexure A)."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "103277",
+     "title": "Extension of timelines with repect to compliance of Digital Accessibility Circulars.",
+     "date": "2026-07-31",
+     "url": "https://www.sebi.gov.in/legal/circulars/jul-2026/extension-of-timelines-with-repect-to-compliance-of-digital-accessibility-circulars-_103277.html",
+     "kind": "moved",
+     "replaced_by": null,
+     "no_text": true,
+     "points": [],
+     "moves": []
+    },
+    {
+     "id": "105523",
+     "title": "Extension of timeline with respect to compliance of Digital Accessibility Circulars",
+     "date": "2026-10-30",
+     "url": "https://www.sebi.gov.in/legal/circulars/oct-2026/extension-of-timeline-with-respect-to-compliance-of-digital-accessibility-circulars_105523.html",
+     "kind": "moved",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2027-01-31",
+       "tba": false,
+       "text": "Based on the representations received and review of the status of compliance of REs, the extension is granted for “Appointment of IAAP Auditor, Conduct of Accessibility Audit for the digital platforms and Remediation of findings from the Audit” by January 31, 2027 in order to ensure compliance."
+      }
+     ],
+     "moves": []
+    }
+   ]
+  },
+  {
+   "id": "97944",
+   "title": "Specification of the terms and conditions for Debenture Trustees for carrying out activities outside the purview of SEBI",
+   "starts_earlier": false,
+   "steps": [
+    {
+     "id": "97944",
+     "title": "Specification of the terms and conditions for Debenture Trustees for carrying out activities outside the purview of SEBI",
+     "date": "2025-11-25",
+     "url": "https://www.sebi.gov.in/legal/circulars/nov-2025/specification-of-the-terms-and-conditions-for-debenture-trustees-for-carrying-out-activities-outside-the-purview-of-sebi_97944.html",
+     "kind": "started",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2025-11-25",
+       "tba": false,
+       "text": "The circular shall come into force with immediate effect."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "101152",
+     "title": "Extension of timeline for compliance with terms and conditions by Debenture Trustees for carrying out activities outside the purview of SEBI",
+     "date": "2026-04-28",
+     "url": "https://www.sebi.gov.in/legal/circulars/apr-2026/extension-of-timeline-for-compliance-with-terms-and-conditions-by-debenture-trustees-for-carrying-out-activities-outside-the-purview-of-sebi_101152.html",
+     "kind": "moved",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2026-10-27",
+       "tba": false,
+       "text": "Accordingly, the provisions of the aforesaid amendment and circular shall be implemented by Debenture Trustees by October 27, 2026."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "105454",
+     "title": "Extension of timeline for compliance with terms and conditions by Debenture Trustees (DTs) for carrying out activities outside the purview of SEBI",
+     "date": "2026-10-27",
+     "url": "https://www.sebi.gov.in/legal/circulars/oct-2026/extension-of-timeline-for-compliance-with-terms-and-conditions-by-debenture-trustees-dts-for-carrying-out-activities-outside-the-purview-of-sebi_105454.html",
+     "kind": "moved",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2027-04-27",
+       "tba": false,
+       "text": "Considering that the EWG is undertaking a comprehensive review of the regulatory framework for DTs, including aspects related to the Separate Business Unit (SBU) framework, and further representations received from DT Associations highlighting the challenges in the implementation of SBU-related guidelines, it has been decided to grant an additional period of six months (i.e. upto April 27, 2027) to DTs for ensuring compliance with the said requirements."
+      }
+     ],
+     "moves": []
+    }
+   ]
+  },
+  {
+   "id": "99122",
+   "title": "Introduction of Closing Auction Session (CAS) in the Equity Cash Segment and certain modifications in the Pre-Open Auction Session",
+   "starts_earlier": false,
+   "steps": [
+    {
+     "id": "99122",
+     "title": "Introduction of Closing Auction Session (CAS) in the Equity Cash Segment and certain modifications in the Pre-Open Auction Session",
+     "date": "2026-01-16",
+     "url": "https://www.sebi.gov.in/legal/circulars/jan-2026/introduction-of-closing-auction-session-cas-in-the-equity-cash-segment-and-certain-modifications-in-the-pre-open-auction-session_99122.html",
+     "kind": "started",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2026-08-03",
+       "tba": false,
+       "text": "The framework for CAS outlined at para 4 shall be implemented in the cash segment from August 03, 2026."
+      },
+      {
+       "date": "2026-09-07",
+       "tba": false,
+       "text": "The changes in Pre-Open Auction Session framework outlined at para 5, shall be implemented from September 07, 2026."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "105293",
+     "title": "Review of certain aspects of the Closing Auction Session, market timings and settlement methodology for derivatives contracts",
+     "date": "2026-10-15",
+     "url": "https://www.sebi.gov.in/legal/circulars/oct-2026/review-of-certain-aspects-of-the-closing-auction-session-market-timings-and-settlement-methodology-for-derivatives-contracts_105293.html",
+     "kind": "changed",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2026-12-07",
+       "tba": false,
+       "text": "The modifications specified in this circular, other than those specified at para 4.8, shall come into effect from December 07, 2026."
+      },
+      {
+       "date": "2027-02-08",
+       "tba": false,
+       "text": "The modifications specified at para 4.8 shall come into effect from February 08, 2027."
+      }
+     ],
+     "moves": []
+    }
+   ]
+  },
+  {
+   "id": "96553",
+   "title": "Revised regulatory framework for Angel Funds under AIF Regulations",
+   "starts_earlier": false,
+   "steps": [
+    {
+     "id": "96553",
+     "title": "Revised regulatory framework for Angel Funds under AIF Regulations",
+     "date": "2025-09-10",
+     "url": "https://www.sebi.gov.in/legal/circulars/sep-2025/revised-regulatory-framework-for-angel-funds-under-aif-regulations_96553.html",
+     "kind": "started",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2025-09-10",
+       "tba": false,
+       "text": "This circular shall come into force with immediate effect."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "97339",
+     "title": "Relaxation in timeline for disclosure of allocation methodology by Angel Funds",
+     "date": "2025-10-15",
+     "url": "https://www.sebi.gov.in/legal/circulars/oct-2025/relaxation-in-timeline-for-disclosure-of-allocation-methodology-by-angel-funds_97339.html",
+     "kind": "moved",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2026-01-31",
+       "tba": false,
+       "text": "Based on representation from the AIF industry requesting additional time to meet this requirement, it has been decided to extend the said timeline to January 31, 2026, for ease of compliance."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "104323",
+     "title": "Relaxation in timeline with respect to Accredited Investor mandate for Angel Funds",
+     "date": "2026-09-07",
+     "url": "https://www.sebi.gov.in/legal/circulars/sep-2026/relaxation-in-timeline-with-respect-to-accredited-investor-mandate-for-angel-funds_104323.html",
+     "kind": "moved",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2027-03-31",
+       "tba": false,
+       "text": "Based on representation from the AIF industry requesting additional time for the then existing Angel Funds to meet the Accredited Investor mandate, it has been decided to extend the said timeline specified at para 4(a) and 4(b) above till March 31, 2027, for their ease of compliance."
+      }
+     ],
+     "moves": []
+    }
+   ]
+  },
+  {
+   "id": "96549",
+   "title": "Ease of regulatory compliances for FPIs investing only in Government Securities",
+   "starts_earlier": false,
+   "steps": [
+    {
+     "id": "96549",
+     "title": "Ease of regulatory compliances for FPIs investing only in Government Securities",
+     "date": "2025-09-10",
+     "url": "https://www.sebi.gov.in/legal/circulars/sep-2025/ease-of-regulatory-compliances-for-fpis-investing-only-in-government-securities_96549.html",
+     "kind": "started",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2026-02-08",
+       "tba": false,
+       "text": "The provisions of this circular shall come into force with effect from February 08, 2026."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "104319",
+     "title": "Ease of regulatory compliances for FPIs investing only in Government Securities",
+     "date": "2026-09-07",
+     "url": "https://www.sebi.gov.in/legal/circulars/sep-2026/ease-of-regulatory-compliances-for-fpis-investing-only-in-government-securities_104319.html",
+     "kind": "followed",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2026-09-07",
+       "tba": false,
+       "text": "The provisions of this circular shall come into force with immediate effect."
+      }
+     ],
+     "moves": []
+    }
+   ]
+  },
+  {
+   "id": "102121",
+   "title": "Norms for Base Price, Price Bands, Call Auction in pre-open session and Close-out procedure for Exchange Traded Funds (ETFs)",
+   "starts_earlier": false,
+   "steps": [
+    {
+     "id": "102121",
+     "title": "Norms for Base Price, Price Bands, Call Auction in pre-open session and Close-out procedure for Exchange Traded Funds (ETFs)",
+     "date": "2026-06-15",
+     "url": "https://www.sebi.gov.in/legal/circulars/jun-2026/norms-for-base-price-price-bands-call-auction-in-pre-open-session-and-close-out-procedure-for-exchange-traded-funds-etfs-_102121.html",
+     "kind": "started",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2026-09-01",
+       "tba": false,
+       "text": "The provisions of the circular shall come into effect from 1st September, 2026."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "104094",
+     "title": "Extension of timeline for implementation of provisions of SEBI Circular dated June 15, 2026 on norms for base price, price bands, call auction in pre-open session and Close-out procedure for Exchange Traded Funds (ETFs)",
+     "date": "2026-08-28",
+     "url": "https://www.sebi.gov.in/legal/circulars/aug-2026/extension-of-timeline-for-implementation-of-provisions-of-sebi-circular-dated-june-15-2026-on-norms-for-base-price-price-bands-call-auction-in-pre-open-session-and-close-out-procedure-for-exchange-_104094.html",
+     "kind": "moved",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2026-09-07",
+       "tba": false,
+       "text": "The circular shall now come into effect from 7th September 2026."
+      }
+     ],
+     "moves": []
+    }
+   ]
+  },
+  {
+   "id": "93321",
+   "title": "Recognition and operationalization of Past Risk and Return Verification Agency (PaRRVA)",
+   "starts_earlier": false,
+   "steps": [
+    {
+     "id": "93321",
+     "title": "Recognition and operationalization of Past Risk and Return Verification Agency (PaRRVA)",
+     "date": "2025-04-04",
+     "url": "https://www.sebi.gov.in/legal/circulars/apr-2025/recognition-and-operationalization-of-past-risk-and-return-verification-agency-parrva-_93321.html",
+     "kind": "started",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2025-04-04",
+       "tba": false,
+       "text": "The circular shall come into force with immediate effect."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "97556",
+     "title": "Ease of doing business – Interim arrangement for certified past performance of Investment Advisers and Research Analysts prior to operationalisation of Past Risk and Return Verification Agency (“PaRRVA”)",
+     "date": "2025-10-30",
+     "url": "https://www.sebi.gov.in/legal/circulars/oct-2025/ease-of-doing-business-interim-arrangement-for-certified-past-performance-of-investment-advisers-and-research-analysts-prior-to-operationalisation-of-past-risk-and-return-verification-agency-parrv-_97556.html",
+     "kind": "followed",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [],
+     "moves": []
+    },
+    {
+     "id": "101185",
+     "title": "Operationalisation of Past Risk and Return Verification Agency (“PaRRVA”)",
+     "date": "2026-04-29",
+     "url": "https://www.sebi.gov.in/legal/circulars/apr-2026/operationalisation-of-past-risk-and-return-verification-agency-parrva-_101185.html",
+     "kind": "followed",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2026-08-03",
+       "tba": false,
+       "text": "IAs/RAs who wish to communicate certified past performance data to clients (including prospective clients) must enroll with PaRRVA by August 03, 2026."
+      },
+      {
+       "date": "2028-05-03",
+       "tba": false,
+       "text": "IAs/RAs may communicate certified past performance data to clients (including prospective clients), only up to May 03, 2028."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "103314",
+     "title": "Extension of timeline for enrolment with PaRRVA as specified in SEBI Circular No. HO/38/14/(4)2026-MIRSD-POD/I/10557/2026 dated April 29, 2026",
+     "date": "2026-08-03",
+     "url": "https://www.sebi.gov.in/legal/circulars/aug-2026/extension-of-timeline-for-enrolment-with-parrva-as-specified-in-sebi-circular-no-ho-38-14-4-2026-mirsd-pod-i-10557-2026-dated-april-29-2026_103314.html",
+     "kind": "moved",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2026-09-03",
+       "tba": false,
+       "text": "After due consideration, SEBI has decided to extend the timeline until September 03, 2026, with the objective of facilitating a smooth and seamless implementation of the framework."
+      }
+     ],
+     "moves": []
+    }
+   ]
+  },
+  {
+   "id": "100329",
+   "title": "Borrowing by Mutual Funds",
+   "starts_earlier": false,
+   "steps": [
+    {
+     "id": "100329",
+     "title": "Borrowing by Mutual Funds",
+     "date": "2026-03-13",
+     "url": "https://www.sebi.gov.in/legal/circulars/mar-2026/borrowing-by-mutual-funds_100329.html",
+     "kind": "started",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2026-04-01",
+       "tba": false,
+       "text": "Accordingly, it has been decided that with effect from April 01, 2026, the following conditions shall be applicable for intraday borrowings by mutual funds:"
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "100560",
+     "title": "Addendum to SEBI Circular on Borrowing by Mutual Funds",
+     "date": "2026-03-25",
+     "url": "https://www.sebi.gov.in/legal/circulars/mar-2026/addendum-to-sebi-circular-on-borrowing-by-mutual-funds_100560.html",
+     "kind": "changed",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2026-07-15",
+       "tba": false,
+       "text": "In order to address the operational challenges raised by asset management companies with respect to intraday borrowings by mutual funds, it has been decided that the applicability of guidelines related to the intraday borrowings in the circular, i.e., clause 5.9.1 of the master circular shall now come into effect from July 15, 2026."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "102762",
+     "title": "Intraday borrowing facility availed by mutual funds",
+     "date": "2026-07-10",
+     "url": "https://www.sebi.gov.in/legal/circulars/jul-2026/intraday-borrowing-facility-availed-by-mutual-funds_102762.html",
+     "kind": "followed",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2026-09-01",
+       "tba": false,
+       "text": "This circular shall come into effect from September 1, 2026."
+      }
+     ],
+     "moves": []
+    }
+   ]
+  },
+  {
+   "id": "95715",
+   "title": "Ease of doing investments - Modified Norms for Nomination in Demat Accounts and Mutual Fund Folios",
+   "starts_earlier": true,
+   "steps": [
+    {
+     "id": "95715",
+     "title": "Extension of timeline for implementation of Phase II & III of Nomination Circular dated January 10, 2025 read with Circular dated February 28, 2025",
+     "date": "2025-07-30",
+     "url": "https://www.sebi.gov.in/legal/circulars/jul-2025/extension-of-timeline-for-implementation-of-phase-ii-and-iii-of-nomination-circular-dated-january-10-2025-read-with-circular-dated-february-28-2025_95715.html",
+     "kind": "moved",
+     "replaced_by": "101703",
+     "no_text": false,
+     "points": [
+      {
+       "date": "2025-08-08",
+       "tba": false,
+       "text": "In view of the operational difficulties expressed by the Depositories, depository participants and Industry Associations, it has been decided to extend the timeline for implementation of Phase II of Nomination Circular to August 08, 2025."
+      },
+      {
+       "date": "2025-12-15",
+       "tba": false,
+       "text": "Accordingly, Phase III of Nomination Circular stands deferred to December 15, 2025."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "98314",
+     "title": "Deferment of timeline for implementation of Phase III of Nomination Circular dated January 10, 2025 read with Circular dated February 28, 2025 and July 30, 2025",
+     "date": "2025-12-11",
+     "url": "https://www.sebi.gov.in/legal/circulars/dec-2025/deferment-of-timeline-for-implementation-of-phase-iii-of-nomination-circular-dated-january-10-2025-read-with-circular-dated-february-28-2025-and-july-30-2025_98314.html",
+     "kind": "moved",
+     "replaced_by": "101703",
+     "no_text": false,
+     "points": [
+      {
+       "date": null,
+       "tba": true,
+       "text": "In view of the foregoing, it has been decided to defer the timeline for implementing the aforesaid Circular from December 15, 2025 to a further date to be notified separately."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "101703",
+     "title": "Ease of doing investments - Modified Norms for Nomination in Demat Accounts and Mutual Fund Folios",
+     "date": "2026-05-29",
+     "url": "https://www.sebi.gov.in/legal/circulars/may-2026/ease-of-doing-investments-modified-norms-for-nomination-in-demat-accounts-and-mutual-fund-folios_101703.html",
+     "kind": "changed",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2026-09-01",
+       "tba": false,
+       "text": "This circular shall come into effect from September 01, 2026."
+      },
+      {
+       "date": "2026-05-29",
+       "tba": false,
+       "text": "This circular supersedes all the earlier circulars issued by SEBI with respect to nomination for demat accounts and mutual fund folios and such supersession shall be effective from the date of this circular."
+      }
+     ],
+     "moves": []
+    }
+   ]
+  },
+  {
+   "id": "99983",
+   "title": "Categorization and Rationalization of Mutual Fund Schemes",
+   "starts_earlier": false,
+   "steps": [
+    {
+     "id": "99983",
+     "title": "Categorization and Rationalization of Mutual Fund Schemes",
+     "date": "2026-02-26",
+     "url": "https://www.sebi.gov.in/legal/circulars/feb-2026/categorization-and-rationalization-of-mutual-fund-schemes_99983.html",
+     "kind": "started",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2026-02-26",
+       "tba": false,
+       "text": "This circular shall come into force with effect from the date of this circular."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "101522",
+     "title": "Revision of Monthly Cumulative Report (MCR) Format",
+     "date": "2026-05-19",
+     "url": "https://www.sebi.gov.in/legal/circulars/may-2026/revision-of-monthly-cumulative-report-mcr-format_101522.html",
+     "kind": "changed",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [],
+     "moves": []
+    }
+   ]
+  },
+  {
+   "id": "94424",
+   "title": "Framework for Environment, Social and Governance (ESG) Debt Securities (other than green debt securities)",
+   "starts_earlier": false,
+   "steps": [
+    {
+     "id": "94424",
+     "title": "Framework for Environment, Social and Governance (ESG) Debt Securities (other than green debt securities)",
+     "date": "2025-06-05",
+     "url": "https://www.sebi.gov.in/legal/circulars/jun-2025/framework-for-environment-social-and-governance-esg-debt-securities-other-than-green-debt-securities-_94424.html",
+     "kind": "started",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2025-06-05",
+       "tba": false,
+       "text": "IX. The circular shall come into force for issuances of ESG debt securities with effect from June 05, 2025."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "100043",
+     "title": "Revised Norms for appointment of an independent third-party reviewer/ certifier for green debt security",
+     "date": "2026-02-27",
+     "url": "https://www.sebi.gov.in/legal/circulars/feb-2026/revised-norms-for-appointment-of-an-independent-third-party-reviewer-certifier-for-green-debt-security_100043.html",
+     "kind": "changed",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2026-02-27",
+       "tba": false,
+       "text": "The provisions of this circular shall be applicable with immediate effect."
+      }
+     ],
+     "moves": []
+    }
+   ]
+  },
+  {
+   "id": "94973",
+   "title": "Ease of Doing Investment - Special Window for Re-lodgement of Transfer Requests of Physical Shares",
+   "starts_earlier": false,
+   "steps": [
+    {
+     "id": "94973",
+     "title": "Ease of Doing Investment - Special Window for Re-lodgement of Transfer Requests of Physical Shares",
+     "date": "2025-07-02",
+     "url": "https://www.sebi.gov.in/legal/circulars/jul-2025/ease-of-doing-investment-special-window-for-re-lodgement-of-transfer-requests-of-physical-shares_94973.html",
+     "kind": "started",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2026-01-06",
+       "tba": false,
+       "text": "Thus, in order to facilitate ease of investing for investors and to secure the rights of investors in the securities which were purchased by them, it has been decided to open a special window only for re-lodgement of transfer deeds, which were lodged prior to the deadline of April 01, 2019 and rejected/returned/not attended to due to deficiency in the documents/process/or otherwise, for a period of six months from July 07, 2025 till January 06, 2026."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "99411",
+     "title": "Ease of Doing Investment – Special Window for Transfer and Dematerialisation of Physical Securities",
+     "date": "2026-01-30",
+     "url": "https://www.sebi.gov.in/legal/circulars/jan-2026/ease-of-doing-investment-special-window-for-transfer-and-dematerialisation-of-physical-securities_99411.html",
+     "kind": "followed",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [],
+     "moves": []
+    }
+   ]
+  },
+  {
+   "id": "98007",
+   "title": "Additional incentives to distributors for onboarding new individual investors from B-30 cities and women investors",
+   "starts_earlier": false,
+   "steps": [
+    {
+     "id": "98007",
+     "title": "Additional incentives to distributors for onboarding new individual investors from B-30 cities and women investors",
+     "date": "2025-11-27",
+     "url": "https://www.sebi.gov.in/legal/circulars/nov-2025/additional-incentives-to-distributors-for-onboarding-new-individual-investors-from-b-30-cities-and-women-investors_98007.html",
+     "kind": "started",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2026-02-01",
+       "tba": false,
+       "text": "The provisions of this circular shall come into effect from February 01, 2026."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "98962",
+     "title": "Extension of timeline for implementation of additional incentives structure for distributors for onboarding new individual investors from B-30 cities and women investors",
+     "date": "2026-01-07",
+     "url": "https://www.sebi.gov.in/legal/circulars/jan-2026/extension-of-timeline-for-implementation-of-additional-incentives-structure-for-distributors-for-onboarding-new-individual-investors-from-b-30-cities-and-women-investors_98962.html",
+     "kind": "moved",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2026-03-01",
+       "tba": false,
+       "text": "Accordingly, the provisions of the aforesaid circular shall now come into effect from March 01, 2026."
+      }
+     ],
+     "moves": []
+    }
+   ]
+  },
+  {
+   "id": "93702",
+   "title": "Systems and processes by Qualified Stock Brokers (QSBs) with respect to T+0 settlement cycle",
+   "starts_earlier": true,
+   "steps": [
+    {
+     "id": "93702",
+     "title": "Extension of timeline for implementation of provisions of SEBI Circular dated December 10, 2024, on optional T+0 settlement cycle for Qualified Stock Brokers (QSBs)",
+     "date": "2025-04-29",
+     "url": "https://www.sebi.gov.in/legal/circulars/apr-2025/extension-of-timeline-for-implementation-of-provisions-of-sebi-circular-dated-december-10-2024-on-optional-t-0-settlement-cycle-for-qualified-stock-brokers-qsbs-_93702.html",
+     "kind": "moved",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2025-11-01",
+       "tba": false,
+       "text": "Based on the feedback received from QSBs; subsequent discussions with Stock Exchanges, Clearing Corporations, Depositories and QSBs; and in order to ensure smooth implementation of the same, it has been decided to extend the timeline for QSBs for putting in place the necessary systems and processes for enabling seamless participation of investors in optional T+0 settlement cycle, to November 01, 2025."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "97551",
+     "title": "Further extension of timeline for mandatory implementation of systems and processes by Qualified Stock Brokers (QSBs) with respect to T+0 settlement cycle",
+     "date": "2025-10-30",
+     "url": "https://www.sebi.gov.in/legal/circulars/oct-2025/further-extension-of-timeline-for-mandatory-implementation-of-systems-and-processes-by-qualified-stock-brokers-qsbs-with-respect-to-t-0-settlement-cycle_97551.html",
+     "kind": "moved",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": null,
+       "tba": true,
+       "text": "Considering the challenges highlighted by QSBs in ensuring timely readiness of systems on or before November 01, 2025 and request to extend the same for ensuring smooth implementation, it has been decided to extend the timeline for QSBs for putting in place the necessary systems and processes for enabling seamless participation of investors in optional T+0 settlement cycle."
+      }
+     ],
+     "moves": []
+    }
+   ]
+  },
+  {
+   "id": "94809",
+   "title": "Industry Standards on “Minimum information to be provided to the Audit Committee and Shareholders for approval of Related Party Transactions”",
+   "starts_earlier": false,
+   "steps": [
+    {
+     "id": "94809",
+     "title": "Industry Standards on “Minimum information to be provided to the Audit Committee and Shareholders for approval of Related Party Transactions”",
+     "date": "2025-06-26",
+     "url": "https://www.sebi.gov.in/legal/circulars/jun-2025/industry-standards-on-minimum-information-to-be-provided-to-the-audit-committee-and-shareholders-for-approval-of-related-party-transactions-_94809.html",
+     "kind": "started",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2025-09-01",
+       "tba": false,
+       "text": "This circular shall come into effect from September 01, 2025."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "97281",
+     "title": "Minimum information to be provided to the Audit Committee and Shareholders for approval of Related Party Transactions",
+     "date": "2025-10-13",
+     "url": "https://www.sebi.gov.in/legal/circulars/oct-2025/minimum-information-to-be-provided-to-the-audit-committee-and-shareholders-for-approval-of-related-party-transactions_97281.html",
+     "kind": "followed",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2025-10-13",
+       "tba": false,
+       "text": "This circular shall come into effect immediately."
+      }
+     ],
+     "moves": []
+    }
+   ]
+  },
+  {
+   "id": "95677",
+   "title": "SEBI Circular dated February 04, 2025 on ‘Safer participation of retail investors in Algorithmic trading’",
+   "starts_earlier": true,
+   "steps": [
+    {
+     "id": "95677",
+     "title": "Extension of timeline for implementation of SEBI Circular SEBI/HO/MIRSD/MIRSD-PoD/P/CIR/2025/0000013 dated February 04, 2025",
+     "date": "2025-07-29",
+     "url": "https://www.sebi.gov.in/legal/circulars/jul-2025/extension-of-timeline-for-implementation-of-sebi-circular-sebi-ho-mirsd-mirsd-pod-p-cir-2025-0000013-dated-february-04-2025_95677.html",
+     "kind": "moved",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2025-10-01",
+       "tba": false,
+       "text": "Based on the same, it has been decided that the circular shall come into effect from October 01, 2025, in order to ensure smooth implementation without any disruption to the markets players and investors."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "96979",
+     "title": "Extension of timeline for implementation of SEBI Circular dated February 04, 2025 on ‘Safer participation of retail investors in Algorithmic trading’",
+     "date": "2025-09-30",
+     "url": "https://www.sebi.gov.in/legal/circulars/sep-2025/extension-of-timeline-for-implementation-of-sebi-circular-dated-february-04-2025-on-safer-participation-of-retail-investors-in-algorithmic-trading-_96979.html",
+     "kind": "moved",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2026-04-01",
+       "tba": false,
+       "text": "April 01, 2026, algo framework specified in circular dated February 04, 2025 along with implementation standards and detailed operational modalities (issued by exchanges) will be applicable for all stock brokers."
+      }
+     ],
+     "moves": []
+    }
+   ]
+  },
+  {
+   "id": "94293",
+   "title": "Measures for Enhancing Trading Convenience and Strengthening Risk Monitoring in Equity Derivatives",
+   "starts_earlier": false,
+   "steps": [
+    {
+     "id": "94293",
+     "title": "Measures for Enhancing Trading Convenience and Strengthening Risk Monitoring in Equity Derivatives",
+     "date": "2025-05-29",
+     "url": "https://www.sebi.gov.in/legal/circulars/may-2025/measures-for-enhancing-trading-convenience-and-strengthening-risk-monitoring-in-equity-derivatives_94293.html",
+     "kind": "started",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2025-12-05",
+       "tba": false,
+       "text": "The above glide path will be applicable till December 05, 2025, post which entities willing to take large delta positions in index options are expected to have their own delta computing / monitoring system."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "96376",
+     "title": "Framework for Intraday Position Limits Monitoring for Equity Index Derivatives",
+     "date": "2025-09-01",
+     "url": "https://www.sebi.gov.in/legal/circulars/sep-2025/framework-for-intraday-position-limits-monitoring-for-equity-index-derivatives_96376.html",
+     "kind": "followed",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2025-10-01",
+       "tba": false,
+       "text": "The provisions of the Circular shall come into effect from October 01, 2025 except for the provision mentioned at para 4.7 above which shall come into effect from December 6, 2025 (i.e. at the end of glide path of FutEq based positions limits, as mentioned at Para 2 above)."
+      }
+     ],
+     "moves": []
+    }
+   ]
+  },
+  {
+   "id": "93146",
+   "title": "Clarifications to Cybersecurity and Cyber Resilience Framework (CSCRF) for SEBI Regulated Entities (REs)",
+   "starts_earlier": true,
+   "steps": [
+    {
+     "id": "93146",
+     "title": "Extension towards Adoption and Implementation of Cybersecurity and Cyber Resilience Framework (CSCRF) for SEBI Regulated Entities (REs)",
+     "date": "2025-03-28",
+     "url": "https://www.sebi.gov.in/legal/circulars/mar-2025/extension-towards-adoption-and-implementation-of-cybersecurity-and-cyber-resilience-framework-cscrf-for-sebi-regulated-entities-res-_93146.html",
+     "kind": "moved",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2025-06-30",
+       "tba": false,
+       "text": "Therefore, it has been decided to extend the compliance timelines by three (3) months, i.e., till June 30, 2025 to all REs, except Market Infrastructure Institutions (MIIs), KYC Registration Agencies (KRAs), and Qualified Registrars to an Issue and Share Transfer Agents (QRTAs)."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "93734",
+     "title": "Clarifications to Cybersecurity and Cyber Resilience Framework (CSCRF) for SEBI Regulated Entities (REs)",
+     "date": "2025-04-30",
+     "url": "https://www.sebi.gov.in/legal/circulars/apr-2025/clarifications-to-cybersecurity-and-cyber-resilience-framework-cscrf-for-sebi-regulated-entities-res-_93734.html",
+     "kind": "clarified",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [],
+     "moves": []
+    },
+    {
+     "id": "94902",
+     "title": "Extension towards Adoption and Implementation of Cybersecurity and Cyber Resilience Framework (CSCRF) for SEBI Regulated Entities (REs)",
+     "date": "2025-06-30",
+     "url": "https://www.sebi.gov.in/legal/circulars/jun-2025/extension-towards-adoption-and-implementation-of-cybersecurity-and-cyber-resilience-framework-cscrf-for-sebi-regulated-entities-res-_94902.html",
+     "kind": "moved",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2025-08-31",
+       "tba": false,
+       "text": "Therefore, it has been decided to extend the compliance timelines by two (2) months, i.e., till August 31, 2025 to all REs, except Market Infrastructure Institutions (MIIs), KYC Registration Agencies (KRAs), and Qualified Registrars to an Issue and Share Transfer Agents (QRTAs)."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "96329",
+     "title": "Technical Clarifications to Cybersecurity and Cyber Resilience Framework (CSCRF) for SEBI Regulated Entities (REs)",
+     "date": "2025-08-28",
+     "url": "https://www.sebi.gov.in/legal/circulars/aug-2025/technical-clarifications-to-cybersecurity-and-cyber-resilience-framework-cscrf-for-sebi-regulated-entities-res-_96329.html",
+     "kind": "clarified",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2025-08-28",
+       "tba": false,
+       "text": "The provisions of this Circular shall come into force with immediate effect."
+      }
+     ],
+     "moves": []
+    }
+   ]
+  },
+  {
+   "id": "94363",
+   "title": "Margin obligations to be given by way of Pledge/Re-pledge in the Depository System",
+   "starts_earlier": false,
+   "steps": [
+    {
+     "id": "94363",
+     "title": "Margin obligations to be given by way of Pledge/Re-pledge in the Depository System",
+     "date": "2025-06-03",
+     "url": "https://www.sebi.gov.in/legal/circulars/jun-2025/margin-obligations-to-be-given-by-way-of-pledge-re-pledge-in-the-depository-system_94363.html",
+     "kind": "started",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2025-09-05",
+       "tba": false,
+       "text": "The provisions of this circular shall come into force with effect from September 05, 2025."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "96126",
+     "title": "Extension of timeline for implementation of SEBI Circular ‘Margin obligations to be given by way of pledge/Re-pledge in the Depository System’ dated June 03, 2025",
+     "date": "2025-08-18",
+     "url": "https://www.sebi.gov.in/legal/circulars/aug-2025/extension-of-timeline-for-implementation-of-sebi-circular-margin-obligations-to-be-given-by-way-of-pledge-re-pledge-in-the-depository-system-dated-june-03-2025_96126.html",
+     "kind": "moved",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2025-10-10",
+       "tba": false,
+       "text": "Based on the same and in order to ensure smooth implementation without any disruption to the market players and investors, it has been decided to extend the timeline for implementation to October 10, 2025."
+      }
+     ],
+     "moves": []
+    }
+   ]
+  },
+  {
+   "id": "93401",
+   "title": "Clarification on Regulatory framework for Specialized Investment Funds (‘SIF’)",
+   "starts_earlier": true,
+   "steps": [
+    {
+     "id": "93401",
+     "title": "Clarification on Regulatory framework for Specialized Investment Funds (‘SIF’)",
+     "date": "2025-04-09",
+     "url": "https://www.sebi.gov.in/legal/circulars/apr-2025/clarification-on-regulatory-framework-for-specialized-investment-funds-sif-_93401.html",
+     "kind": "clarified",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2025-04-09",
+       "tba": false,
+       "text": "The provisions of this circular shall come into force with effect from the date of this circular."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "93442",
+     "title": "Specialized Investment Funds (‘SIF’) – Application and Investment Strategy Information Document (ISID) formats",
+     "date": "2025-04-11",
+     "url": "https://www.sebi.gov.in/legal/circulars/apr-2025/specialized-investment-funds-sif-application-and-investment-strategy-information-document-isid-formats_93442.html",
+     "kind": "followed",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2025-04-11",
+       "tba": false,
+       "text": "This Circular shall come into force with effect from the date of this Circular."
+      }
+     ],
+     "moves": []
+    },
+    {
+     "id": "95676",
+     "title": "Monitoring of Minimum Investment Threshold under Specialized Investment Funds (SIF)",
+     "date": "2025-07-29",
+     "url": "https://www.sebi.gov.in/legal/circulars/jul-2025/monitoring-of-minimum-investment-threshold-under-specialized-investment-funds-sif-_95676.html",
+     "kind": "followed",
+     "replaced_by": null,
+     "no_text": false,
+     "points": [
+      {
+       "date": "2025-07-29",
+       "tba": false,
+       "text": "The provisions of this circular shall come into force with effect from the date of this circular."
+      }
+     ],
+     "moves": []
+    }
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "date": "2025-05-01",
+   "text": "SEBI has received a representation from the Stock Exchanges requesting for an extension of timeline to finalise the implementation standards, as certain issues require further deliberation with the Brokers’ ISF. Accordingly, in order to ensure smooth implementation of the framework, without any disruption to the market players and investors, it has been decided that: a) The implementation standards shall come into effect from May 01, 2025. b) The provisions of the circular shall be applicable with effect from August 01, 2025.",
+   "id": "93166"
+  },
+  {
+   "date": "2025-06-01",
+   "text": "The provisions of this circular shall come into force from June 01, 2025.",
+   "id": "93541"
+  },
+  {
+   "date": "2025-06-15",
+   "text": "To operationalize the aforesaid circular, stock exchanges shall submit their proposal to SEBI, in compliance with Clause 3 above, by June 15, 2025.",
+   "id": "94189"
+  },
+  {
+   "date": "2025-07-01",
+   "text": "The detailed operating guidelines shall be specified by depositories on or before July 01, 2025.",
+   "id": "94363"
+  },
+  {
+   "date": "2025-07-19",
+   "text": "Paragraph 5.2 of the said circular, inter-alia, specified that VCFs with schemes whose liquidation period has expired and are not wound up and who migrate to AIF Regulations shall be granted an additional liquidation period till July 19, 2025.",
+   "id": "94433"
+  },
+  {
+   "date": "2025-08-01",
+   "text": "SEBI has received a representation from the Stock Exchanges requesting for an extension of timeline to finalise the implementation standards, as certain issues require further deliberation with the Brokers’ ISF. Accordingly, in order to ensure smooth implementation of the framework, without any disruption to the market players and investors, it has been decided that: a) The implementation standards shall come into effect from May 01, 2025. b) The provisions of the circular shall be applicable with effect from August 01, 2025.",
+   "id": "93166"
+  },
+  {
+   "date": "2025-08-18",
+   "text": "This circular shall come into force with effect from August 18, 2025 5.",
+   "id": "94018"
+  },
+  {
+   "date": "2025-08-31",
+   "text": "Therefore, it has been decided to extend the compliance timelines by two (2) months, i.e., till August 31, 2025 to all REs, except Market Infrastructure Institutions (MIIs), KYC Registration Agencies (KRAs), and Qualified Registrars to an Issue and Share Transfer Agents (QRTAs).",
+   "id": "94902"
+  },
+  {
+   "date": "2025-09-01",
+   "text": "This circular shall come into effect from September 01, 2025.",
+   "id": "94809"
+  },
+  {
+   "date": "2025-09-05",
+   "text": "The provisions of this circular shall come into force with effect from September 05, 2025.",
+   "id": "94363"
+  },
+  {
+   "date": "2025-09-30",
+   "text": "IAs and RAs shall comply with the deposit requirements latest by September 30, 2025.",
+   "id": "96052"
+  },
+  {
+   "date": "2025-09-30",
+   "text": "REs shall submit a compliance/ action taken report pertaining to the clauses of this circular Within 30 days / REs shall submit a list of digital platforms provided by them for the investors Within 30 days",
+   "id": "96353"
+  },
+  {
+   "date": "2025-10-01",
+   "text": "The provisions of the Circular shall come into effect from October 01, 2025 except for the provision mentioned at para 4.7 above which shall come into effect from December 6, 2025 (i.e. at the end of glide path of FutEq based positions limits, as mentioned at Para 2 above).",
+   "id": "96376"
+  },
+  {
+   "date": "2025-10-10",
+   "text": "Based on the same and in order to ensure smooth implementation without any disruption to the market players and investors, it has been decided to extend the timeline for implementation to October 10, 2025.",
+   "id": "96126"
+  },
+  {
+   "date": "2025-11-01",
+   "text": "MIIs are advised to frame a joint Standard Operating Procedure (SOP) by November 01, 2025 for detailed specifications of inspection criteria, information sharing mechanism and designating one MII as a ‘Lead MII’, which will initiate enforcement action for such inspections.",
+   "id": "95897"
+  },
+  {
+   "date": "2025-11-01",
+   "text": "Considering the challenges highlighted by QSBs in ensuring timely readiness of systems on or before November 01, 2025 and request to extend the same for ensuring smooth implementation, it has been decided to extend the timeline for QSBs for putting in place the necessary systems and processes for enabling seamless participation of investors in optional T+0 settlement cycle.",
+   "id": "97551"
+  },
+  {
+   "date": "2025-12-01",
+   "text": "The provisions of this circular shall come into force with effect from December 01, 2025.",
+   "id": "95897"
+  },
+  {
+   "date": "2025-12-05",
+   "text": "The above glide path will be applicable till December 05, 2025, post which entities willing to take large delta positions in index options are expected to have their own delta computing / monitoring system.",
+   "id": "94293"
+  },
+  {
+   "date": "2025-12-06",
+   "text": "The provisions of the Circular shall come into effect from October 01, 2025 except for the provision mentioned at para 4.7 above which shall come into effect from December 6, 2025 (i.e. at the end of glide path of FutEq based positions limits, as mentioned at Para 2 above).",
+   "id": "96376"
+  },
+  {
+   "date": "2025-12-14",
+   "text": "Appointment of IAAP certified accessibility professionals as Auditor. Within 45 days",
+   "id": "96353"
+  },
+  {
+   "date": "2025-12-14",
+   "text": "Instead of meeting the compliance requirement for appointment of accessibility auditor by December 14, 2025, REs shall submit a status of their readiness and compliance to the accessibility requirements for each of their digital platforms latest by March 31, 2026 to the specified reporting authorities (refer Annexure A).",
+   "id": "98238"
+  },
+  {
+   "date": "2025-12-31",
+   "text": "4.3.1. upto March 31, 2026 for BANKNIFTY. 4.3.2. upto December 31, 2025 for BANKEX and FINNIFTY. 4.4 Stock Exchanges shall ensure that the process of compliance with prudential norms for the aforementioned indices are implemented latest by the aforementioned timelines.",
+   "id": "97564"
+  },
+  {
+   "date": "2025-12-31",
+   "text": "The provisions of this circular shall come into effect from quarter ended December 31, 2025.",
+   "id": "97942"
+  },
+  {
+   "date": "2026-01-01",
+   "text": "RTAs, Listed Issuers, Depositories and Depository Participants are directed to take note of above and make necessary system changes and implement above proposal with effect from January 01, 2026.",
+   "id": "96711"
+  },
+  {
+   "date": "2026-01-01",
+   "text": "With effect from January 01, 2026, any investment made by Mutual Funds and SIFs in REITs shall be considered as investment in equity related instruments.",
+   "id": "98031"
+  },
+  {
+   "date": "2026-01-03",
+   "text": "In case, stock broker has not participated by January 03, 2026, the said fact shall be intimated to the exchange.",
+   "id": "96979"
+  },
+  {
+   "date": "2026-01-06",
+   "text": "Thus, in order to facilitate ease of investing for investors and to secure the rights of investors in the securities which were purchased by them, it has been decided to open a special window only for re-lodgement of transfer deeds, which were lodged prior to the deadline of April 01, 2019 and rejected/returned/not attended to due to deficiency in the documents/process/or otherwise, for a period of six months from July 07, 2025 till January 06, 2026.",
+   "id": "94973"
+  },
+  {
+   "date": "2026-01-31",
+   "text": "Based on representation from the AIF industry requesting additional time to meet this requirement, it has been decided to extend the said timeline to January 31, 2026, for ease of compliance.",
+   "id": "97339"
+  },
+  {
+   "date": "2026-02-02",
+   "text": "Existing MBs undertaking non-SEBI regulated activities as on the effective date shall make the said disclosure on its website, within thirty days from the effective date, i.e., on or before February 02, 2026.",
+   "id": "98831"
+  },
+  {
+   "date": "2026-02-08",
+   "text": "The provisions of this circular shall come into force with effect from February 08, 2026.",
+   "id": "96549"
+  },
+  {
+   "date": "2026-03-01",
+   "text": "Accordingly, the provisions of the aforesaid circular shall now come into effect from March 01, 2026.",
+   "id": "98962"
+  },
+  {
+   "date": "2026-03-24",
+   "text": "The provisions of this Circular, except for the following, shall come into force with effect from March 24, 2026.",
+   "id": "100118"
+  },
+  {
+   "date": "2026-03-31",
+   "text": "4.3.1. upto March 31, 2026 for BANKNIFTY. 4.3.2. upto December 31, 2025 for BANKEX and FINNIFTY. 4.4 Stock Exchanges shall ensure that the process of compliance with prudential norms for the aforementioned indices are implemented latest by the aforementioned timelines.",
+   "id": "97564"
+  },
+  {
+   "date": "2026-03-31",
+   "text": "Instead of meeting the compliance requirement for appointment of accessibility auditor by December 14, 2025, REs shall submit a status of their readiness and compliance to the accessibility requirements for each of their digital platforms latest by March 31, 2026 to the specified reporting authorities (refer Annexure A).",
+   "id": "98238"
+  },
+  {
+   "date": "2026-03-31",
+   "text": "The provisions of this circular shall be effective from March 31, 2026.",
+   "id": "98409"
+  },
+  {
+   "date": "2026-03-31",
+   "text": "The provisions of this circular shall come into force with effect from March 31, 2026 in supersession of paras 2.2(a), 2.2(b) and 2.3(c) of the circular.",
+   "id": "98667"
+  },
+  {
+   "date": "2026-04-01",
+   "text": "Accordingly, it has been decided that with effect from April 01, 2026, in terms of Regulation 22(9) and Regulation 63(9) and subject to the investment valuation norms specified in Seventh Schedule of SEBI (Mutual Funds) Regulations, 2026, the mutual funds shall value physical Gold and Silver by using the polled spot prices published by the recognized stock exchanges which are used for settlement of physically delivered Gold and Silver derivatives contracts.",
+   "id": "100001"
+  },
+  {
+   "date": "2026-04-01",
+   "text": "Accordingly, it has been decided that with effect from April 01, 2026, the following conditions shall be applicable for intraday borrowings by mutual funds:",
+   "id": "100329"
+  },
+  {
+   "date": "2026-04-02",
+   "text": "The provisions of this circular shall come into force with effect from April 02, 2026.",
+   "id": "99421"
+  },
+  {
+   "date": "2026-04-03",
+   "text": "It is, accordingly, specified that existing MBs shall comply with the requirement of compliance officer to be separate and independent from principal officer and the employees referred to in clause (b) of regulation 6, within ninety days from the effective date, i.e., on or before April 03, 2026.",
+   "id": "98831"
+  },
+  {
+   "date": "2026-04-06",
+   "text": "The provisions of this circular shall come into effect from April 06, 2026.",
+   "id": "99501"
+  },
+  {
+   "date": "2026-04-06",
+   "text": "The provisions of this circular shall be implemented on or before April 6, 2026.",
+   "id": "99546"
+  },
+  {
+   "date": "2026-04-17",
+   "text": "The provisions of this circular shall come into force with effect from April 17, 2026.",
+   "id": "100511"
+  },
+  {
+   "date": "2026-04-30",
+   "text": "The circular will come into effect from April 30, 2026.",
+   "id": "100159"
+  },
+  {
+   "date": "2026-04-30",
+   "text": "Conduct of Accessibility Audit for the digital platforms. Within 3 months",
+   "id": "96353"
+  },
+  {
+   "date": "2026-04-30",
+   "text": "It should submit the consolidated initial audit reports of all the digital platforms by April 30, 2026 and consolidated final audit reports by July 31, 2026.",
+   "id": "96862"
+  },
+  {
+   "date": "2026-05-01",
+   "text": "4 The provisions of this circular shall come into effect from May 1, 2026 for all contents uploaded on/after the effective date.",
+   "id": "100005"
+  },
+  {
+   "date": "2026-05-31",
+   "text": "The first such Annual Activity Report shall be submitted for the year ending March 2026 latest by May 31, 2026.",
+   "id": "100120"
+  },
+  {
+   "date": "2026-06-01",
+   "text": "The provisions of this circular shall come into force with effect from June 01, 2026.",
+   "id": "99106"
+  },
+  {
+   "date": "2026-06-01",
+   "text": "The provisions of this circular shall come into force with effect from June 01, 2026.",
+   "id": "99107"
+  },
+  {
+   "date": "2026-07-01",
+   "text": "The provisions of the circular shall be applicable with effect from July 01, 2026.",
+   "id": "101293"
+  },
+  {
+   "date": "2026-07-15",
+   "text": "In order to address the operational challenges raised by asset management companies with respect to intraday borrowings by mutual funds, it has been decided that the applicability of guidelines related to the intraday borrowings in the circular, i.e., clause 5.9.1 of the master circular shall now come into effect from July 15, 2026.",
+   "id": "100560"
+  },
+  {
+   "date": "2026-09-01",
+   "text": "This circular shall come into effect from September 01, 2026.",
+   "id": "101703"
+  },
+  {
+   "date": "2026-09-01",
+   "text": "The provisions of the circular shall be applicable with effect from September 01, 2026.",
+   "id": "102639"
+  },
+  {
+   "date": "2026-09-01",
+   "text": "This circular shall come into effect from September 1, 2026.",
+   "id": "102762"
+  },
+  {
+   "date": "2026-09-03",
+   "text": "After due consideration, SEBI has decided to extend the timeline until September 03, 2026, with the objective of facilitating a smooth and seamless implementation of the framework.",
+   "id": "103314"
+  },
+  {
+   "date": "2026-09-07",
+   "text": "The circular shall now come into effect from 7th September 2026.",
+   "id": "104094"
+  },
+  {
+   "date": "2026-09-08",
+   "text": "Further, in terms of para 8.1.2 of the AIF Master Circular, Angel Funds registered with SEBI on or before September 10, 2025, have been provided a transitional period to comply with the Accredited Investor mandate, as per the following conditions – (a) Such Angel Funds shall implement the Accredited Investor mandate on or before September 08, 2026 and shall not offer investment opportunity to more than 200 non- Accredited Investors during this period.",
+   "id": "104323"
+  },
+  {
+   "date": "2026-09-21",
+   "text": "This circular shall come into effect from September 21, 2026.",
+   "id": "102229"
+  },
+  {
+   "date": "2026-09-21",
+   "text": "In order to ensure seamless transition to the new certification requirement, SIF distributors holding a valid \"NISM Series XIII - Common Derivatives Certification\", obtained on or before September 21, 2026, shall not be required to obtain the \"NISM Series-V-D – Mutual Fund - Specialized Investment Fund Distributors Certification\" till the expiry of their existing \"NISM Series XIII - Common Derivatives Certification\".",
+   "id": "102986"
+  },
+  {
+   "date": "2026-09-23",
+   "text": "The framework for orderly wind down, in terms of provisions of Para 5.4.1 of this Circular, shall be put in place on or before September 23, 2026.",
+   "id": "100118"
+  },
+  {
+   "date": "2026-09-30",
+   "text": "Considering the representation of the Industry Body, the prevailing uncertain market conditions due to ongoing geopolitical tensions and subdued investor participation, SEBI has decided to grant one time relaxation to extend validity of the SEBI Observations letters, expiring between April 1, 2026 - September 30, 2026 till September 30, 2026, subject to an undertaking from Lead Manager to the issue confirming compliance with Schedule XVI of the ICDR Regulations while submitting the updated offer document to the Board.",
+   "id": "100786"
+  },
+  {
+   "date": "2026-10-31",
+   "text": "Jointly publish a standard framework on their website to operationalize the aforesaid facility by October 31, 2026.",
+   "id": "102914"
+  },
+  {
+   "date": "2026-11-08",
+   "text": "The provisions of this circular shall come into effect from November 08, 2026.",
+   "id": "105400"
+  },
+  {
+   "date": "2026-11-30",
+   "text": "The Industry Standards Forum (ISF) of MIIs constituted by SEBI shall finalize sub-parameters and detailed measurement criteria for each parameter of ITRI (mentioned at Para 5.2 above) by November 30, 2026.",
+   "id": "103913"
+  },
+  {
+   "date": "2026-12-01",
+   "text": "The provisions of this circular shall come into force with effect from December 01, 2026.",
+   "id": "105504"
+  },
+  {
+   "date": "2026-12-01",
+   "text": "The circular shall come into force from December 01, 2026.",
+   "id": "105799"
+  },
+  {
+   "date": "2026-12-07",
+   "text": "The modifications specified in this circular, other than those specified at para 4.8, shall come into effect from December 07, 2026.",
+   "id": "105293"
+  },
+  {
+   "date": "2026-12-31",
+   "text": "The provisions of this circular shall be implemented on or before December 31, 2026.",
+   "id": "101090"
+  },
+  {
+   "date": "2027-01-01",
+   "text": "Managers of AIFs shall ensure that, with effect from January 01, 2027, only those persons who have obtained the aforesaid certification shall be appointed as or shall continue to act as compliance officer of managers of AIFs.",
+   "id": "98744"
+  },
+  {
+   "date": "2027-01-07",
+   "text": "The provisions prescribed in this circular shall come into effect from Jan 07, 2027.",
+   "id": "106309"
+  },
+  {
+   "date": "2027-01-31",
+   "text": "Depositories shall be the nodal facilitator for implementation of this framework and shall ensure the implementation of Phase - I by January 31, 2027 and implementation of Phase - ll by April 30, 2027.",
+   "id": "102914"
+  },
+  {
+   "date": "2027-01-31",
+   "text": "The detailed Standard Operating Procedures (SOP) in this regard, after finalization of sub-parameters by ISF (para 5.3 and 5.6) shall be submitted to SEBI after review by SCOT of MIIs by January 31, 2027.",
+   "id": "103913"
+  },
+  {
+   "date": "2027-01-31",
+   "text": "Based on the representations received and review of the status of compliance of REs, the extension is granted for “Appointment of IAAP Auditor, Conduct of Accessibility Audit for the digital platforms and Remediation of findings from the Audit” by January 31, 2027 in order to ensure compliance.",
+   "id": "105523"
+  },
+  {
+   "date": "2027-02-08",
+   "text": "The modifications specified at para 4.8 shall come into effect from February 08, 2027.",
+   "id": "105293"
+  },
+  {
+   "date": "2027-02-28",
+   "text": "MIIs shall operationalize the aforesaid ITRI framework including Early Warning System and Real Time Monitoring of Service Delivery by February 28, 2027.",
+   "id": "103913"
+  },
+  {
+   "date": "2027-03-01",
+   "text": "Stipulations mentioned at Sections B and D shall be implemented within 3 months from date of issuance of this circular i.e by March 01, 2027.",
+   "id": "83903"
+  },
+  {
+   "date": "2027-03-31",
+   "text": "Compliance with net worth requirements under Regulation 7 of the MB Regulations – Phase I / Compliance with liquid net worth requirements under Regulation 7A of the MB Regulations – Phase I / Intimation to SEBI regarding categorisation as Category I or Category II Merchant Banker",
+   "id": "102083"
+  },
+  {
+   "date": "2027-03-31",
+   "text": "Based on representation from the AIF industry requesting additional time for the then existing Angel Funds to meet the Accredited Investor mandate, it has been decided to extend the said timeline specified at para 4(a) and 4(b) above till March 31, 2027, for their ease of compliance.",
+   "id": "104323"
+  },
+  {
+   "date": "2027-04-01",
+   "text": "The provisions of this circular shall come into force on April 1, 2027.",
+   "id": "105616"
+  },
+  {
+   "date": "2027-04-01",
+   "text": "MIIs are required to take necessary steps to put in place systems for implementation of this Circular, including necessary amendments to the relevant bye-laws, rules and regulations, policies, with effect from April 01, 2027.",
+   "id": "99682"
+  },
+  {
+   "date": "2027-04-08",
+   "text": "The provisions of this circular shall come into force with effect from April 08, 2027.",
+   "id": "106360"
+  },
+  {
+   "date": "2027-04-27",
+   "text": "Considering that the EWG is undertaking a comprehensive review of the regulatory framework for DTs, including aspects related to the Separate Business Unit (SBU) framework, and further representations received from DT Associations highlighting the challenges in the implementation of SBU-related guidelines, it has been decided to grant an additional period of six months (i.e. upto April 27, 2027) to DTs for ensuring compliance with the said requirements.",
+   "id": "105454"
+  },
+  {
+   "date": "2027-04-30",
+   "text": "Depositories shall be the nodal facilitator for implementation of this framework and shall ensure the implementation of Phase - I by January 31, 2027 and implementation of Phase - ll by April 30, 2027.",
+   "id": "102914"
+  },
+  {
+   "date": "2027-06-01",
+   "text": "The circular shall come into effect from June 01, 2027.",
+   "id": "105989"
+  },
+  {
+   "date": "2027-06-01",
+   "text": "Stipulations mentioned at Section C of the circular shall be implemented within 6 months from date of issuance of this circular i.e. by June 01, 2027.",
+   "id": "83903"
+  },
+  {
+   "date": "2027-06-30",
+   "text": "Grant an additional period of six months i.e. up to June 30, 2027 to MBs for complying with the implementation of SBU framework.",
+   "id": "106170"
+  },
+  {
+   "date": "2028-03-31",
+   "text": "Compliance with net worth requirements under Regulation 7 of the MB Regulations – Phase II / Compliance with liquid net worth requirements under Regulation 7A of the MB Regulations – Phase II",
+   "id": "102083"
+  },
+  {
+   "date": "2028-05-03",
+   "text": "IAs/RAs may communicate certified past performance data to clients (including prospective clients), only up to May 03, 2028.",
+   "id": "101185"
+  },
+  {
+   "date": "2029-03-23",
+   "text": "In view of the capacity planning and resource allocation involved in establishing a data centre, DRS shall be set up in compliance with the directions at Para 5.5.4 of this Circular on or before March 23, 2029.",
+   "id": "100118"
+  },
+  {
+   "date": "2029-04-01",
+   "text": "The first assessment w.r.t. minimum revenue from permitted activities by MBs, will be carried out with effect from April 01, 2029.",
+   "id": "98831"
+  }
+ ]
+}
